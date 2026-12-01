@@ -1,6 +1,6 @@
 # Gleaner skills
 
-Gleaner ships four skills. You don't have to pick one: describe what you want, and Claude loads the right skill from your words and the page you're on. In Claude Code you can also call each one directly.
+Gleaner ships five skills. You don't have to pick one: describe what you want, and Claude loads the right skill from your words and the page you're on. In Claude Code you can also call each one directly.
 
 | Skill | Claude Code command | Use it for |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Gleaner ships four skills. You don't have to pick one: describe what you want, a
 | [preferences](preferences/SKILL.md) | `/gleaner:preferences` | Shared destinations, formats, setup, show, update, reset, and sync |
 | [youtube](youtube/SKILL.md) | `/gleaner:youtube` | YouTube videos and moments from them |
 | [follow-up](follow-up/SKILL.md) | `/gleaner:follow-up` | Three suggested next steps for a saved clip, saved into it |
+| [collection](collection/SKILL.md) | `/gleaner:collection` | Open, create, or refresh a native ChatGPT clip collection |
 
 The youtube skill handles only what's different about video: reading the video's transcript or description and its channel, and writing a summary with timestamped key moments. Everything else (notes, parts, destinations, categories, saving, and search) comes from glean. A video clip lands in the same folder, with the same categories and tags, as a page clip, and "what did I save about X?" finds both.
 

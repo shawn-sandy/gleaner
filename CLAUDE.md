@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A Claude Code plugin marketplace (`gleaner`) that ships one plugin, `gleaner`, with four skills, `glean`, `youtube`, `preferences`, and `follow-up`. There is no build. The product is the prose in the four `SKILL.md` files under `plugins/gleaner/skills/` (mostly `glean/SKILL.md`) and their `references/` files, which the model reads raw at runtime. Tests cover the validator, the release scripts, and assertions about the skill prose.
+A Claude Code plugin marketplace (`gleaner`) that ships one plugin, `gleaner`, with five skills, `glean`, `youtube`, `preferences`, `follow-up`, and `collection`. There is no build. The product is the prose in the five `SKILL.md` files under `plugins/gleaner/skills/` (mostly `glean/SKILL.md`) and their `references/` files, which the model reads raw at runtime. Tests cover the validator, the release scripts, and assertions about the skill prose.
 
 ## Validate
 
@@ -18,7 +18,7 @@ npm test
 
 Markdownlint takes its globs and rule overrides from `.markdownlint-cli2.jsonc`, where the disabled rules record house style; fix findings rather than disabling more rules. A PostToolUse hook in `.claude/settings.json` reruns both strict `claude plugin validate` checks after a Write or Edit under `.claude-plugin/` or `plugins/`; shell edits (`sed`, heredocs) bypass it, and it runs neither `validate-skills.mjs` nor markdownlint.
 
-Local validation parses all four Skills' frontmatter and ChatGPT metadata, checks manifests, required files and local references, and lints Markdown. It runs both strict Claude validators when `claude` is on `PATH` and reports a skip otherwise. The Validate workflow (`.github/workflows/validate.yml`) runs `npm run validate` and `npm test` with the Claude CLI installed on every pull request and every push to `main`, so both strict checks always run there. Live testing against Chrome, Drive, Notion, and Cowork is done by the maintainer; never report a change as live-tested.
+Local validation parses all five Skills' frontmatter and ChatGPT metadata, checks manifests, required files and local references, and lints Markdown. It runs both strict Claude validators when `claude` is on `PATH` and reports a skip otherwise. The Validate workflow (`.github/workflows/validate.yml`) runs `npm run validate` and `npm test` with the Claude CLI installed on every pull request and every push to `main`, so both strict checks always run there. Live testing against Chrome, Drive, Notion, and Cowork is done by the maintainer; never report a change as live-tested.
 
 ## Versioning and changelog
 
@@ -34,7 +34,7 @@ Local validation parses all four Skills' frontmatter and ChatGPT metadata, check
 
 - The list of destinations and surfaces appears in five places: the `marketplace.json` plugin description, the `plugin.json` description, the glean SKILL.md frontmatter `description`, the README intro paragraph, and `plugins/gleaner/README.md` (the directory listing: destinations in its intro, surfaces in its "Reads pages" bullet). When destinations or surfaces change, update all five in the same commit. The glean description must stay at most 500 characters and keep the "glean", "glean it", and "Gleaner" triggers.
 - The README "Customizing" section refers to the glean SKILL.md by step number (steps 2, 3, 4 of `## Steps`). Renumbering or reordering steps means updating those references.
-- Each skill's `agents/openai.yaml` holds its ChatGPT display metadata and points at that skill's own `assets/icon-small.png` and `icon-large.png` (identical copies; replace all four sets together). Validation fails if those paths stop resolving.
+- Each skill's `agents/openai.yaml` holds its ChatGPT display metadata and points at that skill's own `assets/icon-small.png` and `icon-large.png` (identical copies; replace all five sets together). Validation fails if those paths stop resolving.
 - Adding a skill means adding it to the `skills` array in `scripts/validate-skills.mjs`; otherwise it is silently not validated.
 - Because SKILL.md is read as raw text, avoid literal backticks inside code spans and be deliberate with backslashes: describe awkward characters in words; a backtick inside a code span once produced a garbled escape list.
 

@@ -77,7 +77,7 @@ Gleaner: Here's "Motion timing guidelines" as an HTML file, filed under Design E
 
 ## Skills
 
-Gleaner includes four skills: two share the clip format and saving workflow, one suggests what to do next with a saved clip, and one manages reusable preferences:
+Gleaner includes five skills:
 
 | Skill | Claude Code command | Use it for |
 | --- | --- | --- |
@@ -85,12 +85,13 @@ Gleaner includes four skills: two share the clip format and saving workflow, one
 | [youtube](plugins/gleaner/skills/youtube/SKILL.md) | `/gleaner:youtube` | Save videos from their transcript or description, with channel and timestamped key moments |
 | [preferences](plugins/gleaner/skills/preferences/SKILL.md) | `/gleaner:preferences` | Shared destinations, formats, setup, and sync |
 | [follow-up](plugins/gleaner/skills/follow-up/SKILL.md) | `/gleaner:follow-up` | Suggest three follow-ups for a saved clip and save them to it, or ask what you want to do next |
+| [collection](plugins/gleaner/skills/collection/SKILL.md) | `/gleaner:collection` | Open, create, or refresh a private collection of Gleaner clip Pages in ChatGPT |
 
 Use plain-language requests or invoke a command directly in Claude Code. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
 
 ## ChatGPT marketplace
 
-Gleaner uses the same GitHub marketplace manifest for Claude and ChatGPT. In ChatGPT workspaces that support GitHub marketplace imports, import `https://github.com/shawn-sandy/gleaner` from the workspace's Plugins settings. The root manifest registers all four skills (`glean`, `youtube`, `preferences`, and `follow-up`) through the Gleaner plugin. Browser and Google Drive access must be connected separately; importing the plugin does not grant them.
+Gleaner uses the same GitHub marketplace manifest for Claude and ChatGPT. In ChatGPT workspaces that support GitHub marketplace imports, import `https://github.com/shawn-sandy/gleaner` from the workspace's Plugins settings. The root manifest registers all five skills (`glean`, `youtube`, `preferences`, `follow-up`, and `collection`) through the Gleaner plugin. Browser and Google Drive access must be connected separately; importing the plugin does not grant them.
 
 See [ChatGPT marketplace setup and compatibility](docs/chatgpt-marketplace.md) for installation, supported browser surfaces, limitations, and a manual test checklist. ChatGPT marketplace import requires verification in an eligible workspace.
 
@@ -218,6 +219,7 @@ For a summary, ask for the summary explicitly, as in the example above. This cre
 | Add to a clip | Add your explanation about [topic] to the clip we saved in this conversation. |
 | Find clips | Show my saved clips about [topic]. |
 | Maintain the ChatGPT index | Refresh my clip index. |
+| Open the Page collection | Open my Gleaner collection. |
 | Get next steps | Suggest follow-ups for this Gleaner clip. |
 | Export bookmarks | Export my saved clips as browser bookmarks. |
 
@@ -535,6 +537,10 @@ A clip list is one place that lists every clip you save, wherever it went, inclu
 
 Say "don't list this" to save a clip without a row, and "stop my clip list" to turn it off; neither deletes anything. A row that can't be added never changes the save: the clip is already kept, and Gleaner says the row is missing in one line. Finds still search your clips, not the list, and the list never counts as a duplicate. Updating a clip in the same session adds a row only when its link changed, so the newest row for a clip is the current one; on Drive an older row can point to the earlier version in the trash.
 
+### ChatGPT Page collection
+
+Ask `@gleaner open my Gleaner collection` to get the verified link to your private **Gleaner Clip Library**. Opening is read-only. Ask `@gleaner create my Gleaner Page collection` to set up an index of your native clip Pages, or `@gleaner refresh my Gleaner Page collection` to add missing links without changing the originals or review queue. These requests need native ChatGPT Page tools and do not schedule updates or modify the separate Markdown index.
+
 ### ChatGPT clip index file
 
 > Keep a Gleaner Clip Index.md file in ChatGPT and update it whenever I save or update a clip.
@@ -729,7 +735,7 @@ gleaner/
 │       │   └── icon.png            # 1,024 px plugin icon for Anthropic's directory, from gleaner-symbol.svg
 │       ├── README.md               # plugin README, shown as the Anthropic directory listing's description
 │       └── skills/
-│           ├── README.md           # usage guide for all four skills
+│           ├── README.md           # usage guide for all five skills
 │           ├── follow-up/
 │           │   ├── agents/
 │           │   │   └── openai.yaml # follow-up skill display metadata
@@ -780,7 +786,7 @@ npm ci
 npm run validate
 ```
 
-Run `npm run validate` before pushing. It checks all four Skills' YAML frontmatter and nonempty bodies, their `agents/openai.yaml` display metadata, marketplace and plugin JSON, required files, preference example schemas and destination references, and local file references in the Skills and installation guides. References include Markdown inline links, reference definitions, relative file paths with extensions in inline code, and metadata icons; fenced examples, remote URLs, and heading anchors are excluded. Markdownlint then checks repository Markdown using `.markdownlint-cli2.jsonc`.
+Run `npm run validate` before pushing. It checks all five Skills' YAML frontmatter and nonempty bodies, their `agents/openai.yaml` display metadata, marketplace and plugin JSON, required files, preference example schemas and destination references, and local file references in the Skills and installation guides. References include Markdown inline links, reference definitions, relative file paths with extensions in inline code, and metadata icons; fenced examples, remote URLs, and heading anchors are excluded. Markdownlint then checks repository Markdown using `.markdownlint-cli2.jsonc`.
 
 When `claude` is on `PATH`, validation also runs both existing strict checks:
 
@@ -833,6 +839,10 @@ When a merge to `main` changes the version, the [release workflow](.github/workf
 MIT © Shawn Sandy
 
 ## Changelog
+
+**Unreleased**
+
+- Add a ChatGPT Page collection skill to open, create, or refresh the private Gleaner Clip Library.
 
 **2.15.11** (2026-11-22)
 

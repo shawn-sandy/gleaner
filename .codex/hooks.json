@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/validate-codex-edit.mjs\"",
+            "timeout": 60,
+            "statusMessage": "Validating plugin manifests"
+          }
+        ]
+      }
+    ]
+  }
+}
