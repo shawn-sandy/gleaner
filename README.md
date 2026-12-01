@@ -840,7 +840,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.12** (2026-12-01)
 
 - Add a ChatGPT Page collection skill to open, create, or refresh the private Gleaner Clip Library.
 
