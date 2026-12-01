@@ -20,12 +20,12 @@ Merging a plugin change to `main` already releases it through `.github/workflows
    Describe what changed for the user, not the implementation.
 3. **Check the five descriptions.** If this release changes destinations or surfaces, confirm the `marketplace.json` plugin description, the `plugin.json` description, the glean SKILL.md frontmatter `description`, the README intro paragraph, and `plugins/gleaner/README.md` (destinations in its intro, surfaces in its "Reads pages" bullet) all name the same set. Fix any that drift.
 4. **Write the commit body** to a file outside the repository, such as your scratchpad: dash bullets wrapped near 70 columns, one per change; end with a `README: ...` bullet naming the README sections touched, including the changelog. The script uses the file verbatim, so end it with any trailers you add to commits.
-5. **Run the release.** Codex CLI must be on `PATH`; the script refuses to run without it so both strict Codex checks run rather than skip:
+5. **Run the release.** Claude Code CLI must be on `PATH` so the release script can run both strict Claude plugin checks:
 
    ```bash
    npm ci
    npm run release -- <patch|minor|major> --summary "<lowercase summary>" --body <file>
    ```
 
-   It bumps the version in `plugins/gleaner/.Codex-plugin/plugin.json` (the only file with a version field; never add one to `marketplace.json`), dates the `**Unreleased**` entry, runs `npm run validate` and `npm test`, and commits every tracked change as `Gleaner X.Y.Z: <summary>` with your body. On `main` it first creates a `release/X.Y.Z` branch. It refuses untracked files, so `git add` any new files first. Read the validation output. If validation or the commit fails, it restores `plugin.json` and the `**Unreleased**` line; fix the problem and rerun.
+   It bumps the version in `plugins/gleaner/.claude-plugin/plugin.json` (the only file with a version field; never add one to `marketplace.json`), dates the `**Unreleased**` entry, runs `npm run validate` and `npm test`, and commits every tracked change as `Gleaner X.Y.Z: <summary>` with your body. On `main` it first creates a `release/X.Y.Z` branch. It refuses untracked files, so `git add` any new files first. Read the validation output. If validation or the commit fails, it restores `plugin.json` and the `**Unreleased**` line; fix the problem and rerun.
 6. Report the new version and the branch. Do not push or open a PR unless asked. Merging the version change to `main` runs `.github/workflows/release.yml`, which tags `vX.Y.Z` and publishes a GitHub Release with the changelog entry.
