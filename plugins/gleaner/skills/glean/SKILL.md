@@ -195,6 +195,7 @@ Users speak naturally; don't wait for exact phrasing. Read each request for an *
 | **Find clips** | Searches saved clips, or exports them as an index sheet or a bookmarks file (see Clip index) | "what did I save about Cowork?", "show my clips from this week", "anything on view transitions?", "export my clips as bookmarks" |
 
 **Deciding between them:**
+- In ChatGPT, an explicit request to open, create, or refresh a native Gleaner Page collection routes to [collection](../collection/SKILL.md). It is separate from the Markdown clip index below.
 - In ChatGPT, an explicit create, update, refresh, or rebuild request for the maintained index takes the **Maintain ChatGPT index** route directly. A request merely to show or find clips keeps **Find clips**. On Claude, retain the existing search/export flow; do not use the ChatGPT file workflow.
 - A request naming the whole thing ("this page", "this article", "the whole doc") is **Save page**, even with text highlighted.
 - A request naming a piece ("this part", "this bit", "this section", "this paragraph", "this quote", "this table", "the part about X") is **Add part**.

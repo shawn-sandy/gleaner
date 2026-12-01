@@ -87,7 +87,7 @@ for (const [name, file, from, to, message] of cases) {
   });
 }
 
-for (const file of [glean, metadata, preferencesMetadata, contract, example, projectExample, 'LICENSE']) {
+for (const file of [glean, metadata, 'plugins/gleaner/skills/collection/agents/openai.yaml', preferencesMetadata, contract, example, projectExample, 'LICENSE']) {
   test(`rejects missing required file: ${file}`, t => {
     const directory = fixture(t);
     rmSync(join(directory, file));

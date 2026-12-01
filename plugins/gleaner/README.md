@@ -11,6 +11,7 @@ Ask Gleaner in plain language to keep a web page, a YouTube video, or just the p
 | [glean](skills/glean/SKILL.md) | Save whole pages, collected parts of pages, and Claude's answers about them, and find saved clips |
 | [youtube](skills/youtube/SKILL.md) | Save a video or a moment from it as a summary from its transcript or description, with timestamped key moments |
 | [follow-up](skills/follow-up/SKILL.md) | Suggest three next steps for a saved clip and save them into it |
+| [collection](skills/collection/SKILL.md) | Open, create, or refresh a native ChatGPT clip collection |
 | [preferences](skills/preferences/SKILL.md) | Set up, show, update, reset, or sync default destinations and formats |
 
 You don't have to pick a skill: describe what you want and Claude loads the right one. In Claude Code you can also call each one directly, such as `/gleaner:glean`.

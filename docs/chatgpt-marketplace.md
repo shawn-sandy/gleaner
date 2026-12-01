@@ -1,6 +1,6 @@
 # ChatGPT marketplace installation
 
-Gleaner is distributed from the same GitHub repository as its Claude plugin. The marketplace manifest is at `.claude-plugin/marketplace.json` and points to `plugins/gleaner`. Its four skills are `glean`, `youtube`, `preferences`, and `follow-up`.
+Gleaner is distributed from the same GitHub repository as its Claude plugin. The marketplace manifest is at `.claude-plugin/marketplace.json` and points to `plugins/gleaner`. Its five skills are `glean`, `youtube`, `preferences`, `follow-up`, and `collection`.
 
 ## Import into ChatGPT
 
@@ -47,7 +47,7 @@ Every successful save or update displays the full clip directly in the ChatGPT c
 ## Validation checklist
 
 - [ ] Import succeeds in an eligible ChatGPT workspace
-- [ ] All four skills (`glean`, `youtube`, `preferences`, `follow-up`) are discoverable
+- [ ] All five skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`) are discoverable
 - [ ] The glean skill shows its Gleaner icon
 - [ ] URL clipping works without browser access
 - [ ] Accessible Chrome tab clipping works where the connector exposes tabs
@@ -87,6 +87,13 @@ Every successful save or update displays the full clip directly in the ChatGPT c
 - [ ] In Claude, browser-first reading, the Claude in Chrome and Playwright transcript fallbacks (including after fetched details), ad waiting, long transcripts, and cleanup of only Gleaner-opened tabs remain unchanged; ChatGPT's blocked-content question never applies
 
 Marketplace import, browser, and Drive behavior require live manual testing. Repository validation alone does not establish runtime compatibility.
+
+## Native Page collection acceptance checks
+
+- Ask `@gleaner open my Gleaner collection` on an account with one verified collection. Check the link opens on Android and the Page's sequence and review queue are unchanged.
+- Repeat with no match, an unrelated exact-title Page, ambiguous matches, missing Page tools, and incomplete listing. Check that open never writes or creates a Page.
+- Create with no matching collection; verify it is private, originals are unchanged, and a repeated create returns the same Page. Refresh twice with two clips sharing a source but different Page IDs; both should appear once, and manual notes and checked items must remain intact.
+- Ask to refresh the Markdown clip index and to clip a YouTube video separately. Verify both still use their existing routes.
 
 ## Maintained clip index acceptance checks
 
