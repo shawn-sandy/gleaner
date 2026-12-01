@@ -93,6 +93,8 @@ Marketplace import, browser, and Drive behavior require live manual testing. Rep
 - Ask `@gleaner open my Gleaner collection` on an account with one verified collection. Check the link opens on Android and the Page's sequence and review queue are unchanged.
 - Repeat with no match, an unrelated exact-title Page, ambiguous matches, missing Page tools, and incomplete listing. Check that open never writes or creates a Page.
 - Create with no matching collection; verify it is private, originals are unchanged, and a repeated create returns the same Page. Refresh twice with two clips sharing a source but different Page IDs; both should appear once, and manual notes and checked items must remain intact.
+- Refresh a writable shared collection by direct link, and repeat when sharing status cannot be verified. Check that neither attempt writes links or changes access.
+- Simulate a lost creation response and a lookup that misses the newly created Page. Check that any retry reuses the original key and arguments and leaves exactly one collection.
 - Ask to refresh the Markdown clip index and to clip a YouTube video separately. Verify both still use their existing routes.
 
 ## Maintained clip index acceptance checks
