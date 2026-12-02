@@ -842,7 +842,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.13** (2026-12-02)
 
 - Add an Open original chat link beside collection clips when their originating chat URL can be verified, including missing chat links on existing entries during refresh.
 
