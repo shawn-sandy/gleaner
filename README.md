@@ -541,7 +541,7 @@ Say "don't list this" to save a clip without a row, and "stop my clip list" to t
 
 Ask `@gleaner open my Gleaner collection` to get the verified link to your private **Gleaner Clip Library**. Opening is read-only. Ask `@gleaner create my Gleaner Page collection` to set up an index of your native clip Pages, or `@gleaner refresh my Gleaner Page collection` to add missing links without changing the originals or review queue. These requests need native ChatGPT Page tools and do not schedule updates or modify the separate Markdown index.
 
-Each collection entry also includes **Open original chat** when Gleaner can verify the conversation that created that clip. New Page clips record this provenance when the host exposes a verified chat URL. Refreshing can add verified chat links to existing entries; clips without an available chat URL keep their Page link.
+Each collection entry also includes **Open original chat** when Gleaner can verify the conversation that created that clip. New owner-only Page clips record this provenance when the host exposes a verified chat URL and owner-only access is established; shared Pages omit it. Refreshing can add verified chat links to existing entries; clips without an available chat URL keep their Page link. Original-chat links are navigation metadata, excluded from follow-up research.
 
 ### ChatGPT clip index file
 
