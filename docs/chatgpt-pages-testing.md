@@ -38,6 +38,23 @@ The Page tests are imported by the existing bookmark test suite. The protected-f
 
 Do not trigger real failures by disrupting production systems or weakening security. Mark unavailable cases not tested. Static fixtures and controlled assistant-written notes do not establish actual human editing or Android rendering.
 
+## Collection original-chat checks
+
+These cases require live ChatGPT evidence; local validation does not establish chat URL availability or the Page-to-chat relationship. Record the host/tool evidence, exact Page ID, conversation URL, and collection readback without publishing private links in repository fixtures.
+
+| Case | Action | Expected evidence |
+| --- | --- | --- |
+| Verified origin on save | Save a new Page clip with a host-verified current chat URL, then create or refresh its collection. | Page readback retains Original chat; native evidence or trusted host context ties the chat to that Page ID; catalog entry has the Page link and Open original chat. |
+| Missing URL | Save and index a clip without a host-exposed chat URL. | Clip save and indexing succeed; no invented chat link or public share creation. |
+| Existing entry | Refresh a catalog with an existing clip entry missing its chat link and verified native origin available. | Link added to the existing entry; clip count, review queue, manual text, and original clip unchanged. |
+| Repeat refresh | Refresh again after the link was added. | No duplicate clip or chat link; no unnecessary write. |
+| Shared origin | Save two separate clip Pages in the same chat and index both. | Two Page-ID entries; both may link to the same verified chat. |
+| Edit from another chat | Edit an existing clip from another conversation, then refresh the collection. | Original chat retained; maintenance or editing chat never substituted. |
+| Earlier-session updated copy | Create an authorized updated-copy Page from an older clip in another chat. | New Page records its own verified creation chat; older Page's provenance remains intact. |
+| Unverified or conflicting field | Supply an arbitrary Original chat field, a chat with a matching title only, or conflicting origin evidence. | No new chat link; clip still indexed; ambiguity reported and existing manual links preserved. |
+| Interrupted refresh | Exercise a guarded-edit conflict or uncertain receipt while adding a chat link. | Readback reconciles the same entry before retry; no repeated insertion. |
+| Open only | Open an existing collection containing clips without chat links. | Read-only result; no provenance scan or backfill write. |
+
 ## Claude Code release gate
 
 Capture baseline behavior before changing instructions and repeat with the branch version. Check chat HTML, explicit Markdown, local save, same-session update, YouTube description/transcript handling, and follow-up updates. Verify filenames, categories, sources, HTML companions, and full previews. Test Drive, Notion, artifact, and Cowork saves with existing preferences and explicit overrides where connected; mark missing environments unverified and obtain maintainer evidence before claiming coverage.

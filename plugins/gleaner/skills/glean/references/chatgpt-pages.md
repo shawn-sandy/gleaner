@@ -34,6 +34,14 @@ When locating an older Page clip, use an available Page search tool and read can
 
 Keep glean's earlier-session updated-copy policy: show a verified duplicate and offer updated copy or skip; do not overwrite or delete the older Page. A follow-up to an earlier-session clip follows follow-up's updated-copy rule, using a new Page and a Supersedes link. Later edits in this conversation update that new copy. A title/source match does not convert an earlier-session clip into a same-session clip.
 
+## Original chat provenance
+
+When preparing a new Page clip, capture the current conversation's private HTTPS URL only when trusted host context or a native tool explicitly identifies it as this conversation. Do not derive it from a conversation ID, substitute the source website, accept an unrelated pasted URL, open a browser, or create a public share link. If no verified URL is available, omit this optional metadata and continue the save normally.
+
+When available before creation, include `**Original chat:** [Open original chat](<verified chat URL>)` with the Page's clip metadata, substituting the actual verified URL. This is optional Page-only provenance, separate from the shared bookmark model and preference schema. Retain the URL and its verification evidence with the Page's session delivery record; after creation, bind it to the returned Page ID and verify the saved field on readback. Include it in the original creation arguments so uncertain-create retries reuse identical content. Never repeat or replace a save just to obtain a chat URL.
+
+Preserve an existing Original chat field during later edits; the chat making an edit or refreshing a collection is not the clip's origin. For an explicitly requested new or updated-copy Page, do not carry forward the older Page's Original chat field: record the new Page's own creation chat when verified, otherwise omit the field in the new copy. Keep the older Page's provenance intact. An older Page without this field may still have a verified native origin available to the collection; collection maintenance must not edit the clip to backfill it. A recorded field alone is not independent verification of the Page-to-chat relationship: collection maintenance checks trusted host context or native tool evidence before linking it.
+
 ## Create and verify
 
 1. Build the full clip and bookmark once from the existing summary workflow. Preserve Source, Channel, Saved, Category, Type, Tags, notes, parts, code, timestamps, Supersedes, Follow-ups, and source limitations. Do not fetch again merely to create a Page.
