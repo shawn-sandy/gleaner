@@ -844,7 +844,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.14** (2026-12-02)
 
 - Add Gleaner conversations as standalone entries in a collection's Gleaner chats section, with verified activity and private links, one entry per conversation, and a chats-only refresh request.
 
