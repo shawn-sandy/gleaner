@@ -844,9 +844,12 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**2.15.13** (2026-12-02)
+**Unreleased**
 
 - Add Gleaner conversations as standalone entries in a collection's Gleaner chats section, with verified activity and private links, one entry per conversation, and a chats-only refresh request.
+
+**2.15.13** (2026-12-02)
+
 - Add an Open original chat link beside collection clips when their originating chat URL can be verified, including missing chat links on existing entries during refresh.
 
 **2.15.12** (2026-12-01)
