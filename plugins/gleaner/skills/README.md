@@ -8,7 +8,7 @@ Gleaner ships five skills. You don't have to pick one: describe what you want, a
 | [preferences](preferences/SKILL.md) | `/gleaner:preferences` | Shared destinations, formats, setup, show, update, reset, and sync |
 | [youtube](youtube/SKILL.md) | `/gleaner:youtube` | YouTube videos and moments from them |
 | [follow-up](follow-up/SKILL.md) | `/gleaner:follow-up` | Three suggested next steps for a saved clip, saved into it |
-| [collection](collection/SKILL.md) | `/gleaner:collection` | Open, create, or refresh a native ChatGPT clip collection |
+| [collection](collection/SKILL.md) | `/gleaner:collection` | Open, create, or refresh a native ChatGPT collection of clip Pages and Gleaner conversations |
 
 The youtube skill handles only what's different about video: reading the video's transcript or description and its channel, and writing a summary with timestamped key moments. Everything else (notes, parts, destinations, categories, saving, and search) comes from glean. A video clip lands in the same folder, with the same categories and tags, as a page clip, and "what did I save about X?" finds both.
 

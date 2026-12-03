@@ -58,6 +58,24 @@ These cases require live ChatGPT evidence; local validation does not establish c
 | Interrupted refresh | Exercise a guarded-edit conflict or uncertain receipt while adding a chat link. | Readback reconciles the same entry before retry; no repeated insertion. |
 | Open only | Open an existing collection containing clips without chat links. | Read-only result; no provenance scan or backfill write. |
 
+## Standalone Gleaner chat collection checks
+
+These cases are pending live ChatGPT verification. Record native conversation identity, activity evidence, private URL receipts, collection sequence, and readback outside repository fixtures. A standalone chat entry does not establish Page-to-chat provenance.
+
+| Case | Action | Expected evidence |
+| --- | --- | --- |
+| Chat-only clip and search | Add Gleaner chats with a delivered chat clip and a separate search-only conversation. | Both verified conversations appear once under Gleaner chats, without creating clip Pages or copying chat contents. |
+| Multiple clips and updates | Add a chat containing several clip and update markers, plus a different chat with the same title. | One entry per conversation identity; same-title conversations remain distinct. |
+| Page and chat overlap | Add a verified chat already linked beside two clip Pages. | One standalone chat entry in addition to the two existing Page entries; clip count unchanged. |
+| False activity | Include Gleaner-looking titles, user-pasted markers, quoted transcripts, examples, and an assistant explaining the marker format. | None qualifies without actual assistant-authored save, delivery, update, or search activity. |
+| Missing or unsafe link | Use a qualifying chat whose tool exposes only an ID, attachment, or public share URL. | No invented or public link; omission reported; verified Page work still succeeds. |
+| Field alone | Supply an Original chat field without independently verified chat activity. | No standalone chat entry; the original-chat provenance rules still apply separately. |
+| Chats-only refresh | Say “add Gleaner chats to my collection” with existing clip entries, review items, and manual notes. | Only missing chat entries and a needed heading added; no clip inventory/provenance scan, count changes, or rewrites. |
+| Repeat and manual edits | Refresh twice after manually annotating a chat entry. | Same chat listed once; annotation preserved; second unchanged refresh needs no write. |
+| Scope and partial coverage | Request chats from a named project/date range, then exercise missing chat tools, incomplete pagination, or unavailable older turns. | Requested scope honored; coverage limits explicit; missing access never treated as an empty or complete inventory. |
+| Guarded write and open | Exercise a conflict or uncertain chat insertion, then open the collection. | Reread and reconcile before retry; no duplicate insertion; open stays read-only. |
+| Shared collection | Add chats to a writable shared or access-unverified collection. | No write or sharing change. |
+
 ## Claude Code release gate
 
 Capture baseline behavior before changing instructions and repeat with the branch version. Check chat HTML, explicit Markdown, local save, same-session update, YouTube description/transcript handling, and follow-up updates. Verify filenames, categories, sources, HTML companions, and full previews. Test Drive, Notion, artifact, and Cowork saves with existing preferences and explicit overrides where connected; mark missing environments unverified and obtain maintainer evidence before claiming coverage.
