@@ -96,6 +96,7 @@ Marketplace import, browser, and Drive behavior require live manual testing. Rep
 - Refresh a writable shared collection by direct link, and repeat when sharing status cannot be verified. Check that neither attempt writes links or changes access.
 - Simulate a lost creation response and a lookup that misses the newly created Page. Check that any retry reuses the original key and arguments and leaves exactly one collection.
 - Ask to refresh the Markdown clip index and to clip a YouTube video separately. Verify both still use their existing routes.
+- Ask `@gleaner add Gleaner chats to my collection` with a chat-only clip, several clips in one chat, a search-only chat, and an unrelated same-title chat. Verify one standalone entry per qualifying conversation, no Page inventory scan, and unchanged clip entries and counts. Repeat to check no duplicate entries or unnecessary write; with unavailable chat tools, report the limitation without inventing links.
 
 ## Maintained clip index acceptance checks
 
