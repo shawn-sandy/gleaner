@@ -717,8 +717,14 @@ gleaner/
 │   └── skills/
 │       └── release/
 │           └── SKILL.md            # /release: write the changelog entry, then npm run release
+├── .agents/
+│   └── skills/
+│       └── release/
+│           └── SKILL.md            # Codex copy of /release
 ├── .claude-plugin/
 │   └── marketplace.json            # marketplace "gleaner"
+├── .codex/
+│   └── hooks.json                  # hook: manifest validation after Codex edits to plugin files
 ├── .github/
 │   └── workflows/
 │       ├── auto-release.yml        # releases every plugin change merged to main: npm run release, push to main, run release.yml
@@ -727,7 +733,9 @@ gleaner/
 │       └── validate.yml            # npm run validate and npm test on every pull request and push to main; warns on main when Unreleased bullets have no release coming
 ├── docs/
 │   ├── artifacts/                  # HTML artifacts
+│   ├── bookmark-previews.md        # bookmark preview behavior
 │   ├── chatgpt-marketplace.md      # ChatGPT import, compatibility, and manual checklist
+│   ├── chatgpt-pages-testing.md    # ChatGPT Page acceptance and Claude regression checks
 │   ├── plans/                      # planning notes
 │   ├── preferences-testing.md      # maintainer-run preference scenarios
 │   └── requirements.md             # what Gleaner needs, by surface, destination, and skill
@@ -744,10 +752,18 @@ gleaner/
 │           │   ├── agents/
 │           │   │   └── openai.yaml # follow-up skill display metadata
 │           │   └── SKILL.md        # three follow-ups for a saved clip, saved into it
+│           ├── collection/
+│           │   ├── agents/
+│           │   │   └── openai.yaml # collection skill display metadata
+│           │   ├── assets/         # icon-small.png and icon-large.png
+│           │   ├── references/
+│           │   │   └── maintenance.md # collection inventory and chat checks
+│           │   └── SKILL.md        # open, create, or refresh the ChatGPT Page collection
 │           ├── glean/
 │           │   ├── agents/
 │           │   │   └── openai.yaml # skill name and icons shown in ChatGPT
 │           │   ├── assets/         # icon-small.png and icon-large.png
+│           │   ├── references/     # bookmark, ChatGPT clip index, and ChatGPT Page details
 │           │   └── SKILL.md        # pages, parts, answers, and search
 │           ├── preferences/
 │           │   ├── agents/
@@ -759,14 +775,20 @@ gleaner/
 │           └── youtube/
 │               ├── agents/
 │               │   └── openai.yaml # YouTube skill display metadata
+│               ├── references/
+│               │   └── chatgpt-blocked-content.md # YouTube content ChatGPT cannot read
 │               └── SKILL.md        # YouTube videos (uses glean for saving)
 ├── scripts/
 │   ├── auto-release.mjs            # finds unreleased plugin changes and picks the bump for auto-release.yml
 │   ├── auto-release.test.mjs       # auto-release script tests
+│   ├── bookmark.test.mjs           # assertions on bookmark and save-flow instructions
 │   ├── changelog.mjs               # changelog parsing shared by the release scripts
+│   ├── chatgpt-pages.test.mjs      # assertions on ChatGPT Page instructions
+│   ├── fixtures/                   # JSON fixtures for the ChatGPT Page tests
 │   ├── release.mjs                 # npm run release: bump, date the changelog, validate, commit
 │   ├── release.test.mjs            # release script tests
 │   ├── release-notes.mjs           # prints a version's changelog entry, or the Unreleased one, for the workflows
+│   ├── validate-codex-edit.mjs     # Codex PostToolUse hook: runs manifest validation after plugin edits
 │   ├── validate-skills.mjs         # Skill, metadata, manifest, and reference checks
 │   └── validate-skills.test.mjs    # validator fixture tests
 ├── .markdownlint-cli2.jsonc        # Markdown lint globs and house-style rule overrides
