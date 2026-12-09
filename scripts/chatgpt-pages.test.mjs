@@ -254,3 +254,35 @@ test('ChatGPT later-edit guidance limits in-place Page updates to Page clips and
   assert.match(paragraph, /Page clip/);
   assert.match(paragraph, /glean/);
 });
+
+test('every new Page save explicitly verifies the originating chat backlink', () => {
+  const origin = adapter.split('## Original chat provenance')[1].split('## Create and verify')[0];
+  assert.match(origin, /required verification step for every new ChatGPT Page clip/);
+  assert.match(origin, /actively check trusted host context and discover available native conversation tools/);
+  assert.match(origin, /Never construct a URL from a conversation ID/);
+  assert.match(origin, /owner-only access are both established/);
+  assert.match(origin, /direct, inherited, and link access/);
+  assert.match(origin, /mandatory post-create check/);
+  assert.match(origin, /guarded structural edit; verify the exact link/);
+  assert.match(origin, /same Page ID and do not create another Page/);
+  assert.match(origin, /same link already exists, verify it instead/);
+  assert.match(origin, /Do not silently omit the backlink/);
+  assert.match(origin, /ask once for the private URL/);
+  assert.match(origin, /native evidence ties its conversation identity/);
+  assert.match(origin, /shared Page or uncertain owner-only access, omit the URL/);
+  assert.match(origin, /Never change permissions/);
+  assert.match(origin, /uncertain create, reuse identical original arguments and creation key/);
+  assert.match(origin, /later explicit request to add the original chat link/);
+  assert.match(origin, /metadata-only repair, not an updated copy/);
+  assert.match(glean, /explicit original-chat backlink request identifying a Page clip/);
+  assert.match(adapter, /explicit original-chat backlink request identifies a Page clip/);
+  assert.match(origin, /Preserve an existing Original chat field during ordinary edits/);
+  assert.match(origin, /do not carry forward the older Page's Original chat field/);
+  assert.match(origin, /not Source or Further reading/);
+  assert.match(adapter, /Complete the mandatory Original chat provenance check/);
+  assert.match(adapter, /backlink as verified, not added with its specific blocker, or verification pending/);
+  assert.match(adapter, /report the Original chat backlink outcome separately/);
+  assert.match(read('docs/chatgpt-pages-testing.md'), /Origin or sharing evidence arrives after creation/);
+  assert.match(read('docs/chatgpt-pages-testing.md'), /Explicit same-Page repair/);
+  assert.match(read('docs/chatgpt-pages-testing.md'), /Backlink write uncertain/);
+});

@@ -543,7 +543,7 @@ Ask `@gleaner open my Gleaner collection` to get the verified link to your priva
 
 Say `@gleaner add Gleaner chats to my collection` to add conversations to a separate **Gleaner chats** section, including chats where clips stayed in the conversation and chats used to search clips. Each verified conversation gets one entry, even if it contains several clips or already appears as an original-chat link beside a Page. Gleaner checks its activity markers and uses only verified private chat links. This needs native conversation search or listing and reading tools; unavailable tools or partial results are reported, and existing entries are preserved.
 
-Each clip Page entry also includes **Open original chat** when Gleaner can verify the conversation that created that clip. New owner-only Page clips record this provenance when the host exposes a verified chat URL and owner-only access is established; shared Pages omit it. Refreshing can add verified chat links to existing entries; clips without an available chat URL keep their Page link. Original-chat links are navigation metadata, excluded from follow-up research.
+Each clip Page entry also includes **Open original chat** when Gleaner can verify the conversation that created that clip. Every new Page save actively checks for the original private conversation URL and owner-only access, adds and reads back the **Original chat** backlink when both are verified, and reports why the link could not be added otherwise. Shared Pages omit the link. If the URL is unavailable for an owner-only Page, Gleaner asks once for the private URL so the same Page can be updated after verification. Refreshing can add verified chat links to existing entries; clips without an available chat URL keep their Page link. Original-chat links are navigation metadata, excluded from follow-up research.
 
 ### ChatGPT clip index file
 
@@ -843,6 +843,10 @@ When a merge to `main` changes the version, the [release workflow](.github/workf
 MIT © Shawn Sandy
 
 ## Changelog
+
+**Unreleased**
+
+- Require an original-chat backlink check for every ChatGPT Page clip, verify the saved hyperlink, backfill the same Page when provenance becomes available, and explicitly report unavailable or unverified links.
 
 **2.15.14** (2026-12-02)
 
