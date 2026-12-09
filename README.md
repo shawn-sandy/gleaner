@@ -844,7 +844,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.15** (2026-12-09)
 
 - Require an original-chat backlink check for every ChatGPT Page clip, verify the saved hyperlink, backfill the same Page when provenance becomes available, and explicitly report unavailable or unverified links.
 
