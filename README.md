@@ -853,6 +853,8 @@ MIT © Shawn Sandy
 
 - Add a separate ChatGPT rename skill for title suggestions, confirmed single-chat renames, and previewed batches with title readback, without changing clip saves.
 
+**2.15.16** (2026-12-11)
+
 - Give new Gleaner-only ChatGPT conversations descriptive title suggestions, using an authorized title tool only when available and verifying any rename; preserve existing titles and Claude behavior.
 
 **2.15.15** (2026-12-09)
