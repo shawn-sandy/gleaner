@@ -49,6 +49,7 @@ Every successful save or update displays the full clip directly in the ChatGPT c
 - [ ] Import succeeds in an eligible ChatGPT workspace
 - [ ] All five skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`) are discoverable
 - [ ] The glean skill shows its Gleaner icon
+- [ ] A new Gleaner-only ChatGPT conversation gets a concise `Gleaner — Topic — Purpose` title (or a suggested title if no authorized title tool is available); verify actual title readback when supported. Test Page, YouTube, chat-only and external destinations, then a follow-up edit, a second clip, a custom title and an unrelated conversation: no unwanted rename or duplicate save occurs. Claude title behavior remains unchanged.
 - [ ] URL clipping works without browser access
 - [ ] Accessible Chrome tab clipping works where the connector exposes tabs
 - [ ] Work browser clipping works in Work mode

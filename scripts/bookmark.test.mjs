@@ -243,3 +243,20 @@ test('YouTube transcript script waits for an ad and never opens the panel during
 
 // ChatGPT-only instruction boundaries and protected Claude compatibility files.
 await import('./chatgpt-pages.test.mjs');
+
+test('ChatGPT chat naming is scoped, verified, and non-blocking across save routes', () => {
+  const glean = read('plugins/gleaner/skills/glean/SKILL.md');
+  const pages = read('plugins/gleaner/skills/glean/references/chatgpt-pages.md');
+  const naming = glean.slice(glean.indexOf('**ChatGPT chat naming:**'), glean.indexOf('## Clip index'));
+  assert.match(glean, /name the conversation `Gleaner: <clip title>`/);
+  assert.match(naming, /In ChatGPT only/);
+  assert.match(naming, /first completed clip save/);
+  assert.match(naming, /Gleaner — Topic — Purpose/);
+  assert.match(naming, /Preserve an existing user-assigned title/);
+  assert.match(naming, /Never rename on updates, subsequent clips, searches, or collection refreshes/);
+  assert.match(naming, /authorized tool/);
+  assert.match(naming, /report success only when verified/);
+  assert.match(naming, /show the proposed title once/);
+  assert.match(naming, /title failure does not affect the save/);
+  assert.match(pages, /ChatGPT chat naming rule from glean step 7/);
+});
