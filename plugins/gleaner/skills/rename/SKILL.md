@@ -1,0 +1,32 @@
+---
+name: rename
+description: Suggest descriptive ChatGPT conversation titles or explicitly rename a current Gleaner chat or a batch of verified Gleaner conversations. Use for "suggest chat title", "rename this chat", "rename this chat to", or "rename my Gleaner chats". Never invoke as part of saving, editing, or collecting clips.
+---
+
+# Rename Gleaner conversations
+
+Use only in ChatGPT. In Claude Code, Claude web, or Cowork, explain that ChatGPT conversation renaming is unsupported here; do not change session names or files. Keep this workflow separate from saving clips.
+
+## Commands and scope
+
+- **Suggest chat title:** Read the requested conversation's actual content or verified clip metadata and return a descriptive title. Never write.
+- **Rename this chat:** Identify the current ChatGPT conversation by a verified stable conversation ID or URL, read its actual title, and propose a new title. If the request includes an exact title, use it verbatim after checking it is nonempty and accepted by the host.
+- **Rename my Gleaner chats:** Search or list conversations only in the requested scope (for example, a specified project). Read candidates and verify Gleaner activity using clip content, tags, or saved-clip confirmations; the title alone is not proof. Deduplicate by verified conversation ID. Report incomplete discovery rather than claiming all chats were found. Do not include unrelated chats.
+
+For derived titles, use the first meaningful clip or the conversation's main topic: Gleaner — Source or Topic — Specific Subject. Avoid fabricated details, generic labels, sensitive personal information, and duplicate prefixes. If there is insufficient context, ask rather than guessing.
+
+## Preview and confirmation
+
+Before any write, display the verified conversation link or identifier, its exact current title, and the proposed title. Skip unchanged titles. For a batch, list each proposed change and skipped or uncertain candidates. Preserve manually assigned titles and titles of unknown provenance by default; only include such a title for replacement after the person explicitly selects that specific conversation and approves its old-to-new change. Never assume a generic title proves automatic origin.
+
+Wait for explicit confirmation of the displayed plan, even for a single chat or exact-title request. Apply only confirmed rows; confirmation is not reusable for a later request or changed plan. A new title, a changed target, or a changed current title requires a fresh preview and confirmation. Cancellation makes no changes.
+
+## Apply and verify
+
+1. Discover a documented conversation title read/write capability. Prefer a native authorized title tool. For an explicit confirmed rename only, a permitted browser tool may use the visible ChatGPT conversation Rename menu if it can verify the exact conversation identity; do not use hidden endpoints, session credentials, or browser automation to bypass a restriction or refusal. Do not assume a browser tab is the current chat.
+2. If no authorized write capability or exact target identity is available, return the suggested title and manual Rename menu instructions. State that no title changed. Never claim success based on a suggestion.
+3. Immediately before each write, reread the stable conversation identity and current title. If either differs from the confirmed preview, skip that row and request fresh confirmation. Never rename a different chat, move, delete, archive, or modify its content, clips, collection, or preferences.
+4. Apply the confirmed title once, then independently read back the actual title for that same conversation ID or URL. Mark renamed only if the readback exactly matches. On refusal, stop that row; on uncertain write outcome, reread before any further action and never blindly retry. If verification remains unavailable, report the outcome as unverified and stop the batch.
+5. Report verified renamed, unchanged, skipped, failed, and unverified rows separately. Include old and new titles and verified links where available. Never claim a full batch succeeded if any result is uncertain.
+
+Do not invoke this skill during automatic clip naming or save completion. The existing clip-saving title suggestion and native-tool safeguards remain unchanged.
