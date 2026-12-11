@@ -849,7 +849,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.17** (2026-12-11)
 
 - Add a separate ChatGPT rename skill for title suggestions, confirmed single-chat renames, and previewed batches with title readback, without changing clip saves.
 
