@@ -49,6 +49,7 @@ Every successful save or update displays the full clip directly in the ChatGPT c
 - [ ] Import succeeds in an eligible ChatGPT workspace
 - [ ] All five skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`) are discoverable
 - [ ] The glean skill shows its Gleaner icon
+- [ ] Run the [ChatGPT chat naming scenarios](#chatgpt-chat-naming-scenarios), using the actual title capability exposed by the host; never simulate a successful rename in a live test.
 - [ ] URL clipping works without browser access
 - [ ] Accessible Chrome tab clipping works where the connector exposes tabs
 - [ ] Work browser clipping works in Work mode
@@ -112,3 +113,25 @@ Marketplace import, browser, and Drive behavior require live manual testing. Rep
 - Confirm that no result claims the file was added to Project Sources or that a previously uploaded project copy refreshed automatically.
 
 These are maintainer-run behavior checks; static validation does not establish live Library or Project behavior.
+
+## ChatGPT chat naming scenarios
+
+Run these with an eligible workspace and the imported PR version. Record the host, available title tools, starting title provenance, observed title after completion, and whether a suggestion appeared. Use test conversations, not existing personal chats. Where a guarded native title tool is unavailable, verify the suggestion path; mark automatic rename scenarios blocked rather than passing them by simulation.
+
+| Scenario | Expected outcome |
+| --- | --- |
+| First article save to Page, chat-only, and external destination (separate new chats) | One concise proposal; rename only with verified system-generated title and atomic conditional write; otherwise one suggestion. Clip and tag still delivered. |
+| First YouTube save, including explicitly authorized link-only clip | Same naming policy, with a source-grounded video topic; exactly one plain-text Gleaner clip tag and an explicit title outcome before the preview, even if a video card appears. |
+| First delivery after confirmed storage fallback | One proposal; no additional save or storage retry. |
+| Uncertain Page write, duplicate skip, or aborted save | No naming attempt before completed delivery. |
+| Existing manually assigned title or unknown title provenance | No write; eligible first clip may receive one suggestion. |
+| Current title already matches proposal | No write or duplicate suggestion. |
+| Title changes after read, before conditional write | Write rejected; preserve changed title; no retry, one suggestion. |
+| Tool missing or lacks atomic conditional write | One suggestion; no attempted rename, Page rename, or browser workaround. |
+| Rename refused, times out, or returns unverified identity/title | No second write; read back only if possible; report actual outcome. |
+| Second save, update, follow-up, duplicate completion, or lost session state | No second naming attempt or suggestion. |
+| Unrelated chat, search, or collection refresh | No naming mutation or suggestion. |
+| Long source title with markup, repeated prefix, or line breaks | Single-line plain-text title; aim for 70 characters or fewer, no truncated words. |
+| Claude Code desktop first clip | Existing `Gleaner: <clip title>` behavior unchanged. |
+
+Repository checks verify the instruction contract, not the host's actual title API or runtime behavior.

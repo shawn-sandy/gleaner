@@ -60,13 +60,22 @@ Resolve destinations through glean’s shared preferences. When no explicit, ret
 
 Save the complete source-grounded clip, including verified video metadata, tags, useful description links, sourced Key moments, and limitations. After a verified save, show the complete readable clip in chat alongside the returned Page link or actual delivery receipt, unless this request explicitly asks for a short response, Page-only delivery, or another supported preview exception. Do not report a successful save from an attempted write alone, or substitute a link-only receipt for the normal full preview.
 
+**Required ChatGPT video completion gate:** A fetched transcript, a video card, or a “Saved” badge is not completion. Before emitting the final response for every completed video save or update (including transcript, description, link-only, parts, chat-only delivery, Page, external destination, and Fallback), reread glean step 7 in the same plugin's sibling `../glean/SKILL.md` and execute its tag and naming rules. Do not route to a different installed Gleaner version. Keep the response in this order:
+
+1. State the actual storage or chat-only delivery outcome and source basis.
+2. On its own plain-text line, outside the clip, emit exactly one `Gleaner clip · <Saved date> · <clip title> · <Category> · #tag #tag #tag · <Source URL>` tag using the final clip metadata and canonical watch URL. This is required even when the user opts out of a clip list or collection, and with an explicit short/no-preview request.
+3. For an eligible first completed clip in a Gleaner-only conversation, apply glean's ChatGPT chat naming rule once. If guarded title management is unavailable, use the exact fallback label `Automatic chat renaming unavailable. Suggested conversation title: <proposed title>` outside the clip. If the title is protected, the write is rejected, or the outcome is uncertain, state that actual limitation instead; preserve the title and never retry. For subsequent clips or updates, omit the title suggestion and make no title write.
+4. Display the full readable clip once with its source metadata, limitations, and timestamp links, subject to glean's current-request preview exceptions. Do not use a video card, a generic summary, or a status badge as a substitute for the required plain-text tag line or title outcome.
+
+Check these elements before final delivery; if a completed save lacks a required tag or title outcome, supply the missing text in the same reply without resaving or repeating a naming attempt. A failed, uncertain, declined, or skipped save is not a completed clip and must not trigger a tag or title decision. This gate is ChatGPT-only and does not change Claude's delivery or extraction.
+
 An explicit Markdown export uses the current clip and the host’s supported file-delivery route. Do not automatically produce HTML companions or claim that a Page or attachment will open in a particular mobile pane.
 
 ### Continue or correct a saved clip
 
 For later requests such as “add a workflow list”, “include the commands”, or “correct the tool name”, identify the retained clip and use supported source material. When updating a retained Page clip from this session in place, read the current Page, preserve manual changes and existing notes, and update the same Page using guarded operations. For other cases, follow glean’s update and updated-copy rules. If several clips could match, ask which one.
 
-After each verified edit, show the complete updated clip under the same presentation rules. Do not refetch the video merely to change its presentation or move existing content to a Page. A failed content read must not erase an earlier sourced summary. For an older clip from another session, follow glean’s updated-copy policy rather than silently overwriting it.
+After each verified edit, run the required ChatGPT video completion gate above, including the chat tag but no repeated title suggestion or rename, and show the complete updated clip under the same presentation rules. Do not refetch the video merely to change its presentation or move existing content to a Page. A failed content read must not erase an earlier sourced summary. For an older clip from another session, follow glean’s updated-copy policy rather than silently overwriting it.
 
 ## Get the video
 

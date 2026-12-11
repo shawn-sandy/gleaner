@@ -243,3 +243,61 @@ test('YouTube transcript script waits for an ad and never opens the panel during
 
 // ChatGPT-only instruction boundaries and protected Claude compatibility files.
 await import('./chatgpt-pages.test.mjs');
+
+const namingGlean = read('plugins/gleaner/skills/glean/SKILL.md');
+const naming = namingGlean.slice(namingGlean.indexOf('**ChatGPT chat naming:**'), namingGlean.indexOf('## Clip index'));
+const scenarios = read('docs/chatgpt-marketplace.md').split('## ChatGPT chat naming scenarios')[1];
+const namingCases = [
+  ['first article/video or fallback', /first completed clip save or delivered chat-only clip \(including Fallback\)/, /First YouTube save/],
+  ['uncertain save', /Do not treat an uncertain Page write, a skipped duplicate, or an aborted save as a completed clip/, /Uncertain Page write/],
+  ['unrelated conversation or subsequent save', /Never rename on updates, subsequent clips, searches, collection refreshes, or conversations that began with unrelated work/, /Unrelated chat/],
+  ['manual or unknown title', /Preserve all user-assigned titles and any title of unknown provenance/, /Existing manually assigned title/],
+  ['title provenance and race protection', /atomic conditional rename that rejects a changed title or revision/, /Title changes after read/],
+  ['already matching title', /if the title already matches the proposal, do not write/, /Current title already matches proposal/],
+  ['missing tool or provenance', /conditional write capability is missing, skip the write and suggest the proposed title once/, /Tool missing or lacks atomic conditional write/],
+  ['attempt or timeout', /Mark the write attempted before calling the tool/, /Rename refused, times out/],
+  ['lost state or duplicate', /If this record is lost or prior naming cannot be ruled out/, /Second save, update, follow-up, duplicate completion, or lost session state/],
+  ['unverified result', /reconcile by readback only if available; never retry the write/, /returns unverified identity/],
+  ['title normalization', /Aim for 70 characters or fewer/, /Long source title with markup/],
+];
+
+for (const [scenario, instruction, expected] of namingCases) {
+  test(`ChatGPT naming instruction contract: ${scenario}`, () => {
+    assert.match(naming, instruction);
+    assert.match(scenarios, expected);
+  });
+}
+
+test('ChatGPT naming preserves host boundaries, presentation, and non-blocking fallback', () => {
+  const pages = read('plugins/gleaner/skills/glean/references/chatgpt-pages.md');
+  const youtube = read('plugins/gleaner/skills/youtube/SKILL.md');
+  assert.match(namingGlean, /name the conversation `Gleaner: <clip title>`/);
+  assert.match(naming, /In ChatGPT only/);
+  assert.match(naming, /Gleaner — Topic — Purpose/);
+  assert.match(naming, /Never infer title provenance from its text/);
+  assert.match(naming, /verified active conversation identity/);
+  assert.match(naming, /report success only when verified/);
+  assert.match(naming, /title failure does not affect the save/);
+  assert.match(naming, /A previously issued suggestion is not repeated/);
+  assert.match(naming, /remove line breaks, control characters, markup, and repeated Gleaner prefixes/);
+  assert.match(pages, /ChatGPT chat naming rule from glean step 7/);
+  assert.match(youtube, /glean step 7/);
+  assert.match(scenarios, /not the host's actual title API or runtime behavior/);
+});
+
+test('ChatGPT YouTube completion explicitly emits the tag and first-save naming outcome', () => {
+  const youtube = read('plugins/gleaner/skills/youtube/SKILL.md');
+  const gate = youtube.slice(youtube.indexOf('**Required ChatGPT video completion gate:**'), youtube.indexOf('An explicit Markdown export'));
+  const blocked = read('plugins/gleaner/skills/youtube/references/chatgpt-blocked-content.md');
+  assert.match(gate, /reread glean step 7 in the same plugin's sibling/);
+  assert.match(gate, /Gleaner clip · <Saved date> · <clip title> · <Category> · #tag #tag #tag · <Source URL>/);
+  assert.match(gate, /required even when the user opts out of a clip list or collection/);
+  assert.match(gate, /Automatic chat renaming unavailable. Suggested conversation title: <proposed title>/);
+  assert.match(gate, /subsequent clips or updates, omit the title suggestion/);
+  assert.match(gate, /without resaving or repeating a naming attempt/);
+  assert.match(gate, /failed, uncertain, declined, or skipped save/);
+  assert.match(gate, /ChatGPT-only and does not change Claude/);
+  assert.match(gate, /video card, a generic summary, or a status badge/);
+  assert.match(blocked, /run the required video completion gate/);
+  assert.match(youtube, /After each verified edit, run the required ChatGPT video completion gate/);
+});

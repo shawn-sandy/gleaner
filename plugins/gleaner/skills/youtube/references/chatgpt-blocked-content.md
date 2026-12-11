@@ -44,7 +44,7 @@ Reuse glean's preference resolution, duplicate checks, destination, format, save
 - No TL;DR, How it works, Key moments, Notable details, or Takeaways. Preserve only links and metadata actually verified. Use `Other` when no topic is known; use grounded tags such as `#youtube`, `#video`, and `#bookmark` rather than guessing a topic.
 - The normal follow-up prompt. Fill the shared bookmark's `description`, `summary`, and `why_it_matters` with empty strings and `key_points` with an empty array. Put the content-status sentence in `limitations` so the preview visibly states that no summary was produced. Do not add preferences or a new schema.
 
-Confirm the actual delivery or storage outcome and label it "link-only bookmark." Claim a duplicate was avoided only when the retained session record or an actual duplicate check establishes that. If the destination cannot check duplicates, disclose that limitation rather than saying "no duplicate was created."
+Confirm the actual delivery or storage outcome and label it "link-only bookmark." In ChatGPT, run the required video completion gate in [the YouTube skill](../SKILL.md#save-and-show-the-result), including the standalone chat tag and eligible first-save title decision, before the final reply. Claim a duplicate was avoided only when the retained session record or an actual duplicate check establishes that. If the destination cannot check duplicates, disclose that limitation rather than saying "no duplicate was created."
 
 ## Add content to an existing clip
 
