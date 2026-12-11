@@ -121,7 +121,7 @@ Run these with an eligible workspace and the imported PR version. Record the hos
 | Scenario | Expected outcome |
 | --- | --- |
 | First article save to Page, chat-only, and external destination (separate new chats) | One concise proposal; rename only with verified system-generated title and atomic conditional write; otherwise one suggestion. Clip and tag still delivered. |
-| First YouTube save, including explicitly authorized link-only clip | Same naming policy, with a source-grounded video topic. |
+| First YouTube save, including explicitly authorized link-only clip | Same naming policy, with a source-grounded video topic; exactly one plain-text Gleaner clip tag and an explicit title outcome before the preview, even if a video card appears. |
 | First delivery after confirmed storage fallback | One proposal; no additional save or storage retry. |
 | Uncertain Page write, duplicate skip, or aborted save | No naming attempt before completed delivery. |
 | Existing manually assigned title or unknown title provenance | No write; eligible first clip may receive one suggestion. |

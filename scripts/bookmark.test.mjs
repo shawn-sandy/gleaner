@@ -284,3 +284,20 @@ test('ChatGPT naming preserves host boundaries, presentation, and non-blocking f
   assert.match(youtube, /glean step 7/);
   assert.match(scenarios, /not the host's actual title API or runtime behavior/);
 });
+
+test('ChatGPT YouTube completion explicitly emits the tag and first-save naming outcome', () => {
+  const youtube = read('plugins/gleaner/skills/youtube/SKILL.md');
+  const gate = youtube.slice(youtube.indexOf('**Required ChatGPT video completion gate:**'), youtube.indexOf('An explicit Markdown export'));
+  const blocked = read('plugins/gleaner/skills/youtube/references/chatgpt-blocked-content.md');
+  assert.match(gate, /reread glean step 7 in the same plugin's sibling/);
+  assert.match(gate, /Gleaner clip · <Saved date> · <clip title> · <Category> · #tag #tag #tag · <Source URL>/);
+  assert.match(gate, /required even when the user opts out of a clip list or collection/);
+  assert.match(gate, /Automatic chat renaming unavailable. Suggested conversation title: <proposed title>/);
+  assert.match(gate, /subsequent clips or updates, omit the title suggestion/);
+  assert.match(gate, /without resaving or repeating a naming attempt/);
+  assert.match(gate, /failed, uncertain, declined, or skipped save/);
+  assert.match(gate, /ChatGPT-only and does not change Claude/);
+  assert.match(gate, /video card, a generic summary, or a status badge/);
+  assert.match(blocked, /run the required video completion gate/);
+  assert.match(youtube, /After each verified edit, run the required ChatGPT video completion gate/);
+});
