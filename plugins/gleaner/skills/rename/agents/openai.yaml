@@ -1,0 +1,6 @@
+interface:
+  display_name: Gleaner Rename
+  short_description: Preview and rename verified ChatGPT conversations
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  default_prompt: Suggest a descriptive title for this Gleaner chat.

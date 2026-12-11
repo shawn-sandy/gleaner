@@ -77,7 +77,7 @@ Gleaner: Here's "Motion timing guidelines" as an HTML file, filed under Design E
 
 ## Skills
 
-Gleaner includes five skills:
+Gleaner includes six skills:
 
 | Skill | Claude Code command | Use it for |
 | --- | --- | --- |
@@ -86,12 +86,13 @@ Gleaner includes five skills:
 | [preferences](plugins/gleaner/skills/preferences/SKILL.md) | `/gleaner:preferences` | Shared destinations, formats, setup, and sync |
 | [follow-up](plugins/gleaner/skills/follow-up/SKILL.md) | `/gleaner:follow-up` | Suggest three follow-ups for a saved clip and save them to it, or ask what you want to do next |
 | [collection](plugins/gleaner/skills/collection/SKILL.md) | `/gleaner:collection` | Open, create, or refresh a private collection of Gleaner clip Pages in ChatGPT |
+| [rename](plugins/gleaner/skills/rename/SKILL.md) | `/gleaner:rename` | Suggest or explicitly rename verified ChatGPT conversations after preview and confirmation |
 
 Use plain-language requests or invoke a command directly in Claude Code. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
 
 ## ChatGPT marketplace
 
-Gleaner uses the same GitHub marketplace manifest for Claude and ChatGPT. In ChatGPT workspaces that support GitHub marketplace imports, import `https://github.com/shawn-sandy/gleaner` from the workspace's Plugins settings. The root manifest registers all five skills (`glean`, `youtube`, `preferences`, `follow-up`, and `collection`) through the Gleaner plugin. Browser and Google Drive access must be connected separately; importing the plugin does not grant them.
+Gleaner uses the same GitHub marketplace manifest for Claude and ChatGPT. In ChatGPT workspaces that support GitHub marketplace imports, import `https://github.com/shawn-sandy/gleaner` from the workspace's Plugins settings. The root manifest registers all six skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`, and `rename`) through the Gleaner plugin. Browser and Google Drive access must be connected separately; importing the plugin does not grant them.
 
 See [ChatGPT marketplace setup and compatibility](docs/chatgpt-marketplace.md) for installation, supported browser surfaces, limitations, and a manual test checklist. ChatGPT marketplace import requires verification in an eligible workspace.
 
@@ -537,6 +538,10 @@ A clip list is one place that lists every clip you save, wherever it went, inclu
 
 Say "don't list this" to save a clip without a row, and "stop my clip list" to turn it off; neither deletes anything. A row that can't be added never changes the save: the clip is already kept, and Gleaner says the row is missing in one line. Finds still search your clips, not the list, and the list never counts as a duplicate. Updating a clip in the same session adds a row only when its link changed, so the newest row for a clip is the current one; on Drive an older row can point to the earlier version in the trash.
 
+### ChatGPT conversation renaming
+
+Ask `@gleaner suggest chat title` for a read-only suggestion, `@gleaner rename this chat` for a single-chat preview, or `@gleaner rename my Gleaner chats` for a batch preview. Confirm the exact changes before any title is written. The skill preserves manual and unknown titles unless individually approved, verifies actual titles after writing, and suggests manual renaming when no authorized tool is available. Clip saving remains unchanged.
+
 ### ChatGPT Page collection
 
 Ask `@gleaner open my Gleaner collection` to get the verified link to your private **Gleaner Clip Library**. Opening is read-only. Ask `@gleaner create my Gleaner Page collection` to set up an index of your native clip Pages and Gleaner conversations, or `@gleaner refresh my Gleaner Page collection` to add missing links without changing the originals or review queue. These requests need native ChatGPT Page tools and do not schedule updates or modify the separate Markdown index.
@@ -739,7 +744,7 @@ gleaner/
 │       │   └── icon.png            # 1,024 px plugin icon for Anthropic's directory, from gleaner-symbol.svg
 │       ├── README.md               # plugin README, shown as the Anthropic directory listing's description
 │       └── skills/
-│           ├── README.md           # usage guide for all five skills
+│           ├── README.md           # usage guide for all six skills
 │           ├── follow-up/
 │           │   ├── agents/
 │           │   │   └── openai.yaml # follow-up skill display metadata
@@ -790,7 +795,7 @@ npm ci
 npm run validate
 ```
 
-Run `npm run validate` before pushing. It checks all five Skills' YAML frontmatter and nonempty bodies, their `agents/openai.yaml` display metadata, marketplace and plugin JSON, required files, preference example schemas and destination references, and local file references in the Skills and installation guides. References include Markdown inline links, reference definitions, relative file paths with extensions in inline code, and metadata icons; fenced examples, remote URLs, and heading anchors are excluded. Markdownlint then checks repository Markdown using `.markdownlint-cli2.jsonc`.
+Run `npm run validate` before pushing. It checks all six Skills' YAML frontmatter and nonempty bodies, their `agents/openai.yaml` display metadata, marketplace and plugin JSON, required files, preference example schemas and destination references, and local file references in the Skills and installation guides. References include Markdown inline links, reference definitions, relative file paths with extensions in inline code, and metadata icons; fenced examples, remote URLs, and heading anchors are excluded. Markdownlint then checks repository Markdown using `.markdownlint-cli2.jsonc`.
 
 When `claude` is on `PATH`, validation also runs both existing strict checks:
 
@@ -845,6 +850,8 @@ MIT © Shawn Sandy
 ## Changelog
 
 **Unreleased**
+
+- Add a separate ChatGPT rename skill for title suggestions, confirmed single-chat renames, and previewed batches with title readback, without changing clip saves.
 
 - Give new Gleaner-only ChatGPT conversations descriptive title suggestions, using an authorized title tool only when available and verifying any rename; preserve existing titles and Claude behavior.
 

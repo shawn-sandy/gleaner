@@ -286,3 +286,20 @@ test('every new Page save explicitly verifies the originating chat backlink', ()
   assert.match(read('docs/chatgpt-pages-testing.md'), /Explicit same-Page repair/);
   assert.match(read('docs/chatgpt-pages-testing.md'), /Backlink write uncertain/);
 });
+
+test('explicit rename skill separates suggestions, confirmation, identity checks and verified outcomes', () => {
+  const rename = read('plugins/gleaner/skills/rename/SKILL.md');
+  assert.equal(parse(rename.split('---')[1]).name, 'rename');
+  assert.match(rename, /Suggest chat title.*Never write/);
+  assert.match(rename, /Wait for explicit confirmation.*even for a single chat/);
+  assert.match(rename, /titles of unknown provenance by default/);
+  assert.match(rename, /title alone is not proof/);
+  assert.match(rename, /Deduplicate by verified conversation ID/);
+  assert.match(rename, /Immediately before each write, reread the stable conversation identity and current title/);
+  assert.match(rename, /independently read back the actual title for that same conversation ID or URL/);
+  assert.match(rename, /never blindly retry/);
+  assert.match(rename, /no authorized write capability or exact target identity/);
+  assert.match(rename, /Never claim success based on a suggestion/);
+  assert.match(rename, /Do not invoke this skill during automatic clip naming/);
+  assert.match(rename, /do not change session names or files/);
+});

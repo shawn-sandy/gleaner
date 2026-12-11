@@ -1,6 +1,6 @@
 # ChatGPT marketplace installation
 
-Gleaner is distributed from the same GitHub repository as its Claude plugin. The marketplace manifest is at `.claude-plugin/marketplace.json` and points to `plugins/gleaner`. Its five skills are `glean`, `youtube`, `preferences`, `follow-up`, and `collection`.
+Gleaner is distributed from the same GitHub repository as its Claude plugin. The marketplace manifest is at `.claude-plugin/marketplace.json` and points to `plugins/gleaner`. Its six skills are `glean`, `youtube`, `preferences`, `follow-up`, `collection`, and `rename`.
 
 ## Import into ChatGPT
 
@@ -47,7 +47,7 @@ Every successful save or update displays the full clip directly in the ChatGPT c
 ## Validation checklist
 
 - [ ] Import succeeds in an eligible ChatGPT workspace
-- [ ] All five skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`) are discoverable
+- [ ] All six skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`, `rename`) are discoverable
 - [ ] The glean skill shows its Gleaner icon
 - [ ] Run the [ChatGPT chat naming scenarios](#chatgpt-chat-naming-scenarios), using the actual title capability exposed by the host; never simulate a successful rename in a live test.
 - [ ] URL clipping works without browser access
