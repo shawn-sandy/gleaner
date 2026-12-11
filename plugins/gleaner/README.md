@@ -13,8 +13,9 @@ Ask Gleaner in plain language to keep a web page, a YouTube video, or just the p
 | [follow-up](skills/follow-up/SKILL.md) | Suggest three next steps for a saved clip and save them into it |
 | [collection](skills/collection/SKILL.md) | Open, create, or refresh a native ChatGPT collection of clip Pages and Gleaner conversations |
 | [preferences](skills/preferences/SKILL.md) | Set up, show, update, reset, or sync default destinations and formats |
+| [rename](skills/rename/SKILL.md) | Suggest or explicitly rename verified ChatGPT conversations after preview and confirmation; ChatGPT only |
 
-You don't have to pick a skill: describe what you want and Claude loads the right one. In Claude Code you can also call each one directly, such as `/gleaner:glean`.
+You don't have to pick a skill: describe what you want and Claude loads the right one. In Claude Code you can also call supported skills directly, such as `/gleaner:glean`. The Rename skill is ChatGPT-only and reports unsupported in Claude. See the [skills usage guide](skills/README.md) for examples.
 
 ## What Gleaner reads, writes, and sends
 

@@ -9,7 +9,7 @@ Gleaner ships six skills. You don't have to pick one: describe what you want, an
 | [youtube](youtube/SKILL.md) | `/gleaner:youtube` | YouTube videos and moments from them |
 | [follow-up](follow-up/SKILL.md) | `/gleaner:follow-up` | Three suggested next steps for a saved clip, saved into it |
 | [collection](collection/SKILL.md) | `/gleaner:collection` | Open, create, or refresh a native ChatGPT collection of clip Pages and Gleaner conversations |
-| [rename](rename/SKILL.md) | `/gleaner:rename` | Suggest or explicitly rename verified ChatGPT conversations after preview and confirmation |
+| [rename](rename/SKILL.md) | `/gleaner:rename` | Suggest or explicitly rename verified conversations in ChatGPT only; Claude reports unsupported |
 
 The youtube skill handles only what's different about video: reading the video's transcript or description and its channel, and writing a summary with timestamped key moments. Everything else (notes, parts, destinations, categories, saving, and search) comes from glean. A video clip lands in the same folder, with the same categories and tags, as a page clip, and "what did I save about X?" finds both.
 
@@ -171,6 +171,41 @@ suggest follow-ups for my view transitions clip
 ```
 
 Gleaner reads the clip's link, TL;DR, note, content, and the links inside it, then suggests three follow-ups, each tied to something in the clip, such as reading a linked page, moving the post your note mentions forward, or comparing it with clips that share its tags. Pick one, or say what you'd rather do. When the clip has no note, takeaways, or links to work from, Gleaner asks what you want instead of guessing. If your session lists a skill that turns a video or page into something, such as youtube-to-blog, one follow-up may hand the clip to it; Gleaner never suggests a skill your session doesn't list. The follow-ups are saved after the clip's takeaways, under a dated Follow-ups heading. A clip from an earlier session is never edited: you get an updated copy that links to the original. Nothing else is saved unless you ask.
+
+## rename: ChatGPT conversation titles
+
+Gleaner 2.15.16 introduced one descriptive title suggestion after the first completed clip in an eligible new Gleaner-only ChatGPT conversation. It can automatically rename only with verified current-chat identity, system-generated title provenance, and a native conditional title write. Otherwise it returns a suggestion, without claiming that the title changed. Subsequent saves, clip edits, and follow-ups do not repeat the suggestion; existing manual titles are preserved. Video saves follow the same first-save rule, including link-only clips when authorized.
+
+The separate Rename skill in 2.15.17 is for explicit title work, never for automatic clip naming or clip storage. Use these examples in ChatGPT with Gleaner enabled:
+
+```text
+@gleaner suggest chat title
+@gleaner rename this chat
+@gleaner rename this chat to "Gleaner — Web Accessibility — W3C Fundamentals"
+@gleaner rename my Gleaner chats in this project
+```
+
+For a title suggestion, no write occurs. For any rename, Gleaner verifies the conversation identity and actual current title, shows the old and proposed title and the conversation link, and waits for explicit confirmation. If it cannot identify the current conversation, provide its exact ChatGPT conversation URL. For example:
+
+```text
+Preview renaming this exact ChatGPT conversation: <conversation URL>.
+Proposed title: Gleaner — Web Accessibility — W3C Fundamentals.
+Do not apply yet.
+```
+
+After checking the preview, confirm the exact row you want changed, or cancel:
+
+```text
+Confirm only the verified conversation at <conversation URL> from
+<current title> to Gleaner — Web Accessibility — W3C Fundamentals.
+Cancel the proposed rename.
+```
+
+For batch requests, limit the scope to a project or named conversation links. Gleaner verifies actual clip activity rather than relying on title prefixes, preserves manual and unknown-origin titles unless individually selected and approved, and reports skipped or uncertain candidates. Confirm only the rows you want changed. If a preview becomes stale because the title or target changed, Gleaner skips the change and requests a fresh preview and approval.
+
+The agent uses an authorized native title capability when available, or a permitted browser's visible ChatGPT Rename menu for explicit approved renames. If no verified write path exists, it returns the proposed title and manual Rename instructions; no title is changed. After writing, it independently reads the actual title back and reports verified, unchanged, skipped, failed, or unverified outcomes. No clips, collections, preferences, or conversation content are changed.
+
+This feature is ChatGPT-only. In Claude Code, Claude web, or Cowork, the `/gleaner:rename` skill reports that ChatGPT renaming is unsupported; it does not rename Claude sessions or files.
 
 ## More help
 
