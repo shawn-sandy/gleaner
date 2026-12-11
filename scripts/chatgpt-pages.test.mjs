@@ -286,3 +286,21 @@ test('every new Page save explicitly verifies the originating chat backlink', ()
   assert.match(read('docs/chatgpt-pages-testing.md'), /Explicit same-Page repair/);
   assert.match(read('docs/chatgpt-pages-testing.md'), /Backlink write uncertain/);
 });
+
+test('ChatGPT first-save chat titles are structured, capability-gated, and non-destructive', () => {
+  const naming = glean.slice(glean.indexOf('**Tagging the chat.**'), glean.indexOf('## Clip index'));
+  assert.match(naming, /Gleaner \| <Content type> \| <Topic>/);
+  assert.match(naming, /first clip is successfully saved or delivered, including a completed Fallback/);
+  assert.match(naming, /Gleaner \| Video \| Claude Code Best Practices/);
+  assert.match(naming, /Gleaner \| Article \| Claude Personal Finance/);
+  assert.match(naming, /supported tool to rename the current conversation/);
+  assert.match(naming, /report a rename only on confirmed success/);
+  assert.match(naming, /Suggested chat title:/);
+  assert.match(naming, /never imply the sidebar title changed/);
+  assert.match(naming, /never rename on updates or subsequent saves/);
+  assert.match(naming, /Preserve an explicitly chosen title/);
+  assert.match(naming, /leave conversations that began with other work unchanged/);
+  assert.match(naming, /leave the saved clip title, Type metadata, filenames, Page titles, and chat tag line unchanged/);
+  assert.match(naming, /Gleaner clip · <Saved date>/);
+  assert.match(naming, /On Claude, keep the existing behavior:.*Gleaner: <clip title>/);
+});

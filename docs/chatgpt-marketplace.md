@@ -44,10 +44,18 @@ See the [Page acceptance and regression checklist](chatgpt-pages-testing.md). Li
 
 Every successful save or update displays the full clip directly in the ChatGPT conversation, including on mobile and when the destination is Drive or another service. Render normal Markdown headings, lists, and links outside a surrounding code block, preserving metadata, notes, source limitations, timestamp links, Follow-ups, and the final copyable prompt. Put verified attachment and destination links afterward; label Markdown chat attachments `Download Markdown (.md)`, without promising that tapping opens a preview pane. A file card, download link, or short summary alone does not satisfy this rule. An available interactive component may supplement the inline content, but raw HTML is never assumed to execute. Explicit short-preview, download-only, and no-preview requests still apply; without attachments, a chat-only save must deliver its full content inline once. If a response limit prevents completion, identify what remains and offer to continue rather than silently truncating. The [bookmark preview guide](bookmark-previews.md) documents equivalent Claude Code output, HTML storage, and Markdown fallbacks. No new connection or preference is needed for a text preview.
 
+## Conversation titles
+
+After the first save in a Gleaner-started ChatGPT conversation, the proposed name is `Gleaner | <Content type> | <Topic>`. For example, a YouTube clip may use `Gleaner | Video | Claude Code Best Practices`, while a saved article may use `Gleaner | Article | Claude Personal Finance`. A supported native title tool may set it; otherwise Gleaner shows a suggested title for manual renaming. The saved clip title and the searchable activity tag remain unchanged. Existing manually chosen chat names and subsequent saves or updates do not trigger renaming. Claude's existing naming remains unchanged.
+
 ## Validation checklist
 
 - [ ] Import succeeds in an eligible ChatGPT workspace
 - [ ] All five skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`) are discoverable
+- [ ] A new Gleaner-started ChatGPT chat's first article or YouTube save proposes the corresponding Article or Video title; when a native rename tool confirms success, verify the sidebar title
+- [ ] Without a native rename tool, the receipt shows the suggested title once without claiming a rename; a delivered fallback is treated as a first save, while a failed or cancelled save is not
+- [ ] Subsequent saves and updates leave the chat title alone; manually named and unrelated chats keep their names, and clip/Page titles, metadata, filenames, and activity tags are unchanged
+- [ ] Claude retains its existing `Gleaner: <clip title>` naming behavior
 - [ ] The glean skill shows its Gleaner icon
 - [ ] URL clipping works without browser access
 - [ ] Accessible Chrome tab clipping works where the connector exposes tabs
