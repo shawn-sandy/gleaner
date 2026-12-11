@@ -844,7 +844,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.16** (2026-12-11)
 
 - Give new Gleaner-only ChatGPT conversations descriptive title suggestions, using an authorized title tool only when available and verifying any rename; preserve existing titles and Claude behavior.
 
