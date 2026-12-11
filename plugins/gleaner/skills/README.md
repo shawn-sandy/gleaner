@@ -1,15 +1,15 @@
 # Gleaner skills
 
-Gleaner ships six skills. You don't have to pick one: describe what you want, and Claude loads the right skill from your words and the page you're on. In Claude Code you can also call each one directly.
+Gleaner ships six skills. In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection and Rename work only in ChatGPT.
 
-| Skill | Claude Code command | Use it for |
-| --- | --- | --- |
-| [glean](glean/SKILL.md) | `/gleaner:glean` | Web pages, parts of pages, Claude's answers about them, and finding saved clips |
-| [preferences](preferences/SKILL.md) | `/gleaner:preferences` | Shared destinations, formats, setup, show, update, reset, and sync |
-| [youtube](youtube/SKILL.md) | `/gleaner:youtube` | YouTube videos and moments from them |
-| [follow-up](follow-up/SKILL.md) | `/gleaner:follow-up` | Three suggested next steps for a saved clip, saved into it |
-| [collection](collection/SKILL.md) | `/gleaner:collection` | Open, create, or refresh a native ChatGPT collection of clip Pages and Gleaner conversations |
-| [rename](rename/SKILL.md) | `/gleaner:rename` | Suggest or explicitly rename verified conversations in ChatGPT only; Claude reports unsupported |
+| Skill | ChatGPT example | Claude Code command | Use it for |
+| --- | --- | --- | --- |
+| [glean](glean/SKILL.md) | `@gleaner save this page` | `/gleaner:glean` | Web pages, parts of pages, Claude's answers about them, and finding saved clips |
+| [preferences](preferences/SKILL.md) | `@gleaner set up my save preferences` | `/gleaner:preferences` | Shared destinations, formats, setup, show, update, reset, and sync |
+| [youtube](youtube/SKILL.md) | `@gleaner save this video` | `/gleaner:youtube` | YouTube videos and moments from them |
+| [follow-up](follow-up/SKILL.md) | `@gleaner suggest follow-ups for this clip` | `/gleaner:follow-up` | Three suggested next steps for a saved clip, saved into it |
+| [collection](collection/SKILL.md) | `@gleaner open my Gleaner collection` | Not supported (ChatGPT only) | Open, create, or refresh a native ChatGPT collection of clip Pages and Gleaner conversations |
+| [rename](rename/SKILL.md) | `@gleaner suggest chat title` | Not supported (ChatGPT only) | Suggest or explicitly rename verified conversations in ChatGPT only; Claude reports unsupported |
 
 The youtube skill handles only what's different about video: reading the video's transcript or description and its channel, and writing a summary with timestamped key moments. Everything else (notes, parts, destinations, categories, saving, and search) comes from glean. A video clip lands in the same folder, with the same categories and tags, as a page clip, and "what did I save about X?" finds both.
 
@@ -23,7 +23,7 @@ The rename does not change existing clips or plain-language requests such as "sa
 
 ## preferences: shared save settings
 
-Gleaner skips first-save setup for its built-in defaults: an editable Page in ChatGPT and chat delivery in Claude. Page creation requires no setup or test Page; creation and readback establish the save. It mentions preference setup once instead. Run `/gleaner:preferences setup` to choose a verified default destination, a format (left unset by default, so chat clips are Markdown in ChatGPT and HTML in Claude, and stored clips are Markdown where supported; `default_format` is written only if you pick `auto` or `markdown`), and optional Drive sync, or choose “just this save” to keep session settings. Existing environment defaults remain when setup is skipped. Both page and video saves use the same preferences.
+Gleaner skips first-save setup for its built-in defaults: an editable Page in ChatGPT and chat delivery in Claude. Page creation requires no setup or test Page; creation and readback establish the save. It mentions preference setup once instead. Ask `@gleaner set up my save preferences` in ChatGPT or run `/gleaner:preferences setup` in Claude Code to choose a verified default destination, a format (left unset by default, so chat clips are Markdown in ChatGPT and HTML in Claude, and stored clips are Markdown where supported; `default_format` is written only if you pick `auto` or `markdown`), and optional Drive sync, or choose “just this save” to keep session settings. Existing environment defaults remain when setup is skipped. Both page and video saves use the same preferences.
 
 ```text
 /gleaner:preferences setup

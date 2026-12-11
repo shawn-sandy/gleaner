@@ -12,6 +12,10 @@ Gleaner is distributed from the same GitHub repository as its Claude plugin. The
 
 Workspace menus, marketplace availability, and import permissions depend on the account and admin policy. If marketplace import is unavailable, use the individual Skill installation flow instead.
 
+## Invoke Gleaner
+
+In the ChatGPT composer, type `@` and select the installed Gleaner plugin, then ask for a task, such as `@gleaner save this page`, `@gleaner save this video`, or `@gleaner suggest chat title`. ChatGPT can also select relevant installed skills automatically. The mention selects Gleaner, not a slash command or a guaranteed separate skill selector. See [OpenAI’s plugin guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). In Claude Code, supported plugin skills use [namespaced slash commands](https://code.claude.com/docs/en/skills), such as `/gleaner:glean`. Collection and Rename are ChatGPT-only.
+
 ## Browser compatibility
 
 - **Connected Chrome tabs:** list accessible tabs, choose the named or active tab, and read its text. Tab access does not imply selection/highlight or JavaScript access. A pasted URL can be fetched separately if it is not in an accessible tab.

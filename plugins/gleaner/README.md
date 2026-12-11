@@ -15,7 +15,7 @@ Ask Gleaner in plain language to keep a web page, a YouTube video, or just the p
 | [preferences](skills/preferences/SKILL.md) | Set up, show, update, reset, or sync default destinations and formats |
 | [rename](skills/rename/SKILL.md) | Suggest or explicitly rename verified ChatGPT conversations after preview and confirmation; ChatGPT only |
 
-You don't have to pick a skill: describe what you want and Claude loads the right one. In Claude Code you can also call supported skills directly, such as `/gleaner:glean`. The Rename skill is ChatGPT-only and reports unsupported in Claude. See the [skills usage guide](skills/README.md) for examples.
+In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection and Rename work only in ChatGPT. See the [skills usage guide](skills/README.md) for examples.
 
 ## What Gleaner reads, writes, and sends
 
