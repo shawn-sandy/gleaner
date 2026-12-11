@@ -86,7 +86,7 @@ Gleaner includes six skills:
 | [preferences](plugins/gleaner/skills/preferences/SKILL.md) | `/gleaner:preferences` | Shared destinations, formats, setup, and sync |
 | [follow-up](plugins/gleaner/skills/follow-up/SKILL.md) | `/gleaner:follow-up` | Suggest three follow-ups for a saved clip and save them to it, or ask what you want to do next |
 | [collection](plugins/gleaner/skills/collection/SKILL.md) | `/gleaner:collection` | Open, create, or refresh a private collection of Gleaner clip Pages in ChatGPT |
-| [rename](plugins/gleaner/skills/rename/SKILL.md) | `/gleaner:rename` | Suggest or explicitly rename verified ChatGPT conversations after preview and confirmation |
+| [rename](plugins/gleaner/skills/rename/SKILL.md) | `/gleaner:rename` | Suggest or explicitly rename verified conversations in ChatGPT only; Claude reports unsupported |
 
 Use plain-language requests or invoke a command directly in Claude Code. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
 
@@ -540,7 +540,22 @@ Say "don't list this" to save a clip without a row, and "stop my clip list" to t
 
 ### ChatGPT conversation renaming
 
-Ask `@gleaner suggest chat title` for a read-only suggestion, `@gleaner rename this chat` for a single-chat preview, or `@gleaner rename my Gleaner chats` for a batch preview. Confirm the exact changes before any title is written. The skill preserves manual and unknown titles unless individually approved, verifies actual titles after writing, and suggests manual renaming when no authorized tool is available. Clip saving remains unchanged.
+Since 2.15.16, the first completed clip in an eligible new Gleaner-only ChatGPT conversation can produce one descriptive title suggestion, such as **Gleaner — Web Accessibility — W3C Fundamentals**. Automatic renaming requires verified current-chat identity, system-generated title provenance, and a native conditional title write; otherwise Gleaner offers a suggestion without claiming the title changed. Later saves and follow-up edits do not repeat the suggestion. Manual titles are preserved.
+
+Version 2.15.17 adds a separate, explicit Rename skill. In ChatGPT, use these requests:
+
+| Request | Expected behavior |
+| --- | --- |
+| `@gleaner suggest chat title` | Read-only title suggestion; nothing is renamed. |
+| `@gleaner rename this chat` | Verify the conversation and preview its current and proposed title; wait for confirmation. |
+| `@gleaner rename this chat to "Gleaner — Research — Accessibility"` | Preview the exact requested title before any write. |
+| `@gleaner rename my Gleaner chats in this project` | Preview only verified Gleaner conversations in the requested scope; report incomplete discovery. |
+| Confirm only a specific previewed change | Apply that row once and verify the actual persisted title. |
+| Cancel the proposed rename | Leave every title unchanged. |
+
+If current-chat identity is unavailable, give Gleaner the exact conversation URL. A permitted browser may use the visible Rename menu for an explicit verified and confirmed request; it is not a fallback for automatic clip naming. The skill preserves manually assigned and unknown-origin titles by default, requires individual selection and approval to replace them, and skips any title changed since the preview until freshly confirmed. Renaming does not modify clips, collections, preferences or chat content.
+
+See the [Rename usage examples](plugins/gleaner/skills/README.md#rename-chatgpt-conversation-titles) for exact prompts and fallback behavior. This feature is ChatGPT-only; the Claude Code command `/gleaner:rename` reports that ChatGPT renaming is unsupported there.
 
 ### ChatGPT Page collection
 
