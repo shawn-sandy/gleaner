@@ -503,7 +503,7 @@ Ask in plain language:
 
 You get a table, newest first: date, title (linked), category, type, tags, note, and source. Multi-part clips are marked with their count, such as "(3 parts)," "(2 parts, 1 answer)," or "(whole page + 2 parts)." Keyword searches match titles, tags, notes, and summary text.
 
-Every reply that saves or updates a clip also carries one plain line that tags the chat, such as `Gleaner clip · 2026-10-19 · Motion timing guidelines · Design Engineering · #motion #animation #css-transitions · https://example.com/motion-timing`, and every search carries `Gleaner search · <what you asked for>`. Where your host lets Claude search past conversations (Claude Code desktop does; claude.ai does when its chat search is turned on), a search can also find the chats that hold a clip, including clips you kept in the conversation, and lists them marked "(chat)", linked to the conversation where your host gives a link. You can type `Gleaner clip` and a tag into your host's conversation search yourself, too. In Claude Code desktop, a conversation that began with a Gleaner request is named `Gleaner: <clip title>` after its first save, so it stands out in the sidebar.
+Every reply that saves or updates a clip also carries one plain line that tags the chat, such as `Gleaner clip · 2026-10-19 · Motion timing guidelines · Design Engineering · #motion #animation #css-transitions · https://example.com/motion-timing`, and every search carries `Gleaner search · <what you asked for>`. Where your host lets Claude search past conversations (Claude Code desktop does; claude.ai does when its chat search is turned on), a search can also find the chats that hold a clip, including clips you kept in the conversation, and lists them marked "(chat)", linked to the conversation where your host gives a link. You can type `Gleaner clip` and a tag into your host's conversation search yourself, too. In Claude Code desktop, a conversation that began with a Gleaner request is named `Gleaner: <clip title>` after its first save, so it stands out in the sidebar. In ChatGPT, the first save in a Gleaner-started chat proposes `Gleaner | <Content type> | <Topic>` (for example, `Gleaner | Video | Claude Code Best Practices`). It sets the title only if a supported rename tool is available and confirms success; otherwise it displays the suggested title for manual use. Later saves and updates, manually chosen names, and chats started for other work are left alone.
 
 You can also search directly in Google Drive: type a tag like `#motion` or a note phrase into Drive's search bar.
 
@@ -843,6 +843,10 @@ When a merge to `main` changes the version, the [release workflow](.github/workf
 MIT © Shawn Sandy
 
 ## Changelog
+
+**Unreleased**
+
+- ChatGPT: propose searchable Gleaner chat titles using content type and topic after the first save, rename only with verified native support, and preserve existing titles on updates and unrelated chats. Claude and saved clip titles are unchanged.
 
 **2.15.15** (2026-12-09)
 
