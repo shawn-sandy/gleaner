@@ -864,7 +864,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.18** (2026-12-14)
 
 - Private ChatGPT clip Pages now show the verified original chat title as a link. Gleaner refreshes the label after a verified rename and checks for manual changes on the next clip edit when the title is available.
 
