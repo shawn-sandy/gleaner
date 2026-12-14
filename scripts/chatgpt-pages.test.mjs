@@ -303,3 +303,14 @@ test('explicit rename skill separates suggestions, confirmation, identity checks
   assert.match(rename, /Do not invoke this skill during automatic clip naming/);
   assert.match(rename, /do not change session names or files/);
 });
+
+test('private Page labels follow verified automatic and confirmed renames', () => {
+  const renameSkill = read('plugins/gleaner/skills/rename/SKILL.md');
+  assert.ok(adapter.includes('[<verified chat title>](<verified chat URL>)'));
+  assert.match(adapter, /preserving the exact URL/);
+  assert.match(adapter, /Skip shared, ambiguous, conflicting or unverifiable Pages/);
+  assert.match(adapter, /legacy Open original chat links/);
+  assert.match(glean, /After a verified automatic rename.*#refresh-original-chat-titles/);
+  assert.match(renameSkill, /Only after exact successful rename readback.*#refresh-original-chat-titles/);
+  assert.match(renameSkill, /Never sync on preview, cancellation, refusal/);
+});
