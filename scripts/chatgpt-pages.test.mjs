@@ -295,11 +295,14 @@ test('explicit rename skill separates suggestions, confirmation, identity checks
   assert.match(rename, /titles of unknown provenance by default/);
   assert.match(rename, /title alone is not proof/);
   assert.match(rename, /Deduplicate by verified conversation ID/);
-  assert.match(rename, /Immediately before each write, reread the stable conversation identity and current title/);
-  assert.match(rename, /independently read back the actual title for that same conversation ID or URL/);
+  assert.match(rename, /ChatGPT renames require an authorized browser tool/);
+  assert.match(rename, /Immediately before each write, use the browser to reread the stable conversation identity and current title/);
+  assert.match(rename, /visible ChatGPT Rename menu to apply the confirmed title once/);
+  assert.match(rename, /Do not use native title-writing tools\b/);
+  assert.match(rename, /Independently use the browser to read back the actual title for that same conversation ID or URL/);
   assert.match(rename, /never blindly retry/);
-  assert.match(rename, /no authorized write capability or exact target identity/);
-  assert.match(rename, /Never claim success based on a suggestion/);
+  assert.match(rename, /If browser access, target identity, or the Rename menu is unavailable, skip the affected targets/);
+  assert.match(rename, /give suggested titles when enough context is available, and state that those titles did not change/);
   assert.match(rename, /Do not invoke this skill during automatic clip naming/);
   assert.match(rename, /do not change session names or files/);
 });
