@@ -864,7 +864,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.19** (2026-12-15)
 
 - Require browser access for explicit ChatGPT conversation renames in Gleaner. When browser access is unavailable, Gleaner provides manual Rename instructions.
 
