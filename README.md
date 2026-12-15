@@ -553,7 +553,7 @@ Version 2.15.17 adds a separate, explicit Rename skill. In ChatGPT, use these re
 | Confirm only a specific previewed change | Apply that row once and verify the actual persisted title. |
 | Cancel the proposed rename | Leave every title unchanged. |
 
-If current-chat identity is unavailable, give Gleaner the exact conversation URL. Explicit renames require an authorized browser tool to verify the chat, apply the confirmed title through ChatGPT's visible Rename menu, and read it back. If browser access is unavailable, Gleaner gives manual Rename instructions. The skill preserves manually assigned and unknown-origin titles by default, requires individual selection and approval to replace them, and skips any title changed since the preview until freshly confirmed. Renaming does not modify clips, collections, preferences or chat content.
+If current-chat identity is unavailable, give Gleaner the exact conversation URL. Explicit renames require an authorized browser tool to verify the chat, apply the confirmed title through ChatGPT's visible Rename menu, and read it back. If browser access is unavailable, Gleaner gives manual Rename instructions. The skill preserves manually assigned and unknown-origin titles by default, requires individual selection and approval to replace them, and skips any title changed since the preview until freshly confirmed. After verifying the rename, Gleaner refreshes the **Original chat** link label on matching private clip Pages.
 
 See the [Rename usage examples](plugins/gleaner/skills/README.md#rename-chatgpt-conversation-titles) for exact prompts and fallback behavior. This feature is ChatGPT-only; the Claude Code command `/gleaner:rename` reports that ChatGPT renaming is unsupported there.
 

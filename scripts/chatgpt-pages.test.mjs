@@ -298,6 +298,7 @@ test('explicit rename skill separates suggestions, confirmation, identity checks
   assert.match(rename, /ChatGPT renames require an authorized browser tool/);
   assert.match(rename, /Immediately before each write, use the browser to reread the stable conversation identity and current title/);
   assert.match(rename, /visible ChatGPT Rename menu to apply the confirmed title once/);
+  assert.match(rename, /Do not use native title-writing tools\b/);
   assert.match(rename, /Independently use the browser to read back the actual title for that same conversation ID or URL/);
   assert.match(rename, /never blindly retry/);
   assert.match(rename, /If browser access, target identity, or the Rename menu is unavailable, skip the affected targets/);

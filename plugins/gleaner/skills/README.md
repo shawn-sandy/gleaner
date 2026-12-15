@@ -203,7 +203,7 @@ Cancel the proposed rename.
 
 For batch requests, limit the scope to a project or named conversation links. Gleaner verifies actual clip activity rather than relying on title prefixes, preserves manual and unknown-origin titles unless individually selected and approved, and reports skipped or uncertain candidates. Confirm only the rows you want changed. If a preview becomes stale because the title or target changed, Gleaner skips the change and requests a fresh preview and approval.
 
-Explicit renames require an authorized browser tool. The agent verifies the chat and current title, applies the confirmed title through ChatGPT's visible Rename menu, and independently reads the title back in the browser. If browser access or the Rename menu is unavailable, it gives manual Rename instructions. The agent reports verified, unchanged, skipped, failed, or unverified outcomes. No clips, collections, preferences, or conversation content are changed.
+Explicit renames require an authorized browser tool. The agent verifies the chat and current title, applies the confirmed title through ChatGPT's visible Rename menu, and independently reads the title back in the browser. If browser access or the Rename menu is unavailable, it gives manual Rename instructions. After verifying the rename, Gleaner refreshes the **Original chat** link label on matching private clip Pages and reports the rename and sync outcomes.
 
 This feature is ChatGPT-only. In Claude Code, Claude web, or Cowork, the `/gleaner:rename` skill reports that ChatGPT renaming is unsupported; it does not rename Claude sessions or files.
 
