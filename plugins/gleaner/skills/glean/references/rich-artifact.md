@@ -215,8 +215,14 @@ Replace each `[[…]]` placeholder and leave out the parts the clip doesn't earn
         const cell = row => row.children[index]?.textContent?.trim() ?? '';
         const rows = [...body.querySelectorAll('tr')].sort((a, b) => {
           const [x, y] = [cell(a), cell(b)];
-          const [nx, ny] = [Number(x.replace(/[^\d.-]/g, '')), Number(y.replace(/[^\d.-]/g, ''))];
-          const order = x !== '' && y !== '' && Number.isFinite(nx) && Number.isFinite(ny) ? nx - ny : x.localeCompare(y);
+          /** @param {string} text @returns {number | null} */
+          const numeric = text => {
+            const digits = text.replace(/[^\d.-]/g, '');
+            const value = Number(digits);
+            return /\d/.test(digits) && Number.isFinite(value) ? value : null;
+          };
+          const [nx, ny] = [numeric(x), numeric(y)];
+          const order = nx !== null && ny !== null ? nx - ny : x.localeCompare(y);
           return ascending ? order : -order;
         });
         body.append(...rows);
