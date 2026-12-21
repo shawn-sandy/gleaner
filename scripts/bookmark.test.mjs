@@ -301,3 +301,44 @@ test('ChatGPT YouTube completion explicitly emits the tag and first-save naming 
   assert.match(blocked, /run the required video completion gate/);
   assert.match(youtube, /After each verified edit, run the required ChatGPT video completion gate/);
 });
+
+// Rich artifact clips and the Claude artifact offer.
+{
+const glean = read('plugins/gleaner/skills/glean/SKILL.md');
+const rich = read('plugins/gleaner/skills/glean/references/rich-artifact.md');
+const bookmark = read('plugins/gleaner/skills/glean/references/bookmark.md');
+
+test('artifacts use the rich layout while chat files keep the plain template', () => {
+  const artifact = glean.slice(glean.indexOf('   **Artifact**\n'), glean.indexOf('   **Updating a clip saved this session**'));
+  assert.match(artifact, /\]\(references\/rich-artifact\.md\)/);
+  assert.match(artifact, /plain template stays the design for chat HTML files, companions, and attachments/);
+  assert.match(bookmark, /Artifact publishing fills the same content into the \[rich artifact clip\]\(rich-artifact\.md\)/);
+  assert.match(rich, /chat HTML files, HTML companions, and attachments keep the plain template/);
+});
+
+test('rich layout adds copy buttons and charts only from the clip itself', () => {
+  assert.match(rich, /Copy buttons on code/);
+  assert.match(rich, /Never add a copy button to anything that isn't code or the prompt/);
+  assert.match(rich, /at least three comparable numbers in one unit/);
+  assert.match(rich, /never estimate, round further, or add a figure the clip doesn't state/);
+  assert.match(rich, /no external scripts, fonts, or stylesheets, and no network requests/);
+});
+
+test('rich template script is type-checked and needs no network', () => {
+  const script = rich.slice(rich.indexOf('<script>\n'), rich.indexOf('</script>\n```'));
+  assert.match(script, /\/\/ @ts-check/);
+  assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|import\(|https?:\/\//);
+  assert.doesNotMatch(rich.slice(rich.indexOf('```html'), rich.lastIndexOf('```')), /<script src=|<link rel="stylesheet"/);
+});
+
+test('Claude chat clips end with a one-line artifact offer, never in ChatGPT', () => {
+  const offer = glean.slice(glean.indexOf('**Artifact offer.**'), glean.indexOf('**Tagging the chat.**'));
+  assert.match(offer, /In Claude, when a clip was given in this conversation/);
+  assert.match(offer, /has the Artifact tool/);
+  assert.match(offer, /once per clip/);
+  assert.match(offer, /not a button or a question card/);
+  assert.match(offer, /just give me the file/);
+  assert.match(offer, /Never offer it in ChatGPT/);
+  assert.match(glean, /Storing a chat clip:\*\*[^\n]*a yes to the artifact offer in step 7/);
+});
+}

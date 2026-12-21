@@ -406,7 +406,7 @@ Notes are searchable and show up in your clip index. If you don't give one, the 
 | **Cowork project** → `browser-research/<category>/` | "save to my Serve513 project", or "this project" inside Cowork | Claude desktop app open and connected |
 | **This project** → `browser-research/<category>/` | "save it to this project", or `--to local` in Claude Code | A Claude Code session |
 | **Notion** → `Browser Research` database | "save to Notion", or `--to notion` | Notion connector |
-| **Artifact** → a private page on claude.ai | "save it as an artifact", or `--to artifact` | A session that can publish artifacts, such as Claude Code |
+| **Artifact** → a rich private page on claude.ai, with copy buttons on code and charts for the clip's figures | "save it as an artifact", `--to artifact`, or a yes to the one-line offer after a chat clip in Claude | A session that can publish artifacts, such as Claude Code |
 
 Folders are created the first time they're needed. Stored clips are saved as Markdown (`.md`) files, in Drive too. Say "save it as a Google Doc" for a Doc instead, or set your default format to `auto` to get Docs whenever Drive can convert them (otherwise `auto` saves `.md` too). Notion and artifact clips keep their own formats, and a Drive connector that can't upload raw files saves Google Docs.
 
@@ -863,6 +863,10 @@ When a merge to `main` changes the version, the [release workflow](.github/workf
 MIT © Shawn Sandy
 
 ## Changelog
+
+**Unreleased**
+
+- Artifact clips now use a rich layout: a hero header, cards for key points, Copy buttons on code and the follow-up prompt, and an interactive chart with a sortable table when the clip holds comparable figures. In Claude, a chat clip ends with a one-line offer to turn it into an artifact.
 
 **2.15.19** (2026-12-15)
 
