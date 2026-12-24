@@ -864,7 +864,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.20** (2026-12-24)
 
 - Fix a claude.ai sync warning: the YouTube skill description no longer contains angle brackets.
 
