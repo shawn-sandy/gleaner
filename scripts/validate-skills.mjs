@@ -121,6 +121,7 @@ for (const name of skills) {
     const data = yaml(match[1]);
     requireValue(data.name === name, `name must match directory: ${name}`);
     text(data.description, 'description', 1024);
+    requireValue(!/[<>]/.test(data.description), 'description must not contain angle brackets');
     if (data['argument-hint'] !== undefined) text(data['argument-hint'], 'argument-hint');
     if (data['allowed-tools'] !== undefined) allowedTools(data['allowed-tools']);
     requireValue(source.slice(match[0].length).trim(), 'Skill body must not be empty');
