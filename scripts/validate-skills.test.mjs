@@ -68,6 +68,7 @@ const cases = [
   ['duplicate YAML keys', glean, 'name: glean', 'name: glean\nname: glean', /unique/],
   ['wrong skill name', glean, 'name: glean', 'name: clip', /name must match/],
   ['non-string description', glean, 'description:', 'description: false\noriginal:', /description must/],
+  ['angle brackets in description', glean, 'description:', 'description: <URL>', /angle brackets/],
   ['broken sibling reference', glean, '../youtube/SKILL.md', '../missing/SKILL.md', /ENOENT/],
   ['invalid display metadata', metadata, 'display_name: Gleaner YouTube', 'display_name: false', /display_name must/],
   ['missing metadata field', metadata, 'short_description:', 'other:', /short_description must/],
