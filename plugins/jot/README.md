@@ -19,13 +19,15 @@ claude plugin install jot@gleaner --scope user
 
 | Say | What happens |
 | --- | --- |
-| "Jot this down: …", "take a note", "save this thought" | Saves one note. If the thought is unclear, Jot saves it first, then asks one question and updates the note. |
+| "Jot this down: …", "take a note", "add a voice note", "save this thought" | Saves one note. If the thought is unclear, Jot saves it first, then asks one question and updates the note. |
 | "Jot this down" and nothing else | Jot asks "What's the thought?" and saves your next message. |
-| "Open my notes" | Shows your newest notes, with links. |
+| "Open my notes", "list my voice notes" | Shows your newest notes, with links. |
 | "Refresh my notes" | Adds notes that are missing from the list, and links to the chats they came from. |
 | "Play that note" | Makes a private page that reads the note aloud when you tap Play. |
 
 "I have an idea" on its own saves nothing, so you can talk an idea through first.
+
+When you speak, dictation can hear "Jot" as "job". Say "voice note" instead: "add a voice note", "list my voice notes", "read my voice note".
 
 ## Start by voice
 
@@ -54,6 +56,10 @@ If you don't choose, or a save fails, the note stays in the chat and Jot says it
 Jot has no server and collects nothing. Notes go only to the list you choose and, when you ask to hear one, to a private page in your Claude account. The location is saved in the same preferences file Gleaner uses, on your computer. Nothing here needs Node.js or npm.
 
 ## Changelog
+
+**Unreleased**
+
+- Say "add a voice note", "list my voice notes" or "read my voice note", which dictation hears more reliably than "Jot".
 
 **0.1.1** (2026-12-28)
 - A refresh no longer gives a note the chat link of a deleted note that had the same ID.
