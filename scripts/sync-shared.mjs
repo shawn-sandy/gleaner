@@ -11,6 +11,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** @type {{ source: string, copy: string, unlink?: boolean }[]} */
 const copies = [
   { source: 'shared/contract.md', copy: 'plugins/gleaner/skills/preferences/references/contract.md' },
+  { source: 'shared/contract.md', copy: 'plugins/jot/skills/jot/references/contract.md', unlink: true },
+  { source: 'shared/lists.md', copy: 'plugins/jot/skills/jot/references/lists.md' },
 ];
 
 /**

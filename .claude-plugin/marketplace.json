@@ -23,6 +23,20 @@
         "web-clipper",
         "youtube"
       ]
+    },
+    {
+      "name": "jot",
+      "source": "./plugins/jot",
+      "description": "Turn a rough spoken or typed thought into a clear note, keep every note in one Notes List in Notion, Google Drive, or a local folder, and hear a note read aloud. Use for jot this down, take a note, save this thought, open my notes, refresh my notes, or play that note.",
+      "category": "productivity",
+      "tags": [
+        "dictation",
+        "google-drive",
+        "notes",
+        "notion",
+        "read-aloud",
+        "voice"
+      ]
     }
   ]
 }

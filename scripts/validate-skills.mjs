@@ -6,7 +6,12 @@ import { parseDocument } from 'yaml';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const plugin = 'plugins/gleaner';
-const skills = ['glean', 'youtube', 'preferences', 'follow-up', 'collection', 'rename'];
+const jot = 'plugins/jot';
+// ChatGPT display metadata is Gleaner's only: Jot is built for Claude first.
+const plugins = [
+  { directory: plugin, name: 'gleaner', skills: ['glean', 'youtube', 'preferences', 'follow-up', 'collection', 'rename'], chatgpt: true },
+  { directory: jot, name: 'jot', skills: ['jot'], chatgpt: false },
+];
 let failures = 0;
 
 function check(label, action) {
@@ -107,13 +112,14 @@ check('marketplace and plugin manifests', () => {
     text(manifest.description, 'plugin.description', 500);
     requireValue(typeof manifest.version === 'string' && /^\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/.test(manifest.version),
       'plugin.version must be a semantic version');
-    if (entry.name === 'gleaner') requireValue(directory === realpathSync(resolve(root, plugin)), 'Gleaner source must point to plugins/gleaner');
+    const known = plugins.find(candidate => candidate.name === entry.name);
+    if (known) requireValue(directory === realpathSync(resolve(root, known.directory)), `${entry.name} source must point to ${known.directory}`);
   }
-  requireValue(names.has('gleaner'), 'marketplace must register gleaner');
+  for (const { name } of plugins) requireValue(names.has(name), `marketplace must register ${name}`);
 });
 
-for (const name of skills) {
-  const directory = `${plugin}/skills/${name}`;
+for (const { name, base, chatgpt } of plugins.flatMap(({ directory, skills, chatgpt }) => skills.map(name => ({ name, base: directory, chatgpt })))) {
+  const directory = `${base}/skills/${name}`;
   check(`${name} Skill frontmatter`, () => {
     const source = read(`${directory}/SKILL.md`);
     const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
@@ -133,7 +139,7 @@ for (const name of skills) {
       }
     }
   });
-  check(`${name} ChatGPT metadata`, () => {
+  if (chatgpt) check(`${name} ChatGPT metadata`, () => {
     const data = yaml(read(`${directory}/agents/openai.yaml`));
     object(data.interface, 'interface');
     text(data.interface.display_name, 'interface.display_name');
@@ -224,7 +230,14 @@ check('preferences example configurations', () => {
   preferences(project, user);
 });
 
-for (const file of ['README.md', 'LICENSE', 'plugins/gleaner/skills/README.md', 'docs/chatgpt-marketplace.md', 'docs/bookmark-previews.md', 'docs/preferences-testing.md']) {
+check('Jot shared references', () => {
+  for (const file of ['contract.md', 'lists.md', 'playback.md']) {
+    references(`${jot}/skills/jot/references/${file}`);
+    requireValue(read(`${jot}/skills/jot/SKILL.md`).includes(`](references/${file})`), `jot must link to references/${file}`);
+  }
+});
+
+for (const file of ['README.md', 'LICENSE', 'plugins/jot/README.md', 'plugins/gleaner/skills/README.md', 'docs/chatgpt-marketplace.md', 'docs/bookmark-previews.md', 'docs/preferences-testing.md']) {
   check(`${file} required file${file.endsWith('.md') ? ' and local references' : ''}`, () => {
     read(file);
     if (file.endsWith('.md')) references(file);
@@ -232,7 +245,7 @@ for (const file of ['README.md', 'LICENSE', 'plugins/gleaner/skills/README.md', 
 }
 
 // ENOENT alone means optional CLI absence; installed but broken CLIs must fail.
-for (const target of ['.', './plugins/gleaner']) {
+for (const target of ['.', ...plugins.map(({ directory }) => `./${directory}`)]) {
   const result = spawnSync('claude', ['plugin', 'validate', target, '--strict'], { cwd: root, stdio: 'inherit' });
   if (result.error?.code === 'ENOENT') {
     console.log('SKIP Claude marketplace/plugin validation: claude is not installed on PATH.');
