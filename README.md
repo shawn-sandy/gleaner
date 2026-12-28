@@ -879,7 +879,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.21** (2026-12-28)
 
 - The shared preferences file can now also hold the location of notes saved by Jot, a separate plugin. Resetting Gleaner's settings keeps it.
 
