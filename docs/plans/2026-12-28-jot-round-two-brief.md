@@ -1,5 +1,5 @@
 ---
-status: approved
+status: draft
 created: 2026-12-28
 updated: 2026-12-28
 repo: shawn-sandy/gleaner
@@ -7,7 +7,7 @@ priority: Medium
 difficulty: Medium
 issue: https://github.com/shawn-sandy/gleaner/issues/113
 artifact: 255b9dad-ce25-4fef-9ef8-8f359f08835e
-published: a337c22e64b6
+published: afa3bd51aabc
 ---
 
 # Implementation brief: Jot round two, notes in Claude and read by day
@@ -64,4 +64,4 @@ After merge:
 
 **Delivery:** One pull request to `shawn-sandy/gleaner`, labeled `release:minor`, with the sample runs as evidence. Merging releases Jot, so it waits for Shawn's yes. Phone results are reported as Shawn's.
 
-**Approval:** Approved 2026-12-28.
+**Approval:** Back in draft since 2026-12-28, at Shawn's request: the notes behind it are not worked out yet. Do not build from it until it is approved again.
