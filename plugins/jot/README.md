@@ -57,7 +57,7 @@ Jot has no server and collects nothing. Notes go only to the list you choose and
 
 ## Changelog
 
-**Unreleased**
+**0.1.2** (2026-12-28)
 
 - Say "add a voice note", "list my voice notes" or "read my voice note", which dictation hears more reliably than "Jot".
 

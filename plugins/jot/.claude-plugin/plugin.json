@@ -1,7 +1,7 @@
 {
   "name": "jot",
   "displayName": "Jot",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turn a rough spoken or typed thought into a clear note, keep every note in one Notes List in Notion, Google Drive, or a local folder, and hear a note read aloud. Use for jot this down, take a note, save this thought, open my notes, refresh my notes, or play that note.",
   "author": {
     "name": "Shawn Sandy",
