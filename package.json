@@ -2,7 +2,7 @@
   "name": "gleaner-validation",
   "private": true,
   "scripts": {
-    "validate": "node scripts/validate-skills.mjs && markdownlint-cli2",
+    "validate": "node scripts/sync-shared.mjs --check && node scripts/validate-skills.mjs && markdownlint-cli2",
     "test": "node --test scripts/validate-skills.test.mjs scripts/release.test.mjs scripts/auto-release.test.mjs scripts/bookmark.test.mjs",
     "release": "node scripts/release.mjs"
   },

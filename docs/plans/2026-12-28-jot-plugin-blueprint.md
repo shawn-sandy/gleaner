@@ -1,11 +1,12 @@
 ---
-status: approved
+status: in-progress
 type: feature
 priority: Medium
 difficulty: High
 created: 2026-12-28
 updated: 2026-12-28
 repo: shawn-sandy/gleaner
+branch: feat/jot-plugin
 issue: https://github.com/shawn-sandy/gleaner/issues/106
 artifact: db00764c-b81b-4af5-8820-621982934110
 published: 82b475604fa0
