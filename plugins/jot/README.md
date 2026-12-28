@@ -55,7 +55,7 @@ Jot has no server and collects nothing. Notes go only to the list you choose and
 
 ## Changelog
 
-**Unreleased**
+**0.1.1** (2026-12-28)
 - A refresh no longer gives a note the chat link of a deleted note that had the same ID.
 - Playing a note finds the page an earlier chat made when saving its link failed, where Claude can search past chats.
 
