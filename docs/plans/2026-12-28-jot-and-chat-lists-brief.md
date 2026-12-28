@@ -5,12 +5,16 @@ updated: 2026-12-28
 repo: shawn-sandy/gleaner
 priority: Medium
 difficulty: Medium
+issue: https://github.com/shawn-sandy/gleaner/issues/106
 artifact: db00764c-b81b-4af5-8820-621982934110
+published: d22b4f7957c4
 ---
 
 # Implementation brief: Jot and chat lists for Claude
 
 **View:** [published page](https://claude.ai/artifact/U3WamuMBDZefNE3t9FoyZZ)
+
+**Issue:** [#106](https://github.com/shawn-sandy/gleaner/issues/106)
 
 **Goal:** Shawn can speak a rough thought in Claude, get a clear note back, and find that chat again from a notes list. It brings Gleaner's ChatGPT chat collection to Claude, kept in the app each person chooses.
 
