@@ -8,7 +8,7 @@
     "package-lock.json": "c1e1ba34d7f918fe5e44a07c458faf2072f7521af7c803313fcd62ef5c5c2424",
     ".claude/settings.json": "63bd4e4fec0f17ca51b10a00c4ed2724cb8e3c2b9a6887056b7a7664d61029f4",
     "scripts/release.mjs": "19437de4d9fc79ff27920ad829e8c7f9a44dfa6265f12dd90f144859e8710aaa",
-    "scripts/auto-release.mjs": "1fe98da39d30d7899153c9b1868642ce2892604417c3526becf8bdceaaa2975e",
+    "scripts/auto-release.mjs": "1de0913555c7c7fe1d98f5613116825b2294c9beae9fcf2e2c66a0c9c640519b",
     ".github/workflows/validate.yml": "1526c069f74857cbdf0cfaaeaa9357c8114490aa89a1f316d8d8bdaca2640185",
     ".github/workflows/release.yml": "8be4c641b68ee34fd51ef842aa1fddf543b6c255b1c09f7361f7529932290be5",
     ".github/workflows/auto-release.yml": "ebb06966fa8638d99dc42a95908f4230ade975dd014bbc31272f2f72791253e5",

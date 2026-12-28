@@ -279,6 +279,16 @@ test('a change releases only the plugin it belongs to', t => {
   assert.deepEqual(plans(shared), { gleaner: 'true', jot: 'true' });
 });
 
+test('moving a file from one plugin to the other releases both', t => {
+  const repo = both(t);
+  commit(repo, 'plugins/gleaner/skills/glean/references/moved.md', 'Add a reference');
+  git(repo, 'tag', '-f', `v${JSON.parse(readFileSync(join(repo, manifest), 'utf8')).version}`);
+  mkdirSync(join(repo, 'plugins/jot/skills'), { recursive: true });
+  git(repo, 'mv', 'plugins/gleaner/skills/glean/references/moved.md', 'plugins/jot/skills/moved.md');
+  git(repo, 'commit', '-q', '-m', 'Move it');
+  assert.deepEqual(plans(repo), { gleaner: 'true', jot: 'true' });
+});
+
 test('a marketplace change releases only the plugin whose entry changed', t => {
   const jot = both(t);
   describeEntry(jot, 'jot');

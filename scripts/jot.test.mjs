@@ -38,7 +38,7 @@ test('Jot works without Gleaner: no link leaves its folder, and it ships no pack
   }
 });
 
-test('the skill, the list rules, and the samples agree on the tag line and IDs', () => {
+test('the sample search results use the tag line the skill writes, and give a refresh work to do', () => {
   const results = JSON.parse(read(`${samples}/past-chats.json`)).results;
   const tag = /^Jot note · (\d{4}-\d{2}-\d{2}-[a-z0-9-]+) · /m;
   assert.match(read(`${skill}/SKILL.md`), /^`Jot note · <ID> · <title> · /m);
@@ -55,6 +55,7 @@ test('the skill, the list rules, and the samples agree on the tag line and IDs',
 test('the player page loads nothing, starts nothing by itself, and takes a note with markup in it', () => {
   const page = read(`${skill}/assets/player.html`);
   assert.doesNotMatch(page, /(src|href)="|https?:\/\/|\bimport\b|@import|url\(/);
+  assert.doesNotMatch(page, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
   assert.equal(page.split('__JOT_TITLE__').length, 2);
   assert.equal(page.split('__JOT_NOTE__').length, 2);
   const note = { title: 'Soup & <bread>', original: 'um </script><b>soup' };

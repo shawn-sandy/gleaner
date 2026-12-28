@@ -12,7 +12,7 @@ How a skill keeps a list of saved entries in Notion, a Google Sheet, or a local 
 
 Stop at the first step that gives one list, and reuse that answer for the rest of the conversation.
 
-1. **Saved setting.** Resolve the skill's setting from the preferences files, and open the list it names. If it can't be reached, that is a failed save (below), not a reason to pick another list.
+1. **Saved setting.** Resolve the skill's setting from the preferences files, and open the list it names. If the place can be reached but holds no list with this name yet, create the list there without asking. If it can't be reached, or the setting names a list that is gone, that is a failed save (below), not a reason to pick another list.
 2. **By name, before asking.** With no setting, look for a list with exactly this name in every place you can reach: a Notion database, a Google Sheet that is not in the trash, and `<List name>.md` in the session's working folder or its direct subfolders, or in the default local folder the skill names. Read every result page. One match is the list: use it and say so in a few words, without asking. Ask which one only when several match.
 3. **Ask once.** With no match, ask where the list should live: Notion, Google Drive (a Sheet), or a local folder. Say which of them can't be reached here. A choice covers creating the list there; for Notion, also ask which page should hold it unless the person said, and for Drive use a folder they name or the top of their Drive.
 
@@ -44,10 +44,11 @@ After step 2 or 3, save the location as the skill's setting when this host can w
 A refresh adds what is missing and fills empty links. It never deletes, reorders, renames, or rewrites a row, and never touches an entry the person made.
 
 1. **Read the list.** Take every entry's ID and chat link, across all result pages.
-2. **Search past chats** for the skill's chat tag line, reading every result page. A hit counts only when it holds a real tag line with an ID; the same words in ordinary text do not count. Lines with the same ID are one entry: use the latest line.
-3. **Compare by ID.**
+2. **Search past chats** for the skill's chat tag line, reading every result page. A hit counts only when it holds a real tag line with an ID; the same words in ordinary text do not count. Lines with the same ID in one chat are one entry: use the latest line.
+3. **Compare by ID**, and check that it is the same entry. Two entries can share an ID when one was written while the list couldn't be reached. When a hit's own words differ from those of the entry or the other hit with that ID, it is a different entry: treat it as not in the list, with the next free number on its ID.
    - In the list with a chat link: change nothing.
    - In the list with an empty chat link: fill in that one field.
-   - Not in the list: copy the entry's full text from its chat and add it once, with the chat link. If the text can't be read, add the entry with its title, date, and link, and write `Text missing: open the chat to read it.` where the text belongs. Never rebuild the text from memory or from the tag line.
+   - Not in the list, though its chat says it was saved, or the person said not to store it: they may have deleted it or never wanted it kept. Add nothing. Name it in the report, and add it only if they say yes.
+   - Not in the list otherwise: copy the entry's full text from its chat and add it once, with the chat link. If the text can't be read, add the entry with its title, date, and link, and write `Text missing: open the chat to read it.` where the text belongs. Never rebuild the text from memory or from the tag line.
    - In the list with exactly that missing-text line: put the text in when it can be read now.
 4. **Report** how many entries were added and how many links were filled, or that nothing changed. Say what the search could not cover: with past-chat search off or not offered, nothing could be checked; inside a Project it covers only that Project's chats; and outside one it leaves Project chats out.

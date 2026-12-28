@@ -2,7 +2,7 @@
 
 Make a private page that shows one note and reads it aloud in a Claude voice when the person taps Play. Do this only when they ask to hear a note.
 
-1. **Find the note** in the Notes List: the one they name, or the newest when they say "that note" and none was saved in this chat. If several fit, ask which. Read its full entry as it stands now, including the person's own edits. Never write the page from memory.
+1. **Find the note** in the Notes List, following [the list rules](lists.md) without creating a list or asking where one should live: the one they name, or the newest when they say "that note" and none was saved in this chat. If several fit, ask which. Read its full entry as it stands now, including the person's own edits. Never write the page from memory.
 2. **Check that pages can be made here.** You need a tool that publishes an artifact and can give it the `tts` capability. Without one, show the note as text and say that it can't be played here. Make no file in its place.
 3. **Fill the page.** Copy [the player page](../assets/player.html) exactly and change only its two placeholders:
    - `__JOT_TITLE__`: the note's title, with an ampersand written as `&amp;` and an opening angle bracket as `&lt;`.

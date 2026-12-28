@@ -65,7 +65,7 @@ Every note marks its chat, stored or not, so a refresh can find it. Put this on 
 
 ## Save
 
-Read [the list rules](references/lists.md) before the first save, open, or refresh in a conversation, and follow them. Jot supplies:
+Read [the list rules](references/lists.md) before the first save, open, refresh, or play in a conversation, and follow them. Jot supplies:
 
 - **List name:** `Jot Notes`. **Default local folder:** `Jot` in the person's home folder.
 - **Setting:** `skills.jot.notes_list`, an alias under `destinations`. The user file is `agent-preferences/preferences.yaml` in the folder named by `XDG_CONFIG_HOME`, or in `~/.config` when that is unset; `.agent-preferences/preferences.yaml` in the project folder wins over it. Gleaner uses the same files. Read [the preferences contract](references/contract.md) before you write to one, and change nothing but Jot's setting and the destination it names. In the contract, only the rules for data, storage, locks, and verified destinations apply to Jot. Its first-save setup, clip list, and ChatGPT Page parts are for Gleaner.
@@ -80,7 +80,7 @@ Read [the list rules](references/lists.md) before the first save, open, or refre
 
 ## Open my notes
 
-Find the list and show its newest entries as a table, up to 20: Date, Title linked to the note, Tags, and Chat linked when there is a link. Link the list itself above it, and say how many more it holds. For "what did I jot about …", search the titles, tags, and text, and show only the matches. Read the list itself, never this chat, and change nothing. With no list anywhere, say there are no notes yet and how to make one.
+Find the list and show its newest entries as a table, up to 20: Date, Title linked to the note, Tags, and Chat linked when there is a link. Link the list itself above it, and say how many more it holds. For "what did I jot about …", search the titles, tags, and text, and show only the matches. Read the list itself, never this chat. Opening changes nothing: don't create a list, ask where one should live, or save a setting. With no list anywhere, say there are no notes yet and how to make one. If the saved list can't be reached, say that instead.
 
 ## Refresh my notes
 

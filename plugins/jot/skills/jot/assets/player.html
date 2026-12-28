@@ -71,6 +71,7 @@ const block = (text, tag, parent) => {
   blocks.push(node);
 };
 el('title').textContent = note.title;
+if (note.language) document.documentElement.lang = note.language;
 el('meta').textContent = [note.date, ...(note.tags ?? []).map(tag => `#${tag}`)].join('  ');
 for (const text of note.idea) block(text, 'p', el('idea'));
 if (note.next?.length) {

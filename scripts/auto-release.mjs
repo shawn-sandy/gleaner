@@ -177,7 +177,8 @@ function textAt(commit, path) {
  */
 function releasableCommits(tag, name) {
   return capture('git', ['rev-list', '--reverse', '--first-parent', `${tag}..HEAD`]).split('\n').filter(Boolean).filter(sha => {
-    const files = capture('git', ['diff', '--name-only', `${sha}^1`, sha]).split('\n').filter(Boolean);
+    // A file moved from one plugin to the other changes both, so list its old path too.
+    const files = capture('git', ['diff', '--name-only', '--no-renames', `${sha}^1`, sha]).split('\n').filter(Boolean);
     return files.filter(releasable).some(path => path === marketplaceFile
       ? marketplaceOwners(textAt(`${sha}^1`, path), textAt(sha, path)).includes(name)
       : owner(path) === name);
