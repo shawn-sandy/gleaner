@@ -7,7 +7,7 @@ priority: Medium
 difficulty: Medium
 issue: https://github.com/shawn-sandy/gleaner/issues/106
 artifact: db00764c-b81b-4af5-8820-621982934110
-published: d22b4f7957c4
+published: f0ed59f87363
 ---
 
 # Implementation brief: Jot and chat lists for Claude
@@ -54,6 +54,23 @@ Before merging:
 - [ ] `npm run validate` and `npm test` pass with `jot` included and the ChatGPT tests unchanged.
 
 **Verification:** Using a local folder for both lists, jot an unclear thought, answer the question, refresh from saved search results, then open the Notes List. It shows one row for the note, with its chat link, the Clip List has no row for it, and running the refresh again changes nothing.
+
+**Technical notes, Claude playback (follow-up, not part of this build):** Playback reads the cleaned-up note aloud in a Claude voice. It needs its own approved brief before anyone builds it.
+
+- **Page:** each note can open as a private artifact that declares the `tts` capability. The note's text always stays on screen.
+- **Play:** `await claude.use("tts")` returns the voice service, or `null` where it is not offered. A tap on play calls `speak()` with one line per paragraph.
+- **Controls:** `pause()`, `resume()`, `stop()`, and `setRate()` from 0.7 to 1.5. There are four voices: buttery, airy, glassy and rounded.
+- **Highlight:** `onLine()` says which paragraph is being read.
+- **Limits:** 2,000 characters a line and 100 lines a reading. It starts only after a tap, has no skipping ahead, and leaves no audio file. Heavy use can be rate limited.
+- **Phones:** the capability's reference is inconsistent. One part says the Claude phone apps get `null`; another says they draw their own sound button through `soundButton()`. Support both, and settle it with a test on a real phone.
+
+```ts
+const tts = await claude.use("tts");
+if (tts) {
+  const lines = paragraphs.map((text, i) => ({ text, id: String(i) }));
+  await tts.speak(lines, { rate: 1, language: "en" });
+}
+```
 
 **Delivery:** One pull request to `shawn-sandy/gleaner`, labeled `release:minor`, with the sample runs as evidence. Live Notion, Google and phone results are reported as the developer's, not the agent's.
 
