@@ -8,6 +8,7 @@ updated: 2026-12-28
 repo: shawn-sandy/gleaner
 issue: https://github.com/shawn-sandy/gleaner/issues/106
 artifact: db00764c-b81b-4af5-8820-621982934110
+published: 82b475604fa0
 ---
 
 # Blueprint: Jot, a voice notes plugin beside Gleaner
