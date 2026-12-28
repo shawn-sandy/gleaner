@@ -10,10 +10,10 @@ Make a private page that shows one note and reads it aloud in a Claude voice whe
 4. **Publish it privately** under the note's title.
    - **The note already has a page link:** update that same page, using its live version. Never make a second page for a note. If the page is gone, publish a new one and replace the link.
    - **No link in the note, but this chat already made its page:** update that page, then save its link in the note's Play page field.
-   - **No link and no page yet:** if a tool can list the person's own pages, look for one with this note's title that holds this same note, and use it as above. Otherwise publish a new page, then save its link in the note's Play page field.
+   - **No link and no page yet:** an earlier chat may still have made one. If a past-chat search tool is available, search for `Jot play page · <ID>`, and if a tool can list the person's own pages, look for one with this note's title. Use a page found either way as above, only when it holds this same note, and save its link. Otherwise publish a new page, then save its link in the note's Play page field.
    - **The capability:** the page must declare `{"tts": {}}`. Pass it when publishing if the tool accepts capabilities. Otherwise publish first, then declare it with the tool for that.
 5. **Reply** with the link, and say to tap Play. If the phone shows a sound button, it has to be on first. The page reads the title, the idea, and the next steps, not the original words. Where reading aloud isn't offered, the page shows the text only.
 
 When a note that has a page changes, update its page in the same turn, so the page never reads an old version. If that fails, the saved note is still right: say that its page is out of date.
 
-If saving the link in the list fails, try once more. If it fails again, give the link in the chat and say it wasn't added to the note. Asking to play the note again in this chat uses the same page and tries to save the link again.
+If saving the link in the list fails, try once more. If it fails again, give the link on its own line as `Jot play page · <ID> · <link>`, so a later chat can find it by searching past chats. Say it wasn't added to the note, and that they can paste it into the note's Play page field. Asking to play the note again in this chat uses the same page and tries to save the link again.

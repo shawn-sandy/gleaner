@@ -36,7 +36,7 @@ After step 2 or 3, save the location as the skill's setting when this host can w
 ## Chat links
 
 - A chat link comes only from a link that a past-chat search tool returned (Claude's chat search, or a host's session search that returns links). Never build one from an ID, a title, or a pattern, and never use the address of a scratch file.
-- The current chat is often not searchable yet. When you save an entry and a past-chat search tool is available, search once for the entry's ID. If no result shows it, leave the link empty.
+- The current chat is often not searchable yet. When you save an entry and a past-chat search tool is available, search once for the entry's ID. Take a link only from a result that holds the words just saved: another result with that ID may be the chat of a deleted entry. If no result does, leave the link empty.
 - With an empty link, say so in one line with the reason: the search is off or not offered here, or this chat can't be found yet and a refresh will add the link later.
 
 ## Refresh
@@ -51,7 +51,7 @@ A refresh adds what is missing and fills empty links. It never deletes, reorders
 
    Then act on the result:
    - In the list with a chat link: change nothing.
-   - In the list with an empty chat link: fill in that one field.
+   - In the list with an empty chat link: fill in that one field, but only when this chat is where the entry came from, shown by its own words matching the entry's, even if its chat says the entry was saved. If they differ or can't be read, leave the field empty and name the entry in the report: it may be a newer one that took a deleted entry's ID. Fill it if they say yes.
    - Not in the list, though its chat says it was saved, or the person said not to store it: they may have deleted it or never wanted it kept. Add nothing. Name it in the report, and add it only if they say yes.
    - Not in the list otherwise: copy the entry's full text from its chat and add it once, with the chat link. If the text can't be read, add the entry with its title, date, and link, and write `Text missing: open the chat to read it.` where the text belongs. Never rebuild the text from memory or from the tag line.
    - In the list with exactly that missing-text line: put the text in when it can be read now.
