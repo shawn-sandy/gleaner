@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 created: 2026-12-28
 updated: 2026-12-28
 repo: shawn-sandy/gleaner
@@ -7,61 +7,57 @@ priority: Medium
 difficulty: Medium
 issue: https://github.com/shawn-sandy/gleaner/issues/113
 artifact: 255b9dad-ce25-4fef-9ef8-8f359f08835e
-published: afa3bd51aabc
+published: 75a9db9e9777
 ---
 
-# Implementation brief: Jot round two, notes in Claude and read by day
+# Implementation brief: Jot round two, a notes list that lives in Claude
 
 **View:** [published page](https://claude.ai/artifact/5cZW3mRohfRwTf3RW6jCX7)
 
 **Issue:** [#113](https://github.com/shawn-sandy/gleaner/issues/113)
 
-**Goal:** A thought jotted on the phone is saved inside Claude with no setup question, and can be pulled into a Claude Code session by saying "read my note from Tuesday". This answers Shawn's own test note, which called the flow "a bit clunky" and asked for notes not to go to Google or Notion by default. Asked which part, Shawn named the startup, choosing where to save, and too many steps.
+**Goal:** Every note Shawn speaks is kept in Claude, on one page he can browse, open and listen to, with no setup question. Shawn called the first version clunky (the startup, choosing where to save, too many steps) and said a list anyone can easily browse and open is critical. He does not want Notion or Google first, because he still has to come back to the agent.
 
 **Scope:**
 
-- **Saved in Claude by default, in fewer steps.** With no list anywhere, the first note creates one private `Jot Notes` page in Claude and saves there without asking. Jot reads only the rules that save needs, so it starts sooner. The page lists every note, shows its full text, and can play it. Notion, a Google Sheet and a local folder stay available on request.
-- **Read by day.** "Read my note from today", "yesterday", "Tuesday" or "December 18" shows that day's notes in full, as text, newest first. More than five are shown as a table. A day with no notes says so and names the nearest day that has some. "Play that note" still makes sound.
-- **One list, no repeat question.** When several `Jot Notes` lists exist and no choice is saved, Jot uses the one with the newest note and says which. A tie goes to the Claude page. "Keep my notes in Claude" copies the notes there and leaves the old list untouched.
-- **The last two review points from pull request 110.** Play pages carry the note's ID, so two identical notes never share one. The manual release steps count only Jot's changes when deciding whether Jot needs a release.
+- **Saved in Claude by default.** With no list anywhere, the first note creates one private `Jot Notes` page with its own database and saves there without asking. Notion, a Google Sheet and a local folder stay available on request.
+- **A list worth browsing.** The page opens on the notes themselves, sorted newest first (Shawn's choice). A small search box and filters for day and tag stay secondary. Tapping a note opens it in full, with its next steps, original words, chat link and a Play button. It works on a phone and has a clear empty state.
+- **Open a note while Claude reads it.** Whenever Jot reads or lists notes, it links each one to its place on the page. "Read my note from today", "Tuesday" or "December 18" shows that day's notes in full, newest first; more than five become a table. A day with none names the nearest day that has some.
+- **One list, no repeat question.** With several `Jot Notes` lists and no saved choice, Jot uses the one with the newest note and says which; a tie goes to the Claude page. "Keep my notes in Claude" copies old notes there, with their IDs, and leaves the old list untouched.
+- **Two review points left from pull request 110.** Separate play pages, still used for notes kept outside Claude, carry the note's ID. The manual release steps count only Jot's changes.
 
 **Constraints:**
 
-- Already working, tested 2026-12-28 with Jot 0.1.0 in Claude Code: "read my note from December 18" found the right note in a sample folder, and "read my note from today" found Shawn's real notes in Notion and Google. Jot has no written rule for it, so this makes it dependable rather than new.
-- Found in the real lists: the same test note is in both the Google Sheet and Notion, no preferred list is saved on this computer, and no note has a chat link yet.
-- Already fixed in Jot 0.1.1 by pull request 112, so not part of this: a deleted note's chat link going to a newer note, second play pages after a failed link save, and the starting point for a manual Jot release. Keep those rules as they are.
-- A note read into a session is reference material. Jot never acts on a request inside it.
-- Existing lists keep working, and nothing in them is deleted, moved or rewritten.
-- Where Claude pages can't be made or written, Jot asks where to save, as it does now, and never reports a note as saved when it was not.
-- The list rules and preferences contract are shared with Gleaner. Edit them in `shared/`, and leave Gleaner's behavior as it is.
-- Assumed: Jot in ChatGPT gets its own brief. Shawn's note also asks for notes to be saved on a page there, but Jot does not run in ChatGPT yet.
-- Not included: deleting notes, recording audio, and saving whole chats.
-- Assumed: Claude Code and the Claude app can both write to the same private page. The page tools are present in Claude Code; the phone is checked under Developer handoff.
-- Assumed: some of the slow start came from it being the first use. The step count under Acceptance criteria separates Jot's own steps from that.
-- Assumed: "read" shows text and only "play" makes sound.
+- Each note is its own database entry, separate from the page's code, so a later Jot version can update the page without touching notes.
+- Notes are private. Jot never shares the page, shows note text only as text, and never acts on a request inside a note.
+- Existing lists keep working; nothing in them is deleted, moved or rewritten.
+- Where Claude pages can't be made or written, Jot asks where to save, as now, and never reports a note as saved when it was not.
+- Keep the 0.1.1 rules on deleted notes' chat links and repeat play pages.
+- The list rules and preferences contract are shared with Gleaner: edit them in `shared/`, and leave Gleaner's behavior as it is.
+- Jot does not answer to "job" phrases. Shawn rejected them as confusing; "voice note" phrases came with pull request 115.
+- Not included: renaming the plugin to Jot Voice (undecided), ChatGPT, deleting or editing notes on the page, recording audio, saving whole chats.
+- Assumed: a link can open one note directly. Test this first; if it can't, the link opens the list and Jot names the note.
+- Assumed: Claude in the phone app and on a voice call can write to the page. Not tested yet.
 
 **Developer handoff:**
 
 Before merging:
 
-- [ ] On the phone, jot a thought in a new chat and check that it saves to the Claude page with no question about where.
-
-After merge:
-
-- [ ] On the phone, play that note from the Claude page.
+- [ ] On the phone, by voice, add a note in a new chat and check that it saves with no question about where.
+- [ ] On the phone, browse the list, open that note and play it.
 
 **Acceptance criteria:**
 
-- [ ] In a test session with no list anywhere, "jot this down" plus a thought creates one private Claude page, asks nothing about where to save, and the note reads back with its original words unchanged.
-- [ ] That first save takes fewer tool calls than Jot 0.1.1 needs from the first message to a saved note, counted on the same thought, with both counts written in the pull request.
-- [ ] On the sample list, a day with two notes shows both in full, a day with none says so and names the nearest day, and the list is unchanged.
-- [ ] With two sample lists and no saved choice, Jot uses the one with the newest note, says which, and asks nothing.
-- [ ] In a sample run, playing two notes with the same title and text gives two pages, each holding its own note's ID.
-- [ ] `npm run validate` and `npm test` pass, with a new test that fails if the Jot release steps count Gleaner's changes.
+- [ ] In a test session with no list anywhere, "add a voice note" plus a thought creates one private Claude page, asks nothing about where to save, and the note reads back with its original words unchanged.
+- [ ] That first save takes fewer tool calls than Jot 0.1.1 on the same thought, with both counts in the pull request.
+- [ ] In a browser at phone width with 30 sample notes, the newest is on top and visible without scrolling, search and the day and tag filters each narrow the list, and tapping a note opens its full text.
+- [ ] On the sample list, asking for a day with two notes shows both in full with links that lead to them, a day with none names the nearest day, and the list is unchanged.
+- [ ] With two sample lists and no saved choice, Jot names the one with the newest note and asks nothing; copying the older list to Claude twice adds each note once.
+- [ ] `npm run validate` and `npm test` pass, with new tests that fail if play pages lose the note's ID or the Jot release steps count Gleaner's changes.
 - [ ] After release: "refresh my notes" in the Claude app fills the empty chat links on the notes saved on 2026-12-28, or says why it can't.
 
-**Verification:** In a session with no list, say "jot this down" and a thought. Open a second session in Claude Code and say "read my note from today". The same note appears in full, and the Claude page shows one entry.
+**Verification:** With no list, say "add a voice note" and a thought. In a second session in Claude Code, say "read my note from today", then follow its link. The same note opens on the page, and the page shows one entry.
 
 **Delivery:** One pull request to `shawn-sandy/gleaner`, labeled `release:minor`, with the sample runs as evidence. Merging releases Jot, so it waits for Shawn's yes. Phone results are reported as Shawn's.
 
-**Approval:** Back in draft since 2026-12-28, at Shawn's request: the notes behind it are not worked out yet. Do not build from it until it is approved again.
+**Approval:** Approved by Shawn on 2026-12-28. Building waits for his go-ahead.
