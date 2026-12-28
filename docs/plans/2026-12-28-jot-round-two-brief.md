@@ -5,12 +5,16 @@ updated: 2026-12-28
 repo: shawn-sandy/gleaner
 priority: Medium
 difficulty: Medium
+issue: https://github.com/shawn-sandy/gleaner/issues/113
 artifact: 255b9dad-ce25-4fef-9ef8-8f359f08835e
+published: a337c22e64b6
 ---
 
 # Implementation brief: Jot round two, notes in Claude and read by day
 
 **View:** [published page](https://claude.ai/artifact/5cZW3mRohfRwTf3RW6jCX7)
+
+**Issue:** [#113](https://github.com/shawn-sandy/gleaner/issues/113)
 
 **Goal:** A thought jotted on the phone is saved inside Claude with no setup question, and can be pulled into a Claude Code session by saying "read my note from Tuesday". This answers Shawn's own test note, which called the flow "a bit clunky" and asked for notes not to go to Google or Notion by default. Asked which part, Shawn named the startup, choosing where to save, and too many steps.
 
