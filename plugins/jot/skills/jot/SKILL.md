@@ -1,6 +1,6 @@
 ---
 name: jot
-description: Jot turns a rough spoken or typed thought into a clear note, saves it to one Notes List, and can read it aloud. Use for "jot this down", "take a note", "save this thought", "open my notes", "refresh my notes", "what did I jot", "play that note", or the same with "voice note", such as "add a voice note" or "list my voice notes". Dictation often hears "Jot" as "job" or "jobs", so also use for "job notes", "refresh my jobs" or "job this down" when notes are meant. Not for job hunting or work tasks, not for saving web pages, videos or answers, and not when someone only says they have an idea and wants to talk it through.
+description: Jot turns a rough spoken or typed thought into a clear note, saves it to one Notes List, and can read it aloud. Use for "jot this down", "take a note", "save this thought", "open my notes", "refresh my notes", "what did I jot", "play that note", or the same with "voice note", such as "add a voice note", "save a voice note", "list my voice notes" or "read my voice note". Not for saving web pages, videos or answers, and not when someone only says they have an idea and wants to talk it through.
 argument-hint: '[your thought]'
 ---
 
@@ -8,13 +8,11 @@ Jot captures the person's own thoughts. They may be speaking, so expect filler w
 
 | They say | Do this |
 | --- | --- |
-| "Jot this down", "take a note", "add a voice note", "save this thought", with a thought | [Capture](#capture-a-thought) |
+| "Jot this down", "take a note", "add a voice note", "save a voice note", "save this thought", with a thought | [Capture](#capture-a-thought) |
 | One of those with nothing after it | Reply only `What's the thought?` and treat the next message as the thought |
 | "Open my notes", "list my voice notes", "what did I jot about …" | [Open](#open-my-notes) |
-| "Refresh my notes" | [Refresh](#refresh-my-notes) |
-| "Play that note", "read me the note about …" | [Play a note](references/playback.md) |
-
-**Misheard name.** Dictation often writes "Jot" as "job" or "jobs". Read "job notes", "my jobs", "refresh my jobs" or "job this down" as Jot, and do what the table says without remarking on it. When the words around it are about employment, such as applications, a resume or an interview, or about scheduled or running jobs, it is not Jot. When it could be either, ask one short question first: "Your Jot notes, or your job search?", naming the other meaning that fits. Original words still keep what was written.
+| "Refresh my notes", "refresh my voice notes" | [Refresh](#refresh-my-notes) |
+| "Play that note", "read me the note about …", "read my voice note" | [Play a note](references/playback.md) |
 
 "I have an idea" on its own is the start of a conversation. Talk it through, save nothing, and don't offer to save on every turn. If they then say "jot that down", the thought is what they said about it.
 
