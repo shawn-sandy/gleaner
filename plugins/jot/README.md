@@ -45,7 +45,7 @@ Your first note asks where the list should live. It is called `Jot Notes`.
 
 If you don't choose, or a save fails, the note stays in the chat and Jot says it was not stored. Jot never deletes or reorders your notes, and a refresh leaves rows you made yourself alone.
 
-**Chat links** come from Claude's search of past chats, so that has to be turned on. A new chat often can't be found right away: say "refresh my notes" later to add its link. Inside a Project, search covers only that Project's chats.
+**Chat links** come from Claude's search of past chats, so that has to be turned on. A new chat often can't be found right away: say "refresh my notes" later to add its link. If you edited the note's original words, Jot asks before adding it. Inside a Project, search covers only that Project's chats.
 
 **Reading aloud** uses Claude's voices on a private page. Where Claude doesn't offer that, the page shows the note as text.
 
@@ -54,6 +54,10 @@ If you don't choose, or a save fails, the note stays in the chat and Jot says it
 Jot has no server and collects nothing. Notes go only to the list you choose and, when you ask to hear one, to a private page in your Claude account. The location is saved in the same preferences file Gleaner uses, on your computer. Nothing here needs Node.js or npm.
 
 ## Changelog
+
+**Unreleased**
+- A refresh no longer gives a note the chat link of a deleted note that had the same ID.
+- Playing a note finds the page an earlier chat made when saving its link failed, where Claude can search past chats.
 
 **0.1.0** (2026-12-28)
 
