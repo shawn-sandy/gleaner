@@ -20,6 +20,7 @@ Gleaner: Here's "Motion timing guidelines" as an HTML file, filed under Design E
 
 - [Features](#features)
 - [Skills](#skills)
+- [Jot](#jot)
 - [ChatGPT marketplace](#chatgpt-marketplace)
 - [Install](#install)
 - [Quick start](#quick-start)
@@ -89,6 +90,10 @@ Gleaner includes six skills:
 | [rename](plugins/gleaner/skills/rename/SKILL.md) | `@gleaner suggest chat title` | Not supported (ChatGPT only) | Suggest or explicitly rename verified conversations in ChatGPT only; Claude reports unsupported |
 
 In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection and Rename work only in ChatGPT. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
+
+## Jot
+
+This marketplace also holds **Jot**, a separate plugin for your own thoughts. Say "jot this down" and a rough idea, and it saves a clear note to one Notes List, which it can read aloud later. It works without Gleaner and is built for Claude. Install it with `claude plugin install jot@gleaner --scope user`, or read [its README](plugins/jot/README.md).
 
 ## ChatGPT marketplace
 
@@ -752,6 +757,7 @@ gleaner/
 │   ├── preferences-testing.md      # maintainer-run preference scenarios
 │   └── requirements.md             # what Gleaner needs, by surface, destination, and skill
 ├── plugins/
+│   ├── jot/                        # the Jot plugin: its own version, README with changelog, and one skill
 │   └── gleaner/
 │       ├── .claude-plugin/
 │       │   └── plugin.json         # plugin manifest (version lives here)
@@ -780,13 +786,19 @@ gleaner/
 │               ├── agents/
 │               │   └── openai.yaml # YouTube skill display metadata
 │               └── SKILL.md        # YouTube videos (uses glean for saving)
+├── shared/                         # rules both plugins ship: edit these, then run node scripts/sync-shared.mjs
+│   ├── contract.md                 # preferences contract
+│   └── lists.md                    # list, chat link, and refresh rules
 ├── scripts/
-│   ├── auto-release.mjs            # finds unreleased plugin changes and picks the bump for auto-release.yml
+│   ├── auto-release.mjs            # finds one plugin's unreleased changes and picks the bump for auto-release.yml
 │   ├── auto-release.test.mjs       # auto-release script tests
 │   ├── changelog.mjs               # changelog parsing shared by the release scripts
+│   ├── jot.test.mjs                # Jot, shared copy, and player page tests
+│   ├── plugins.mjs                 # each plugin's manifest, changelog, and tag prefix
 │   ├── release.mjs                 # npm run release: bump, date the changelog, validate, commit
 │   ├── release.test.mjs            # release script tests
 │   ├── release-notes.mjs           # prints a version's changelog entry, or the Unreleased one, for the workflows
+│   ├── sync-shared.mjs             # copies shared/ into the plugins; --check fails when a copy differs
 │   ├── validate-skills.mjs         # Skill, metadata, manifest, and reference checks
 │   └── validate-skills.test.mjs    # validator fixture tests
 ├── .markdownlint-cli2.jsonc        # Markdown lint globs and house-style rule overrides
@@ -810,22 +822,25 @@ npm ci
 npm run validate
 ```
 
-Run `npm run validate` before pushing. It checks all six Skills' YAML frontmatter and nonempty bodies, their `agents/openai.yaml` display metadata, marketplace and plugin JSON, required files, preference example schemas and destination references, and local file references in the Skills and installation guides. References include Markdown inline links, reference definitions, relative file paths with extensions in inline code, and metadata icons; fenced examples, remote URLs, and heading anchors are excluded. Markdownlint then checks repository Markdown using `.markdownlint-cli2.jsonc`.
+Run `npm run validate` before pushing. It checks that both plugins' copies of `shared/` match, the YAML frontmatter and nonempty bodies of Gleaner's six Skills and Jot's one, Gleaner's `agents/openai.yaml` display metadata, marketplace and plugin JSON, required files, preference example schemas and destination references, and local file references in the Skills and installation guides. References include Markdown inline links, reference definitions, relative file paths with extensions in inline code, and metadata icons; fenced examples, remote URLs, and heading anchors are excluded. Markdownlint then checks repository Markdown using `.markdownlint-cli2.jsonc`.
 
-When `claude` is on `PATH`, validation also runs both existing strict checks:
+When `claude` is on `PATH`, validation also runs these strict checks:
 
 ```bash
 claude plugin validate . --strict
 claude plugin validate ./plugins/gleaner --strict
+claude plugin validate ./plugins/jot --strict
 ```
 
-Without the Claude CLI, those two checks print an explicit skip; all other local checks still run. An installed CLI that fails validation makes the command fail. Install Claude Code and rerun before claiming Claude validation passed. Run `npm test` for the validator's fixture tests and the release script's tests.
+Without the Claude CLI, those checks print an explicit skip; all other local checks still run. An installed CLI that fails validation makes the command fail. Install Claude Code and rerun before claiming Claude validation passed. Run `npm test` for the validator's fixture tests and the release script's tests.
 
 Validation needs no build step. After dependencies are installed, the static checks need no network access. The [validate workflow](.github/workflows/validate.yml) runs `npm run validate` and `npm test`, with the Claude CLI installed, on every pull request and every push to `main`. These checks do not establish live ChatGPT marketplace, browser, or connector compatibility; use the [manual checklist](docs/chatgpt-marketplace.md#validation-checklist) for that.
 
-In Claude Code, a hook in `.claude/settings.json` reruns both strict checks after each Write or Edit under `.claude-plugin/` or `plugins/`. It doesn't see shell edits or run markdownlint, so still run `npm run validate` before pushing.
+In Claude Code, a hook in `.claude/settings.json` reruns the marketplace and Gleaner strict checks after each Write or Edit under `.claude-plugin/` or `plugins/`. It doesn't check Jot's folder on its own, see shell edits, or run markdownlint, so still run `npm run validate` before pushing.
 
 ### Releasing
+
+Gleaner and Jot are released separately, and a change to one never releases the other. Gleaner's tags are `vX.Y.Z` and its changelog is below. Jot's tags are `jot-vX.Y.Z`, its changelog is in [its README](plugins/jot/README.md#changelog), and its releases are never marked as the latest one and don't rebuild the Gleaner site. The rest of this section describes Gleaner; Jot works the same way with its own version and changelog. A change to both releases both, and a release label applies to each. In `.claude-plugin/marketplace.json`, a change to Jot's entry counts as Jot's, and anything else as Gleaner's.
 
 Releases are automatic. When a merge to `main` changes the plugin, the [auto-release workflow](.github/workflows/auto-release.yml) bumps the version, dates the changelog, commits `Gleaner X.Y.Z: <summary>` to `main`, and runs the release workflow to tag and publish it. A plugin change is any file under `plugins/` or `.claude-plugin/` except docs: a `README.md`, a `CHANGELOG.md`, or anything in a `docs/` folder. Changes to the repository's `docs/`, its README, scripts, and workflows never trigger a release on their own.
 
@@ -850,9 +865,9 @@ In Claude Code, `/release minor` (or `patch` or `major`) walks through the steps
 npm run release -- minor --summary "add a notion destination" --body ../release-body.txt
 ```
 
-The script bumps `version` in `plugins/gleaner/.claude-plugin/plugin.json`, replaces `**Unreleased**` with the new version and today's date, runs `npm run validate` and `npm test`, and commits every tracked change as `Gleaner X.Y.Z: <summary>`, on a new `release/X.Y.Z` branch when run on `main`. It needs the Claude CLI on `PATH` so both strict checks run, refuses untracked files, and restores both files if validation or the commit fails. A PR that already changes the version is left alone by the auto-release workflow.
+Add `--plugin jot` to release Jot instead, on a `release/jot-X.Y.Z` branch. The script bumps `version` in `plugins/gleaner/.claude-plugin/plugin.json`, replaces `**Unreleased**` with the new version and today's date, runs `npm run validate` and `npm test`, and commits every tracked change as `Gleaner X.Y.Z: <summary>`, on a new `release/X.Y.Z` branch when run on `main`. It needs the Claude CLI on `PATH` so both strict checks run, refuses untracked files, and restores both files if validation or the commit fails. A PR that already changes the version is left alone by the auto-release workflow.
 
-To cut a release without a local checkout, run the [cut-release workflow](.github/workflows/cut-release.yml) from the Actions tab once the `**Unreleased**` entry is on `main`. Pick the bump, enter the summary, and it runs the same script on `main`, with the Unreleased bullets as the commit body and the date in New York time, then pushes the `release/X.Y.Z` branch and links to open its PR.
+To cut a release without a local checkout, run the [cut-release workflow](.github/workflows/cut-release.yml) from the Actions tab once the `**Unreleased**` entry is on `main`. Pick the plugin and the bump, enter the summary, and it runs the same script on `main`, with the Unreleased bullets as the commit body and the date in New York time, then pushes the `release/X.Y.Z` branch and links to open its PR.
 
 Unreleased bullets merged with no plugin change, such as with a docs-only PR, wait for the next plugin change. Until then, every push to `main` gets a "Release owed" warning from the [validate workflow](.github/workflows/validate.yml), with the bullets and a link to the cut-release workflow in the run's summary.
 
@@ -863,6 +878,10 @@ When a merge to `main` changes the version, the [release workflow](.github/workf
 MIT © Shawn Sandy
 
 ## Changelog
+
+**Unreleased**
+
+- The shared preferences file can now also hold the location of notes saved by Jot, a separate plugin. Resetting Gleaner's settings keeps it.
 
 **2.15.20** (2026-12-24)
 

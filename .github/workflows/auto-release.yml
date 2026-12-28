@@ -1,4 +1,5 @@
-# Release every plugin change merged to main: bump the version, date the changelog, commit to main, then run release.yml.
+# Release every plugin change merged to main: bump that plugin's version, date its changelog, commit to main, then run
+# release.yml. Gleaner and Jot are released separately, so a change to one never releases the other.
 # Docs, READMEs, and changelogs do not trigger it. Label a PR release:minor or release:major to pick the bump (patch by
 # default), or release:skip to hold it for the next release. Run it from the Actions tab to retry a run that pushed nothing.
 name: Auto release
@@ -31,7 +32,14 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    strategy:
+      # One plugin at a time: each job checks out main again, so the second starts from the first one's release commit.
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        plugin: [gleaner, jot]
     env:
+      PLUGIN: ${{ matrix.plugin }}
       # The script dates the changelog entry with the local day; runners use UTC, which is a day ahead on US evenings.
       TZ: America/New_York
     steps:
@@ -50,7 +58,7 @@ jobs:
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/auto-release.mjs plan
+        run: node scripts/auto-release.mjs plan "$PLUGIN"
       # release.yml publishes the waiting version, then runs this workflow again to release what came after it.
       - name: Publish a version release.yml missed
         if: steps.plan.outputs.publish == 'true'
@@ -72,19 +80,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          npm run release -- "$BUMP" --summary "$SUMMARY" --body "$BODY"
+          npm run release -- "$BUMP" --plugin "$PLUGIN" --summary "$SUMMARY" --body "$BODY"
       - name: Push to main and publish
         if: steps.plan.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(node -p "require('./plugins/gleaner/.claude-plugin/plugin.json').version")
+          version=$(node -p "require('./plugins/$PLUGIN/.claude-plugin/plugin.json').version")
           if ! git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:main; then
-            echo "::error::main moved while Gleaner $version was being cut, so nothing was pushed. Run this workflow again from the Actions tab."
+            echo "::error::main moved while $PLUGIN $version was being cut, so nothing was pushed. Run this workflow again from the Actions tab."
             exit 1
           fi
           if ! gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main; then
-            echo "::error::Gleaner $version is on main, but the release workflow did not start. Run Release from the Actions tab to publish v$version; rerunning this workflow will not."
+            echo "::error::$PLUGIN $version is on main, but the release workflow did not start. Run Release from the Actions tab to publish it; rerunning this workflow will not."
             exit 1
           fi
-          echo "Pushed Gleaner $version to main and started the release workflow to tag v$version." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Pushed $PLUGIN $version to main and started the release workflow to tag it." | tee -a "$GITHUB_STEP_SUMMARY"

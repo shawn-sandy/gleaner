@@ -1,11 +1,11 @@
-# Tag and publish a GitHub Release when a merge to main changes the plugin.json version.
+# Tag and publish a GitHub Release when a merge to main changes a plugin.json version: vX.Y.Z for Gleaner, jot-vX.Y.Z for Jot.
 # Run it by hand from the Actions tab to publish a version that is not released yet.
 name: Release
 
 on:
   push:
     branches: [main]
-    paths: [plugins/gleaner/.claude-plugin/plugin.json]
+    paths: [plugins/gleaner/.claude-plugin/plugin.json, plugins/jot/.claude-plugin/plugin.json]
   workflow_dispatch:
 
 permissions:
@@ -59,3 +59,27 @@ jobs:
             echo "::error::The site was not rebuilt. Re-running this job will not retry it, because the release already exists; trigger a deploy in Netlify instead."
             exit 1
           }
+      # After Gleaner's steps, which it never changes: Jot is not marked as the latest release and does not rebuild the site.
+      # !cancelled() publishes Jot even when a Gleaner step failed.
+      - name: Publish the Jot version
+        id: jot
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./plugins/jot/.claude-plugin/plugin.json').version")
+          if gh release view "jot-v$version" > /dev/null 2>&1; then
+            echo "jot-v$version is already released."
+            exit 0
+          fi
+          node scripts/release-notes.mjs "$version" jot > "$RUNNER_TEMP/jot-notes.md"
+          # --first-parent -m tags the merge commit, not a commit inside the merged branch: otherwise the merge itself
+          # would count as a change after the tag, and auto-release.yml would release it a second time.
+          target=$(git log -1 --first-parent -m --format=%H -G'"version":' -- plugins/jot/.claude-plugin/plugin.json)
+          gh release create "jot-v$version" --target "$target" --title "Jot $version" --notes-file "$RUNNER_TEMP/jot-notes.md" --latest=false
+          echo "released=true" >> "$GITHUB_OUTPUT"
+      - name: Release Jot changes merged since
+        if: ${{ !cancelled() && steps.jot.outputs.released == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run auto-release.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -61,10 +61,11 @@ function fixture(t) {
 /**
  * @param {string} repo
  * @param {string} mode
+ * @param {string[]} plugin
  */
-function run(repo, mode) {
+function run(repo, mode, ...plugin) {
   const { GITHUB_REPOSITORY, GITHUB_OUTPUT, ...env } = process.env;
-  return spawnSync(process.execPath, [join(repo, 'scripts/auto-release.mjs'), mode], { cwd: repo, encoding: 'utf8', env: { ...env, RUNNER_TEMP: repo } });
+  return spawnSync(process.execPath, [join(repo, 'scripts/auto-release.mjs'), mode, ...plugin], { cwd: repo, encoding: 'utf8', env: { ...env, RUNNER_TEMP: repo } });
 }
 
 test('only shipped plugin files are releasable', () => {
@@ -212,4 +213,130 @@ test('the auto-release workflow starts release.yml when the plan says to publish
   const workflow = parse(readFileSync(join(root, '.github/workflows/auto-release.yml'), 'utf8'));
   const step = workflow.jobs.release.steps.find((/** @type {{ if?: string }} */ candidate) => candidate.if === "steps.plan.outputs.publish == 'true'");
   assert.match(step?.run ?? '', /gh workflow run release\.yml/);
+});
+
+const jotManifest = 'plugins/jot/.claude-plugin/plugin.json';
+const jotReadme = 'plugins/jot/README.md';
+const marketplace = '.claude-plugin/marketplace.json';
+
+/**
+ * The fixture repository with Jot in it too and released.
+ * @param {import('node:test').TestContext} t
+ */
+function both(t) {
+  const repo = fixture(t);
+  for (const file of [jotManifest, marketplace]) cpSync(join(root, file), join(repo, file), { recursive: true });
+  writeFileSync(join(repo, jotReadme), changelog.replace('# Gleaner', '# Jot'));
+  git(repo, 'add', '.');
+  git(repo, 'commit', '-q', '-m', 'Add Jot');
+  const { version } = JSON.parse(readFileSync(join(repo, manifest), 'utf8'));
+  // The commit that added Jot also added the marketplace, so move Gleaner's tag past it.
+  git(repo, 'tag', '-f', `v${version}`);
+  git(repo, 'tag', `jot-v${JSON.parse(readFileSync(join(repo, jotManifest), 'utf8')).version}`);
+  return repo;
+}
+
+/**
+ * The plan each plugin gets, as the release output of the auto-release script.
+ * @param {string} repo
+ */
+function plans(repo) {
+  return Object.fromEntries(['gleaner', 'jot'].map(name => {
+    const result = run(repo, 'plan', name);
+    assert.equal(result.status, 0, result.stderr);
+    return [name, result.stdout.match(/^release=(\w+)$/m)?.[1]];
+  }));
+}
+
+/**
+ * Change one marketplace entry's description and commit it.
+ * @param {string} repo
+ * @param {string} name
+ */
+function describeEntry(repo, name) {
+  const file = JSON.parse(readFileSync(join(repo, marketplace), 'utf8'));
+  file.plugins.find((/** @type {{ name: string }} */ item) => item.name === name).description = 'Changed.';
+  writeFileSync(join(repo, marketplace), JSON.stringify(file, null, 2));
+  git(repo, 'commit', '-q', '-am', `Describe ${name}`);
+}
+
+test('a change releases only the plugin it belongs to', t => {
+  const jot = both(t);
+  commit(jot, 'plugins/jot/skills/jot/SKILL.md', 'Ask fewer questions');
+  assert.deepEqual(plans(jot), { gleaner: 'false', jot: 'true' });
+  assert.equal(entry(readFileSync(join(jot, jotReadme), 'utf8'), 'Unreleased'), '- Ask fewer questions.');
+  assert.throws(() => entry(readFileSync(join(jot, 'README.md'), 'utf8'), 'Unreleased'));
+
+  const gleaner = both(t);
+  commit(gleaner, 'plugins/gleaner/skills/glean/SKILL.md', 'Save faster');
+  assert.deepEqual(plans(gleaner), { gleaner: 'true', jot: 'false' });
+  assert.throws(() => entry(readFileSync(join(gleaner, jotReadme), 'utf8'), 'Unreleased'));
+
+  const shared = both(t);
+  mkdirSync(join(shared, 'plugins/gleaner/skills/glean'), { recursive: true });
+  writeFileSync(join(shared, 'plugins/gleaner/skills/glean/SKILL.md'), 'x\n');
+  commit(shared, 'plugins/jot/skills/jot/SKILL.md', 'Change the shared contract');
+  assert.deepEqual(plans(shared), { gleaner: 'true', jot: 'true' });
+});
+
+test('a marketplace change releases only the plugin whose entry changed', t => {
+  const jot = both(t);
+  describeEntry(jot, 'jot');
+  assert.deepEqual(plans(jot), { gleaner: 'false', jot: 'true' });
+  const gleaner = both(t);
+  describeEntry(gleaner, 'gleaner');
+  assert.deepEqual(plans(gleaner), { gleaner: 'true', jot: 'false' });
+});
+
+test("Jot's README and docs do not release it", t => {
+  const repo = both(t);
+  commit(repo, 'plugins/jot/docs/notes.md', 'Document something');
+  writeFileSync(join(repo, jotReadme), `${changelog}- More.\n`);
+  git(repo, 'commit', '-q', '-am', 'Reword the README');
+  assert.deepEqual(plans(repo), { gleaner: 'false', jot: 'false' });
+});
+
+test('an untagged first Jot version is published as it is, once, from the merge that added it', t => {
+  const repo = both(t);
+  // Take Jot out and merge it back from a branch with several commits, as its first pull request does.
+  git(repo, 'tag', '-d', `jot-v${JSON.parse(readFileSync(join(repo, jotManifest), 'utf8')).version}`);
+  const source = readFileSync(join(repo, jotManifest), 'utf8');
+  git(repo, 'rm', '-q', jotManifest);
+  git(repo, 'commit', '-q', '-m', 'Before Jot');
+  git(repo, 'checkout', '-q', '-b', 'feat/jot');
+  commit(repo, jotManifest, 'Add the manifest');
+  writeFileSync(join(repo, jotManifest), source);
+  git(repo, 'commit', '-q', '-am', 'Set the version');
+  commit(repo, 'plugins/jot/skills/jot/SKILL.md', 'Write the skill');
+  git(repo, 'checkout', '-q', 'main');
+  git(repo, 'merge', '-q', '--no-ff', '-m', 'Merge feat/jot', 'feat/jot');
+  const waiting = run(repo, 'plan', 'jot');
+  assert.match(waiting.stdout, /is not tagged yet/);
+  assert.match(waiting.stdout, /^release=false$/m);
+  assert.doesNotMatch(waiting.stdout, /^publish=true$/m);
+
+  // The workflow's own command picks the commit to tag.
+  const steps = parse(readFileSync(join(root, '.github/workflows/release.yml'), 'utf8')).jobs.publish.steps;
+  const step = steps.find((/** @type {{ id?: string }} */ candidate) => candidate.id === 'jot');
+  const command = step.run.match(/target=\$\((git log .*)\)/)?.[1];
+  const target = spawnSync('sh', ['-c', command], { cwd: repo, encoding: 'utf8' }).stdout.trim();
+  assert.equal(target, git(repo, 'rev-parse', 'HEAD'));
+  git(repo, 'tag', `jot-v${JSON.parse(source).version}`, target);
+  assert.equal(run(repo, 'pending', 'jot').status, 1);
+});
+
+test('the workflows release each plugin on its own, and Jot is never the latest release or a site rebuild', () => {
+  const read = (/** @type {string} */ name) => parse(readFileSync(join(root, '.github/workflows', name), 'utf8'));
+  const auto = read('auto-release.yml').jobs.release;
+  assert.deepEqual(auto.strategy.matrix.plugin, ['gleaner', 'jot']);
+  // Both jobs push to main, so they must not run together.
+  assert.equal(auto.strategy['max-parallel'], 1);
+  const release = read('release.yml');
+  assert.deepEqual(release.on.push.paths, [manifest, jotManifest]);
+  /** @type {{ id?: string, name?: string, if?: string, run?: string }[]} */
+  const steps = release.jobs.publish.steps;
+  const jot = steps.find(step => step.id === 'jot');
+  assert.match(jot?.run ?? '', /gh release create "jot-v\$version"[^\n]*--latest=false/);
+  const rebuild = steps.find(step => step.run?.includes('NETLIFY_BUILD_HOOK'));
+  assert.equal(rebuild?.if, "steps.publish.outputs.released == 'true'");
 });

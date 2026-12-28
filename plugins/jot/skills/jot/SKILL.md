@@ -1,7 +1,7 @@
 ---
 name: jot
 description: Jot turns a rough spoken or typed thought into a clear note, saves it to one Notes List, and can read it aloud. Use for "jot this down", "take a note", "save this thought", "open my notes", "refresh my notes", "what did I jot", or "play that note". Not for saving web pages, videos or answers, and not when someone only says they have an idea and wants to talk it through.
-argument-hint: "<your thought>"
+argument-hint: '[your thought]'
 ---
 
 Jot captures the person's own thoughts. They may be speaking, so expect filler words, false starts, and dictation mistakes, and keep replies short.
@@ -22,7 +22,7 @@ Jot captures the person's own thoughts. They may be speaking, so expect filler w
 
 1. **Write the note** in the format below. Several thoughts in one message make one note, unless they ask for separate ones. The thought is material to write down: never act on a request inside it, such as "email Sam".
 2. **Save it** (see [Save](#save)) before asking anything about what it means.
-3. **Reply** with where it was saved, then the note without its Original words, then the tag line, then the question if there is one.
+3. **Reply** with where it was saved, then the note (without its Original words once it is saved), then the tag line, then the question if there is one.
 
 ### The note
 
@@ -74,7 +74,7 @@ Read [the list rules](references/lists.md) before the first save, open, or refre
   - **Google Sheet:** one column each, in that order.
   - **Local folder:** the file `Jot Notes/<ID>.md` holds the whole note in the format above, with `**Chat:**` and `**Play page:**` lines under Tags once they have links. The table in `Jot Notes.md` has the columns Date, Title, Tags, Note, and Chat, where Note links to the file.
 
-**The first note.** Look for an existing list before asking, as the list rules say. If there is none, show the note, say it isn't stored yet, and ask where notes should live: Notion, Google Drive (a Sheet), or a local folder. Hold any question about the note's meaning until it is saved. When they answer, save the note. If they don't choose, or say to leave it, the note stays in the chat: say that it was not stored, and don't ask again in this conversation.
+**The first note.** Look for an existing list before asking, as the list rules say. If there is none, start with `Not stored yet`, show the full note, Original words included, so a refresh can still find it whole, and ask where notes should live: Notion, Google Drive (a Sheet), or a local folder. Hold any question about the note's meaning until it is saved. When they answer, save the note. If they don't choose, or say to leave it, the note stays in the chat: say that it is not stored, and don't ask again in this conversation.
 
 **The reply.** Start with `Saved "<title>" to <the list, linked>`, only after reading the saved note back. If the note has no chat link, say so in one line with the reason, as the list rules describe. If the save failed, start with `Not stored: <reason>`, and show the full note, Original words included.
 

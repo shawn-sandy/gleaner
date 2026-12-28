@@ -1,0 +1,30 @@
+{
+  "query": "Jot note ·",
+  "results": [
+    {
+      "title": "Seed jars",
+      "url": "https://claude.ai/chat/sample-seeds",
+      "text": "Saved \"Label the seed jars\" to Jot Notes.\n\nJot note · 2026-12-18-label-the-seed-jars · Label the seed jars · #garden"
+    },
+    {
+      "title": "Soup",
+      "url": "https://claude.ai/chat/sample-soup",
+      "text": "Saved \"Weekly soup swap\" to Jot Notes.\n\nJot note · 2026-12-20-weekly-soup-swap · Weekly soup swap · #food #neighbors"
+    },
+    {
+      "title": "Bike lights",
+      "url": "https://claude.ai/chat/sample-lights",
+      "text": "Not stored: the list could not be reached.\n\n# Lend out bike lights\n\n**Date:** 2026-12-22\n**Tags:** #cycling #library\n\nThe library could lend bike lights in winter, the same way it lends books.\n\n## Next steps\n\n- Ask the front desk who runs the tool shelf.\n\n## Original words\n\nwhat if the library um lent out bike lights in winter, like like books, ask the front desk who does the tool shelf\n\nJot note · 2026-12-22-lend-out-bike-lights · Lend out bike lights · #cycling #library"
+    },
+    {
+      "title": "Porch paint",
+      "url": "https://claude.ai/chat/sample-paint",
+      "text": "[earlier messages can't be read]\n\nJot note · 2026-12-23-test-the-porch-paint · Test the porch paint · #home"
+    },
+    {
+      "title": "Comparing note apps",
+      "url": "https://claude.ai/chat/sample-apps",
+      "text": "You asked whether a Jot note is better than a sticky note. Both work."
+    }
+  ]
+}

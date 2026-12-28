@@ -1,10 +1,16 @@
-# Cut a release from main by hand from the Actions tab: run npm run release and push its release/X.Y.Z branch.
+# Cut a release from main by hand from the Actions tab: run npm run release and push its release/X.Y.Z branch
+# (release/jot-X.Y.Z for Jot).
 # Open a PR from that branch; merging it runs release.yml, which tags and publishes the version.
 name: Cut release
 
 on:
   workflow_dispatch:
     inputs:
+      plugin:
+        description: Plugin to release
+        type: choice
+        options: [gleaner, jot]
+        default: gleaner
       bump:
         description: Version bump
         type: choice
@@ -39,6 +45,7 @@ jobs:
       - run: npm install --global @anthropic-ai/claude-code@2.1.304
       - name: Commit the release
         env:
+          PLUGIN: ${{ inputs.plugin }}
           BUMP: ${{ inputs.bump }}
           SUMMARY: ${{ inputs.summary }}
         run: |
@@ -46,10 +53,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # ponytail: the commit body is the Unreleased bullets as written, not rewrapped to 70 columns.
           {
-            node scripts/release-notes.mjs Unreleased
+            node scripts/release-notes.mjs Unreleased "$PLUGIN"
             echo "- README: date the changelog entry"
           } > "$RUNNER_TEMP/body.md"
-          npm run release -- "$BUMP" --summary "$SUMMARY" --body "$RUNNER_TEMP/body.md"
+          npm run release -- "$BUMP" --plugin "$PLUGIN" --summary "$SUMMARY" --body "$RUNNER_TEMP/body.md"
       - name: Push the release branch
         env:
           GH_TOKEN: ${{ github.token }}

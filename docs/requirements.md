@@ -49,9 +49,18 @@ claude.ai Projects aren't a destination: Cowork can read them but not write to t
 
 Node.js isn't needed to use Gleaner. The plugin ships only instructions, metadata, and icons, and every host follows the same instructions directly.
 
-## Developing Gleaner
+## Jot
+
+Jot is a separate plugin in the same marketplace, built for Claude first. It works without Gleaner.
+
+- **A place for the Notes List,** one of: the Notion connector; the Google Drive and Google Sheets connectors; or a session that can write local files, such as Claude Code or Cowork. Without one, notes stay in the chat.
+- **Links to chats:** Claude's search of past chats, turned on.
+- **Reading a note aloud:** a session that can publish artifacts, and a view that offers Claude's voices. Elsewhere the page shows the note as text.
+- **Speaking a note:** any microphone or dictation that puts text in the chat. Jot can't turn one on.
+
+## Developing Gleaner and Jot
 
 - Node.js 22 or newer and npm, then `npm ci`, `npm run validate`, and `npm test`.
-- The Claude CLI on `PATH`, for the two strict `claude plugin validate` checks. `npm run validate` prints a skip without it and the Validate workflow always runs them, but `npm run release` refuses to run without it.
+- The Claude CLI on `PATH`, for the strict `claude plugin validate` checks. `npm run validate` prints a skip without it and the Validate workflow always runs them, but `npm run release` refuses to run without it.
 
 See [Local development and validation](../README.md#local-development-and-validation).
