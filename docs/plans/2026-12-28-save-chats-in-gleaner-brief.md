@@ -7,6 +7,7 @@ priority: Medium
 difficulty: Medium
 issue: https://github.com/shawn-sandy/gleaner/issues/108
 artifact: eb8ef7c7-bbf3-4675-97be-23f8e1194999
+published: 9586ccc6bb5d
 ---
 
 # Implementation brief: Save chats in Gleaner
