@@ -45,7 +45,7 @@ Your first note asks where the list should live. It is called `Jot Notes`.
 
 If you don't choose, or a save fails, the note stays in the chat and Jot says it was not stored. Jot never deletes or reorders your notes, and a refresh leaves rows you made yourself alone.
 
-**Chat links** come from Claude's search of past chats, so that has to be turned on. A new chat often can't be found right away: say "refresh my notes" later to add its link. Inside a Project, search covers only that Project's chats.
+**Chat links** come from Claude's search of past chats, so that has to be turned on. A new chat often can't be found right away: say "refresh my notes" later to add its link. If you edited the note's original words, Jot asks before adding it. Inside a Project, search covers only that Project's chats.
 
 **Reading aloud** uses Claude's voices on a private page. Where Claude doesn't offer that, the page shows the note as text.
 

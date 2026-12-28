@@ -37,7 +37,7 @@ After step 2 or 3, save the location as the skill's setting when this host can w
 
 - A chat link comes only from a link that a past-chat search tool returned (Claude's chat search, or a host's session search that returns links). Never build one from an ID, a title, or a pattern, and never use the address of a scratch file.
 - The current chat is often not searchable yet. When you save an entry and a past-chat search tool is available, search once for the entry's ID. Take a link only from a result that holds the words just saved: another result with that ID may be the chat of a deleted entry. If no result does, leave the link empty.
-- With an empty link, say so in one line with the reason: the search is off or not offered here, or this chat can't be found yet and a refresh will add the link later.
+- With an empty link, say so in one line with the reason: the search is off or not offered here, or this chat can't be found yet and a refresh can check for the link later, asking first if the entry has been edited since.
 
 ## Refresh
 
