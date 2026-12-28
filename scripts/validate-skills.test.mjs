@@ -248,6 +248,34 @@ for (const [name, user, project, message] of clipListCases) {
   });
 }
 
+const notesListUser = list => `schema_version: 1
+destinations:
+  sheet: { provider: drive, label: Notes folder, remote_id: folder-id }
+  database: { provider: notion, label: Jot Notes, remote_id: database-id }
+  work: { provider: cowork, label: Cowork notes, path: /Users/example/cowork }
+  notes: { provider: local, label: Local notes, path: /Users/example/notes }
+  web: { provider: artifact, label: Private artifacts, remote_id: workspace-id }
+skills:
+  jot:
+    notes_list: ${list}
+`;
+for (const [name, list, message] of [
+  ['a Drive notes list', 'sheet', null], ['a Notion notes list', 'database', null],
+  ['a Cowork notes list', 'work', null], ['a local notes list', 'notes', null],
+  ['an artifact notes list', 'web', /invalid notes list provider: artifact/],
+  ['a notes list at an unknown location', 'missing', /invalid notes list reference: missing/],
+  ['a null notes list', 'null', /notes list must/],
+]) {
+  test(`${message ? 'rejects' : 'accepts'} ${name}`, t => {
+    const directory = fixture(t);
+    writeFileSync(join(directory, example), notesListUser(list));
+    writeFileSync(join(directory, projectExample), 'schema_version: 1\n');
+    const result = run(directory);
+    assert.equal(result.status, message ? 1 : 0, result.stdout + result.stderr);
+    if (message) assert.match(result.stderr, message);
+  });
+}
+
 test('accepts sparse reset and preserves opaque namespace data in validation', t => {
   const directory = fixture(t);
   writeFileSync(join(directory, example), 'schema_version: 1\nskills:\n  unknown_skill:\n    nested: [one, two]\n');

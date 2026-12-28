@@ -189,13 +189,14 @@ function preferences(data, inherited = {}) {
     text(alias, 'default destination');
     requireValue(Object.hasOwn(destinations, alias), `invalid destination reference: ${alias}`);
   }
-  // The clip list resolves like default_destination, but only to a store a row can be appended to.
-  const ownList = data.skills?.gleaner?.clip_list;
-  if (ownList !== undefined) text(ownList, 'clip list');
-  const list = ownList === undefined ? inherited.skills?.gleaner?.clip_list : ownList;
-  if (list !== undefined) {
-    requireValue(Object.hasOwn(destinations, list), `invalid clip list reference: ${list}`);
-    requireValue(['drive', 'notion', 'cowork', 'local'].includes(destinations[list].provider), `invalid clip list provider: ${destinations[list].provider}`);
+  // Each list resolves like default_destination, but only to a store an entry can be appended to.
+  for (const [skill, key, label] of [['gleaner', 'clip_list', 'clip list'], ['jot', 'notes_list', 'notes list']]) {
+    const own = data.skills?.[skill]?.[key];
+    if (own !== undefined) text(own, label);
+    const list = own === undefined ? inherited.skills?.[skill]?.[key] : own;
+    if (list === undefined) continue;
+    requireValue(Object.hasOwn(destinations, list), `invalid ${label} reference: ${list}`);
+    requireValue(['drive', 'notion', 'cowork', 'local'].includes(destinations[list].provider), `invalid ${label} provider: ${destinations[list].provider}`);
   }
 }
 
