@@ -5,12 +5,15 @@ updated: 2026-12-28
 repo: shawn-sandy/gleaner
 priority: Medium
 difficulty: Medium
+issue: https://github.com/shawn-sandy/gleaner/issues/108
 artifact: eb8ef7c7-bbf3-4675-97be-23f8e1194999
 ---
 
 # Implementation brief: Save chats in Gleaner
 
 **View:** [published page](https://claude.ai/artifact/W66EnvN1RPyCQXJoupqLuv)
+
+**Issue:** [#108](https://github.com/shawn-sandy/gleaner/issues/108)
 
 **Goal:** Shawn can keep a chat worth remembering by saying "save this chat", and find it again from one list. It gives Gleaner in Claude the chat collection it already has in ChatGPT.
 
