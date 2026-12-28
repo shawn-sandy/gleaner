@@ -9,7 +9,7 @@ repo: shawn-sandy/gleaner
 branch: feat/jot-plugin
 issue: https://github.com/shawn-sandy/gleaner/issues/106
 artifact: db00764c-b81b-4af5-8820-621982934110
-published: 82b475604fa0
+published: c2c2705da978
 ---
 
 # Blueprint: Jot, a voice notes plugin beside Gleaner
@@ -100,6 +100,8 @@ if (tts) {
 - Gleaner gets a patch release from this work, because its copy of the contract gains Jot's setting.
 - A pull request's release label applies to each plugin that pull request changes.
 - Jot starts at version 0.1.0. Its GitHub releases are never marked as the latest one, and they do not rebuild the Gleaner website.
+- Found while building: a refresh names a note that its chat says was saved, or that the person chose not to store, and adds it back only on a yes, because they may have deleted it.
+- Found while building: a change to Jot's entry in the marketplace file counts as Jot's, so rewording it does not release Gleaner.
 - Assumed: the list is named `Jot Notes`, so it can be found again by name.
 
 ## Files
@@ -113,6 +115,7 @@ if (tts) {
 - plugins/gleaner/skills/preferences/references/contract.md (generated) — copy of the shared contract
 - .claude-plugin/marketplace.json (modified) — lists Jot
 - scripts/validate-skills.mjs and scripts/validate-codex-edit.mjs (modified) — check both plugins
+- scripts/plugins.mjs (new) — each plugin's manifest, changelog and tag prefix
 - scripts/release.mjs, scripts/auto-release.mjs, scripts/release-notes.mjs and their tests (modified) — one release path per plugin
 - .github/workflows/release.yml, auto-release.yml, cut-release.yml and validate.yml (modified) — the same
 - scripts/fixtures/chatgpt-pages-protected.json (modified) — new hashes for the files changed on purpose
@@ -135,31 +138,33 @@ if (tts) {
 
 ## Steps
 
-1. Move the preferences contract to `shared/contract.md` and add `scripts/sync-shared.mjs`, with a `--check` mode that `npm run validate` runs. Why: moves "new tests that fail when the shared copies differ"; both plugins need the same saving rules. Verify: after a sync, Gleaner's copy is byte-for-byte what it was; changing one word in the copy makes `npm run validate` fail and name the file.
-2. Add `skills.jot.notes_list` to the shared contract and to the preference checks in `scripts/validate-skills.mjs`. Why: moves "one Notes List entry holding the full note"; Jot must remember where the list lives, and a Gleaner reset must not remove a location Jot still uses. Verify: tests accept a Notion, Drive, Cowork or local list and reject an artifact or an unknown location; every existing preference test still passes.
-3. Write `shared/lists.md`: how to find or create a list, add an entry, update it, link its chat, and refresh without touching the person's own rows, for Notion, a Google Sheet and a local folder. Why: moves "adds each note once, with its chat link, and leaves manual rows unchanged". Verify: a review against glean's clip list rules in step 6 of its `SKILL.md` finds no contradiction, and the synced copies pass `--check`.
-4. Create `plugins/jot` with its manifest, icon and an empty-bodied skill outline, list it in the marketplace, and make both validation scripts loop over the two plugins. Why: moves "With only Jot installed"; the plugin must install without Gleaner. Verify: `claude plugin validate . --strict` and `claude plugin validate ./plugins/jot --strict` pass; removing a required field from Jot's manifest makes `npm run validate` fail.
-5. Write the capture part of `plugins/jot/skills/jot/SKILL.md`: trigger phrases, the note's format, the single question, the reply to a bare "jot this down", labeled suggestions, and the `Jot note` tag line. Add `scripts/jot.test.mjs` to `npm test`. Why: moves "An unclear sample is saved before exactly one question" and the routing check. Verify: in headless Claude sessions with only Jot loaded, the rambling, clear and unclear samples behave as their criteria say; with both plugins loaded, each trigger phrase reaches the right one and "I have an idea, what do you think?" saves nothing.
-6. Add saving to the skill: the first-note choice of location, finding an existing `Jot Notes` list before asking, writing the full note, updating it after an answer, and the failed-save reply. Why: moves "one Notes List entry holding the full note" and "When the Notes List cannot be reached". Verify: with a local folder, a note is saved in full and its answer updates the same entry; with an unwritable folder, the note appears in the chat with the not-stored line; a second session with no preferences file finds the list and does not ask again.
-7. Add "open my notes" and "refresh my notes". Why: moves "Refreshing a sample list twice" and "With chat search unavailable". Verify: refreshing the sample list twice from the saved search results changes it once and then not at all; a session with no chat search saves the row without a link and says so.
-8. Add playback: `references/playback.md` and a type-checked `assets/player.html`, filled from the note in the list and republished to the same page when the note changes. Why: moves "On a sample note's page". Verify: with tools outside the repository, `tsc --checkJs --strict` passes on the page's script, and browser tests with a stand-in voice service cover play, pause, stop, speed, a note with a paragraph over 2,000 characters, a phone's own sound button, and no voice service.
-9. Teach the release scripts and workflows about both plugins: which files belong to which plugin, `jot-vX.Y.Z` tags, Jot's own changelog, and no website rebuild for Jot. Why: moves "when a Jot-only change would release Gleaner". Verify: in throwaway repositories, a Jot-only change plans only a Jot release, a Gleaner-only change plans exactly what it plans today, a change to both plans both, and an untagged Jot 0.1.0 is published as it is; the existing release tests pass unchanged.
-10. Update `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/requirements.md` and Jot's own README for two plugins, and add the changelog entries. Jot's README shows how to start by voice on Android, iPhone and a computer. Why: moves the final checks passing; the next person must know which plugin a change belongs to. Verify: `npm run validate` and `npm test` exit 0 with the Claude command-line tool installed, and every install command in the docs names a plugin the marketplace lists.
+1. [x] Move the preferences contract to `shared/contract.md` and add `scripts/sync-shared.mjs`, with a `--check` mode that `npm run validate` runs. Why: moves "new tests that fail when the shared copies differ"; both plugins need the same saving rules. Verify: after a sync, Gleaner's copy is byte-for-byte what it was; changing one word in the copy makes `npm run validate` fail and name the file.
+2. [x] Add `skills.jot.notes_list` to the shared contract and to the preference checks in `scripts/validate-skills.mjs`. Why: moves "one Notes List entry holding the full note"; Jot must remember where the list lives, and a Gleaner reset must not remove a location Jot still uses. Verify: tests accept a Notion, Drive, Cowork or local list and reject an artifact or an unknown location; every existing preference test still passes.
+3. [x] Write `shared/lists.md`: how to find or create a list, add an entry, update it, link its chat, and refresh without touching the person's own rows, for Notion, a Google Sheet and a local folder. Why: moves "adds each note once, with its chat link, and leaves manual rows unchanged". Verify: a review against glean's clip list rules in step 6 of its `SKILL.md` finds no contradiction, and the synced copies pass `--check`.
+4. [x] Create `plugins/jot` with its manifest, icon and an empty-bodied skill outline, list it in the marketplace, and make both validation scripts loop over the two plugins. Why: moves "With only Jot installed"; the plugin must install without Gleaner. Verify: `claude plugin validate . --strict` and `claude plugin validate ./plugins/jot --strict` pass; removing a required field from Jot's manifest makes `npm run validate` fail.
+5. [x] Write the capture part of `plugins/jot/skills/jot/SKILL.md`: trigger phrases, the note's format, the single question, the reply to a bare "jot this down", labeled suggestions, and the `Jot note` tag line. Add `scripts/jot.test.mjs` to `npm test`. Why: moves "An unclear sample is saved before exactly one question" and the routing check. Verify: in headless Claude sessions with only Jot loaded, the rambling, clear and unclear samples behave as their criteria say; with both plugins loaded, each trigger phrase reaches the right one and "I have an idea, what do you think?" saves nothing.
+6. [x] Add saving to the skill: the first-note choice of location, finding an existing `Jot Notes` list before asking, writing the full note, updating it after an answer, and the failed-save reply. Why: moves "one Notes List entry holding the full note" and "When the Notes List cannot be reached". Verify: with a local folder, a note is saved in full and its answer updates the same entry; with an unwritable folder, the note appears in the chat with the not-stored line; a second session with no preferences file finds the list and does not ask again.
+7. [x] Add "open my notes" and "refresh my notes". Why: moves "Refreshing a sample list twice" and "With chat search unavailable". Verify: refreshing the sample list twice from the saved search results changes it once and then not at all; a session with no chat search saves the row without a link and says so.
+8. [x] Add playback: `references/playback.md` and a type-checked `assets/player.html`, filled from the note in the list and republished to the same page when the note changes. Why: moves "On a sample note's page". Verify: with tools outside the repository, `tsc --checkJs --strict` passes on the page's script, and browser tests with a stand-in voice service cover play, pause, stop, speed, a note with a paragraph over 2,000 characters, a phone's own sound button, and no voice service.
+9. [x] Teach the release scripts and workflows about both plugins: which files belong to which plugin, `jot-vX.Y.Z` tags, Jot's own changelog, and no website rebuild for Jot. Why: moves "when a Jot-only change would release Gleaner". Verify: in throwaway repositories, a Jot-only change plans only a Jot release, a Gleaner-only change plans exactly what it plans today, a change to both plans both, and an untagged Jot 0.1.0 is published as it is; the existing release tests pass unchanged.
+10. [x] Update `README.md`, `CLAUDE.md`, `AGENTS.md`, `docs/requirements.md` and Jot's own README for two plugins, and add the changelog entries. Jot's README shows how to start by voice on Android, iPhone and a computer. Why: moves the final checks passing; the next person must know which plugin a change belongs to. Verify: `npm run validate` and `npm test` exit 0 with the Claude command-line tool installed, and every install command in the docs names a plugin the marketplace lists.
 
 ## Acceptance Criteria
 
-- [ ] With only Jot installed, a rambling sample produces a note with a title, a clear idea, tags and the unchanged original words, and one Notes List entry holding the full note.
-- [ ] An unclear sample is saved before exactly one question, and the answer updates that note. A clear sample gets no question.
-- [ ] Refreshing a sample list twice from the same saved search results adds each note once, with its chat link, and leaves manual rows unchanged.
-- [ ] With chat search unavailable, the row is saved with no link and the reply says so.
-- [ ] On a sample note's page, play, pause, stop and speed work with a stand-in voice service and read only the cleaned-up note. With no voice service, the page shows the text and no controls.
-- [ ] When the Notes List cannot be reached, the full note appears in the chat and the reply says it was not stored.
-- [ ] With both plugins installed, "jot this down" goes to Jot and "save this page" goes to Gleaner. "I have an idea, what do you think?" saves nothing.
-- [ ] `npm run validate` and `npm test` pass, with new tests that fail when the shared copies differ or when a Jot-only change would release Gleaner.
-- [ ] In a new session with no saved preferences, Jot finds its existing Notes List and does not ask where to keep notes again.
-- [ ] "Jot this down" with nothing after it gets one question, and the next message is saved as the note.
-- [ ] `package.json` and `package-lock.json` list no package that was not there before, and `plugins/jot` contains no `package.json`.
-- [ ] A Gleaner-only change plans the same version, tag and release notes as it does today.
+- [x] With only Jot installed, a rambling sample produces a note with a title, a clear idea, tags and the unchanged original words, and one Notes List entry holding the full note.
+- [x] An unclear sample is saved before exactly one question, and the answer updates that note. A clear sample gets no question.
+- [x] Refreshing a sample list twice from the same saved search results adds each note once, with its chat link, and leaves manual rows unchanged.
+- [x] With chat search unavailable, the row is saved with no link and the reply says so.
+- [x] On a sample note's page, play, pause, stop and speed work with a stand-in voice service and read only the cleaned-up note. With no voice service, the page shows the text and no controls.
+- [x] When the Notes List cannot be reached, the full note appears in the chat and the reply says it was not stored.
+- [x] With both plugins installed, "jot this down" goes to Jot and "save this page" goes to Gleaner. "I have an idea, what do you think?" saves nothing.
+- [x] `npm run validate` and `npm test` pass, with new tests that fail when the shared copies differ or when a Jot-only change would release Gleaner.
+- [x] In a new session with no saved preferences, Jot finds its existing Notes List and does not ask where to keep notes again.
+- [x] "Jot this down" with nothing after it gets one question, and the next message is saved as the note.
+- [x] `package.json` and `package-lock.json` list no package that was not there before, and `plugins/jot` contains no `package.json`.
+- [x] A Gleaner-only change plans the same version, tag and release notes as it does today.
+- [ ] In a new session that can make pages, "play that note" makes the note's page, and it opens with the play controls showing.
+  Blocked: the command-line test sessions have no tool for making pages. A sample page made by hand from the same instructions opened with its full text, but the app's built-in browser does not offer Claude's voices, so it showed no controls. Trying Jot in the Claude app settles it.
 
 ## Tests
 
@@ -172,6 +177,8 @@ if (tts) {
 In a session with only Jot installed and a local folder as the list, jot an unclear thought, answer the question, and refresh from saved search results. "Open my notes" shows one row with its chat link, and refreshing again changes nothing. In a new session, "play that note" finds it in the list and opens its page with the full text, ready to play.
 
 Anyone can repeat it with `claude --plugin-dir plugins/jot` and the samples in `scripts/fixtures/jot/`.
+
+Ran: with only Jot loaded and a local folder as the list, the unclear sample was saved, one question was asked, and the answer updated the same note. A refresh from saved search results filled in its chat link, a second refresh changed no file, and "open my notes" showed the one row. A new session found the note for "play that note" and showed its text, but could not make its page. That part is the open check above.
 
 ## Follow-ups
 
