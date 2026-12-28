@@ -45,7 +45,11 @@ A refresh adds what is missing and fills empty links. It never deletes, reorders
 
 1. **Read the list.** Take every entry's ID and chat link, across all result pages.
 2. **Search past chats** for the skill's chat tag line, reading every result page. A hit counts only when it holds a real tag line with an ID; the same words in ordinary text do not count. Lines with the same ID in one chat are one entry: use the latest line.
-3. **Compare by ID**, and check that it is the same entry. Two entries can share an ID when one was written while the list couldn't be reached. An earlier refresh may also have added a hit under a numbered ID, such as one ending in `-2`, while its chat still shows the ID without the number. So take the hits one at a time, and check each against the entry with its ID and every entry with that ID plus a number, including any just added. It is the same entry when the own words match, or, when either text can't be read, when the chat link matches. Only when it matches none of them is it a different entry: treat it as not in the list, with the next free number on its ID.
+3. **Compare by ID.** Take the hits one at a time, counting entries just added.
+   - Its chat says the entry was saved: that ID was free when it was saved, so match by ID alone, even if the person has edited the words since.
+   - Any other hit may share its ID with a different entry, because it was written while the list couldn't be reached, and an earlier refresh may have added it under a numbered ID, such as one ending in `-2`. Check it against the entry with its ID and every entry with that ID plus a number. It is the same entry when the chat link or the own words match, or when its text can't be read. If it matches none of them, treat it as not in the list, with the next free number on its ID.
+
+   Then act on the result:
    - In the list with a chat link: change nothing.
    - In the list with an empty chat link: fill in that one field.
    - Not in the list, though its chat says it was saved, or the person said not to store it: they may have deleted it or never wanted it kept. Add nothing. Name it in the report, and add it only if they say yes.

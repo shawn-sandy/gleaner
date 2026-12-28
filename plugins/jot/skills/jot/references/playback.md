@@ -9,10 +9,11 @@ Make a private page that shows one note and reads it aloud in a Claude voice whe
    - `__JOT_NOTE__`: one JSON object with `title`, `date`, `tags` (without the hash sign), `idea` (one string per paragraph), `next` (one string per next step, keeping "Suggested:"), `original` (the original words, unchanged), and `language` (such as `en`) when you are sure of it. Use plain text without Markdown marks, except in `original`. Write every opening angle bracket in the JSON as `\u003c`.
 4. **Publish it privately** under the note's title.
    - **The note already has a page link:** update that same page, using its live version. Never make a second page for a note. If the page is gone, publish a new one and replace the link.
-   - **No link yet:** publish a new page, then save its link in the note's Play page field.
+   - **No link in the note, but this chat already made its page:** update that page, then save its link in the note's Play page field.
+   - **No link and no page yet:** if a tool can list the person's own pages, look for one with this note's title that holds this same note, and use it as above. Otherwise publish a new page, then save its link in the note's Play page field.
    - **The capability:** the page must declare `{"tts": {}}`. Pass it when publishing if the tool accepts capabilities. Otherwise publish first, then declare it with the tool for that.
 5. **Reply** with the link, and say to tap Play. If the phone shows a sound button, it has to be on first. The page reads the title, the idea, and the next steps, not the original words. Where reading aloud isn't offered, the page shows the text only.
 
 When a note that has a page changes, update its page in the same turn, so the page never reads an old version. If that fails, the saved note is still right: say that its page is out of date.
 
-If saving the link in the list fails, give the link in the chat and say it wasn't added to the note.
+If saving the link in the list fails, try once more. If it fails again, give the link in the chat and say it wasn't added to the note. Asking to play the note again in this chat uses the same page and tries to save the link again.
