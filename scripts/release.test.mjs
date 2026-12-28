@@ -208,3 +208,40 @@ test('refuses a summary that is not lowercase', t => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /lowercase/);
 });
+
+test('releases Jot from its own manifest and changelog and leaves Gleaner alone', t => {
+  const { directory, repo } = fixture(t, { unreleased: false });
+  const jotManifest = 'plugins/jot/.claude-plugin/plugin.json';
+  const jotReadme = join(repo, 'plugins/jot/README.md');
+  cpSync(join(root, jotManifest), join(repo, jotManifest), { recursive: true });
+  writeFileSync(jotReadme, changelog.replace('## Changelog\n\n', `## Changelog\n\n${added}`));
+  git(repo, 'add', '.');
+  git(repo, 'commit', '-q', '-m', 'Add Jot');
+  const before = version(repo);
+  const current = JSON.parse(readFileSync(join(repo, jotManifest), 'utf8')).version;
+  const next = bump(current, 'minor');
+  const result = release(directory, [...args, '--plugin', 'jot']);
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.equal(JSON.parse(readFileSync(join(repo, jotManifest), 'utf8')).version, next);
+  assert.equal(entry(readFileSync(jotReadme, 'utf8'), next), '- Added a thing.');
+  assert.equal(version(repo), before);
+  assert.equal(readFileSync(join(repo, 'README.md'), 'utf8'), changelog);
+  assert.equal(git(repo, 'branch', '--show-current'), `release/jot-${next}`);
+  assert.match(git(repo, 'log', '-1', '--format=%s'), new RegExp(`^Jot ${next}: `));
+  const notes = spawnSync(process.execPath, [join(repo, 'scripts/release-notes.mjs'), next, 'jot'], { encoding: 'utf8' });
+  assert.equal(notes.stdout.trim(), '- Added a thing.');
+});
+
+test('refuses a plugin it does not know', t => {
+  const { directory } = fixture(t);
+  const result = release(directory, [...args, '--plugin', 'nope']);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /unknown plugin/);
+});
+
+test("Jot's README has a changelog entry for its current version", () => {
+  const { version: current } = JSON.parse(readFileSync(join(root, 'plugins/jot/.claude-plugin/plugin.json'), 'utf8'));
+  const result = spawnSync(process.execPath, [join(root, 'scripts/release-notes.mjs'), current, 'jot'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /^- /);
+});

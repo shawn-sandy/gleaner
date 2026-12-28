@@ -18,7 +18,7 @@ const marketplace = '.claude-plugin/marketplace.json';
 function fixture(t) {
   const directory = mkdtempSync(join(tmpdir(), 'gleaner-validation-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
-  for (const file of ['.claude-plugin', '.github', 'plugins', 'docs', 'README.md', 'LICENSE', 'scripts']) {
+  for (const file of ['.claude-plugin', '.github', 'plugins', 'docs', 'README.md', 'LICENSE', 'scripts', 'shared']) {
     cpSync(join(root, file), join(directory, file), { recursive: true });
   }
   symlinkSync(join(root, 'node_modules'), join(directory, 'node_modules'), 'dir');
@@ -96,6 +96,30 @@ for (const file of [glean, metadata, 'plugins/gleaner/skills/collection/agents/o
   });
 }
 
+for (const field of ['name', 'version', 'description']) {
+  test(`rejects a Jot manifest without its ${field}`, t => {
+    const directory = fixture(t);
+    const path = join(directory, 'plugins/jot/.claude-plugin/plugin.json');
+    const { [field]: removed, ...rest } = JSON.parse(readFileSync(path, 'utf8'));
+    assert.ok(removed);
+    writeFileSync(path, JSON.stringify(rest));
+    const result = run(directory);
+    assert.equal(result.status, 1, result.stdout + result.stderr);
+    assert.match(result.stderr, /FAIL marketplace and plugin manifests/);
+  });
+}
+
+test('rejects a marketplace that does not list Jot', t => {
+  const directory = fixture(t);
+  const path = join(directory, marketplace);
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  data.plugins = data.plugins.filter(entry => entry.name !== 'jot');
+  writeFileSync(path, JSON.stringify(data));
+  const result = run(directory);
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /marketplace must register jot/);
+});
+
 const manifest = 'plugins/gleaner/.claude-plugin/plugin.json';
 const tooLong = 'x'.repeat(501);
 for (const [name, file, edit] of [
@@ -147,13 +171,13 @@ test('rejects reference definitions and symlinks outside the repository', t => {
 });
 
 for (const code of [0, 1]) {
-  test(`runs both Claude commands and propagates exit ${code}`, t => {
+  test(`runs every Claude command and propagates exit ${code}`, t => {
     const directory = fixture(t);
     const log = join(directory, 'claude-calls');
     writeFileSync(join(directory, 'bin/claude'), `#!/bin/sh\nprintf '%s\\n' "$*" >> '${log}'\nexit ${code}\n`, { mode: 0o755 });
     const result = run(directory);
     assert.equal(result.status, code, result.stdout + result.stderr);
-    assert.equal(readFileSync(log, 'utf8'), 'plugin validate . --strict\nplugin validate ./plugins/gleaner --strict\n');
+    assert.equal(readFileSync(log, 'utf8'), 'plugin validate . --strict\nplugin validate ./plugins/gleaner --strict\nplugin validate ./plugins/jot --strict\n');
     assert.doesNotMatch(result.stdout, /SKIP Claude/);
   });
 }
@@ -242,6 +266,34 @@ for (const [name, user, project, message] of clipListCases) {
     const directory = fixture(t);
     writeFileSync(join(directory, example), user);
     writeFileSync(join(directory, projectExample), project);
+    const result = run(directory);
+    assert.equal(result.status, message ? 1 : 0, result.stdout + result.stderr);
+    if (message) assert.match(result.stderr, message);
+  });
+}
+
+const notesListUser = list => `schema_version: 1
+destinations:
+  sheet: { provider: drive, label: Notes folder, remote_id: folder-id }
+  database: { provider: notion, label: Jot Notes, remote_id: database-id }
+  work: { provider: cowork, label: Cowork notes, path: /Users/example/cowork }
+  notes: { provider: local, label: Local notes, path: /Users/example/notes }
+  web: { provider: artifact, label: Private artifacts, remote_id: workspace-id }
+skills:
+  jot:
+    notes_list: ${list}
+`;
+for (const [name, list, message] of [
+  ['a Drive notes list', 'sheet', null], ['a Notion notes list', 'database', null],
+  ['a Cowork notes list', 'work', null], ['a local notes list', 'notes', null],
+  ['an artifact notes list', 'web', /invalid notes list provider: artifact/],
+  ['a notes list at an unknown location', 'missing', /invalid notes list reference: missing/],
+  ['a null notes list', 'null', /notes list must/],
+]) {
+  test(`${message ? 'rejects' : 'accepts'} ${name}`, t => {
+    const directory = fixture(t);
+    writeFileSync(join(directory, example), notesListUser(list));
+    writeFileSync(join(directory, projectExample), 'schema_version: 1\n');
     const result = run(directory);
     assert.equal(result.status, message ? 1 : 0, result.stdout + result.stderr);
     if (message) assert.match(result.stderr, message);

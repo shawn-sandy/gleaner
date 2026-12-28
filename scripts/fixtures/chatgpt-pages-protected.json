@@ -1,18 +1,18 @@
 {
   "base_commit": "060603a79a6aa23e939716daae7ff2953e483ab8",
   "sha256": {
-    "plugins/gleaner/skills/preferences/references/contract.md": "ab4ece40558e927e5d839ea59174bf4cce5e4dbef3788f0fa98ff1a956ae1da3",
+    "plugins/gleaner/skills/preferences/references/contract.md": "1e7ee63b38f1b361defdf043d9eb80dfbca279ab28c1e3ed039d927fc3d2d014",
     "plugins/gleaner/skills/preferences/references/examples/user.yaml": "44830e2a2feda5896bed67407a1744d0b52e950d601b989bf4d5c1587371d6a3",
     "plugins/gleaner/skills/preferences/references/examples/project.yaml": "c59305527ed3bf13948e1e3ae35eaa8f3271d9897e056b5e7f6a2cd47cd4e51f",
-    "package.json": "bdab2a7e13b4fe8db0b9ecc26a56f57c97ea36733eb19abf1d1b8bcecf9afa97",
+    "package.json": "b63fb937c519734934f6d81fed8db457a7755bf5c7e6833ad9e58e965e455946",
     "package-lock.json": "c1e1ba34d7f918fe5e44a07c458faf2072f7521af7c803313fcd62ef5c5c2424",
     ".claude/settings.json": "63bd4e4fec0f17ca51b10a00c4ed2724cb8e3c2b9a6887056b7a7664d61029f4",
-    "scripts/release.mjs": "934d17c8aa30b73c33c4d797fa1936750c2c9cc9d7fc0c3a476508cb118faf9c",
-    "scripts/auto-release.mjs": "ac7b562f2f4e2794760d37df6562df3f44cbe75d43ef9a84a142a673a9bd0b99",
-    ".github/workflows/validate.yml": "744c002c4c8afa324f99732c3be08ed3aeeb9b00c44e94dac001087615d30a97",
-    ".github/workflows/release.yml": "3c39d06f11802963eddc44c3cccb23a9883b64cabb4708f29307ec802e73c302",
-    ".github/workflows/auto-release.yml": "060c743cc06223af7b4967cc9257410d682a7cbaf8f06dc1e21619edbf06e7b6",
-    ".github/workflows/cut-release.yml": "fd14e5dc72551cf835fdd880e42ab090965dce8045c80f88ef8eb3fb9d0408a8"
+    "scripts/release.mjs": "19437de4d9fc79ff27920ad829e8c7f9a44dfa6265f12dd90f144859e8710aaa",
+    "scripts/auto-release.mjs": "1de0913555c7c7fe1d98f5613116825b2294c9beae9fcf2e2c66a0c9c640519b",
+    ".github/workflows/validate.yml": "1526c069f74857cbdf0cfaaeaa9357c8114490aa89a1f316d8d8bdaca2640185",
+    ".github/workflows/release.yml": "8be4c641b68ee34fd51ef842aa1fddf543b6c255b1c09f7361f7529932290be5",
+    ".github/workflows/auto-release.yml": "ebb06966fa8638d99dc42a95908f4230ade975dd014bbc31272f2f72791253e5",
+    ".github/workflows/cut-release.yml": "69988618d4975d5fe3582ce2a520659d6f2d36971a446ae634e7fc796438fb9a"
   },
   "sections": [
     {

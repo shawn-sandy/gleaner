@@ -16,7 +16,7 @@ const touchesPlugin = input.command.split(/\r?\n/).some(line => {
 });
 if (!touchesPlugin) process.exit(0);
 
-for (const target of ['.', './plugins/gleaner']) {
+for (const target of ['.', './plugins/gleaner', './plugins/jot']) {
   const result = spawnSync('claude', ['plugin', 'validate', target, '--strict'], {
     cwd: root,
     encoding: 'utf8',

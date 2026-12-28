@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__JOT_TITLE__</title>
+<meta name="claude:search" content="A private note page made by Jot. It shows one note's text, next steps and original words, with buttons to hear the note read aloud, pause, stop, and change the speed or voice.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10201c);--ink:light-dark(#14211d,#eef5f2);--soft:light-dark(#52625c,#a9bdb5);--bar:light-dark(#1a5d53,#1a5d53);--mark:light-dark(#d9ece6,#24483f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+#bar{position:sticky;top:0;background:var(--bar);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#bar button,#bar select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid #fff;border-radius:8px;background:var(--bar);color:#fff}
+#bar #play{background:#fff;color:#14211d;font-weight:600;min-width:96px}
+#bar button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #f0a37c;outline-offset:2px}
+#sound{width:44px;height:44px}
+#status{flex-basis:100%;margin:0;font-size:15px}
+#status:empty{display:none}
+main{max-width:42rem;margin:auto;padding:24px 16px 64px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 4px}
+h2{font-size:1.15rem;margin:28px 0 4px}
+.meta,#silent{color:var(--soft);font-size:15px;margin:0 0 20px}
+[data-reading]{background:var(--mark);box-shadow:0 0 0 6px var(--mark);border-radius:2px}
+details{margin-top:32px}
+summary{min-height:44px;cursor:pointer;font-weight:600}
+#original{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="bar" role="group" aria-label="Read this note aloud" hidden>
+<span id="sound" hidden></span>
+<button id="play" type="button">Play</button>
+<button id="stop" type="button" disabled>Stop</button>
+<label>Speed <select id="rate"><option value="0.7">0.7x</option><option value="0.85">0.85x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select></label>
+<label>Voice <select id="voice"><option value="">My Claude voice</option><option value="buttery">Buttery</option><option value="airy">Airy</option><option value="glassy">Glassy</option><option value="rounded">Rounded</option></select></label>
+<p id="status" role="status"></p>
+</div>
+<main>
+<h1 id="title"></h1>
+<p class="meta" id="meta"></p>
+<p id="silent" hidden>Reading aloud isn't offered in this view, so here is the note as text.</p>
+<div id="idea"></div>
+<h2 id="next-title" hidden>Next steps</h2>
+<ul id="next"></ul>
+<details><summary>Original words</summary><p id="original"></p></details>
+</main>
+<script type="application/json" id="note">__JOT_NOTE__</script>
+<script>
+{
+/** @typedef {{ title: string, date: string, tags?: string[], idea: string[], next?: string[], original: string, language?: string }} Note */
+/** @param {string} id */
+const el = id => /** @type {HTMLElement} */ (document.getElementById(id));
+const play = /** @type {HTMLButtonElement} */ (el('play'));
+const stop = /** @type {HTMLButtonElement} */ (el('stop'));
+const rate = /** @type {HTMLSelectElement} */ (el('rate'));
+const voice = /** @type {HTMLSelectElement} */ (el('voice'));
+/** @type {Note} */
+const note = JSON.parse(el('note').textContent ?? '');
+
+// Every block that is read aloud, in order. The original words are shown, never read.
+/** @type {HTMLElement[]} */
+const blocks = [el('title')];
+/** @param {string} text @param {string} tag @param {HTMLElement} parent */
+const block = (text, tag, parent) => {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  blocks.push(node);
+};
+el('title').textContent = note.title;
+if (note.language) document.documentElement.lang = note.language;
+el('meta').textContent = [note.date, ...(note.tags ?? []).map(tag => `#${tag}`)].join('  ');
+for (const text of note.idea) block(text, 'p', el('idea'));
+if (note.next?.length) {
+  el('next-title').hidden = false;
+  blocks.push(el('next-title'));
+  for (const text of note.next) block(text, 'li', el('next'));
+}
+el('original').textContent = note.original;
+
+// The voice service takes at most 2,000 characters a line, so a longer paragraph is split at a sentence or a space.
+/** @param {string} text @returns {string[]} */
+const split = text => {
+  const parts = [];
+  let rest = text.trim();
+  while (rest.length > 2000) {
+    const head = rest.slice(0, 2000);
+    const sentence = Math.max(head.lastIndexOf('. '), head.lastIndexOf('? '), head.lastIndexOf('! ')) + 1;
+    const cut = sentence || head.lastIndexOf(' ') || 2000;
+    parts.push(rest.slice(0, cut > 0 ? cut : 2000).trim());
+    rest = rest.slice(cut > 0 ? cut : 2000).trim();
+  }
+  return rest ? [...parts, rest] : parts;
+};
+const lines = blocks.flatMap((node, index) => split(node.textContent ?? '').map(text => ({ text, id: String(index) })));
+
+/** @param {string} text */
+const say = text => { el('status').textContent = text; };
+/** @param {number} index */
+const mark = index => blocks.forEach((node, i) => node.toggleAttribute('data-reading', i === index));
+const silent = () => {
+  el('bar').hidden = true;
+  el('silent').hidden = false;
+};
+/** @type {Record<string, string>} */
+const problems = {
+  no_gesture: 'Tap Play again to start.',
+  busy: 'Claude is using the microphone. Try again when it is done.',
+  rate_limited: 'That is a lot of reading for now. Try again later.',
+};
+
+const start = async () => {
+  const host = /** @type {{ claude?: { use(name: 'tts'): Promise<typeof Claude.tts | null> } }} */ (globalThis).claude;
+  const tts = await host?.use('tts').catch(() => null);
+  if (!tts) return silent();
+
+  /** @type {Claude.tts.State} */
+  let state = 'idle';
+  tts.onState(event => {
+    state = event.state;
+    play.textContent = state === 'idle' ? 'Play' : state === 'paused' ? 'Resume' : 'Pause';
+    stop.disabled = state === 'idle';
+    if (state === 'starting') say('Getting ready to read.');
+    else if (state !== 'idle') say('');
+    else mark(-1);
+  });
+  tts.onLine(event => mark(Number(event.id)));
+
+  /** @param {unknown} error */
+  const failed = error => {
+    const { code } = /** @type {Claude.tts.SpeakError} */ (error ?? {});
+    if (code === 'not_granted' || code === 'unavailable') return silent();
+    say(code === 'stopped' ? '' : problems[code] ?? 'The reading stopped early. Tap Play to try again.');
+  };
+  const read = async () => {
+    /** @type {Claude.tts.SpeakOptions} */
+    const options = { rate: Number(rate.value) };
+    if (voice.value) options.voice = /** @type {Claude.tts.Voice} */ (voice.value);
+    if (note.language) options.language = note.language;
+    // A reading holds at most 100 lines, so a very long note is handed over in turns.
+    for (let i = 0; i < lines.length; i += 100) await (i ? tts.add : tts.speak)(lines.slice(i, i + 100), options);
+  };
+  play.onclick = () => (state === 'idle' ? read() : state === 'paused' ? tts.resume() : tts.pause()).catch(failed);
+  stop.onclick = () => tts.stop().catch(failed);
+  rate.onchange = () => tts.setRate?.(Number(rate.value)).catch(failed);
+  voice.onchange = () => { if (state !== 'idle') say('The new voice starts the next time you tap Play.'); };
+  el('bar').hidden = false;
+
+  // Phones and some browsers draw their own sound button here, and nothing is heard until the viewer turns it on.
+  el('sound').hidden = false;
+  const drawn = await tts.soundButton?.(el('sound'), { tone: 'dark' }).catch(() => false);
+  el('sound').hidden = !drawn;
+  if (drawn) tts.onSound(({ on }) => say(on ? '' : 'Turn the sound button on, then tap Play.'));
+};
+start();
+}
+</script>
+</body>
+</html>

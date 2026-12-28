@@ -1,17 +1,16 @@
 // @ts-check
 // Cut a release commit: bump plugin.json, date the Unreleased changelog entry, validate, and commit.
-// Usage: npm run release -- <patch|minor|major> --summary "<lowercase summary>" --body <file>
+// Usage: npm run release -- <patch|minor|major> [--plugin jot] --summary "<lowercase summary>" --body <file>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { bump, isBump, stamp, unreleased } from './changelog.mjs';
+import { plugin } from './plugins.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const manifestPath = resolve(root, 'plugins/gleaner/.claude-plugin/plugin.json');
-const readmePath = resolve(root, 'README.md');
-const usage = 'Usage: npm run release -- <patch|minor|major> --summary "<lowercase summary>" --body <file>';
+const usage = 'Usage: npm run release -- <patch|minor|major> [--plugin jot] --summary "<lowercase summary>" --body <file>';
 
 /**
  * Run a command in the repository root and return its stdout, or throw with its stderr.
@@ -47,10 +46,13 @@ function today() {
 function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { summary: { type: 'string' }, body: { type: 'string' } },
+    options: { plugin: { type: 'string', default: 'gleaner' }, summary: { type: 'string' }, body: { type: 'string' } },
   });
   const [type, ...extra] = positionals;
   if (!isBump(type) || extra.length || values.summary === undefined || values.body === undefined) throw new Error(usage);
+  const { title, manifest: manifestFile, readme: readmeFile, tag, branch: prefix } = plugin(values.plugin);
+  const manifestPath = resolve(root, manifestFile);
+  const readmePath = resolve(root, readmeFile);
   const summary = values.summary.trim();
   if (!summary || summary.includes('\n') || summary !== summary.toLowerCase()) {
     throw new Error('--summary must be one lowercase line, such as "add a notion destination"');
@@ -81,7 +83,7 @@ function main() {
   if (/** @type {{ version?: unknown }} */ (JSON.parse(manifest)).version !== version) {
     throw new Error('could not find "version": "X.Y.Z" in plugin.json to update');
   }
-  const target = branch === 'main' ? `release/${version}` : branch;
+  const target = branch === 'main' ? `${prefix}${version}` : branch;
 
   try {
     writeFileSync(manifestPath, manifest);
@@ -89,14 +91,14 @@ function main() {
     if (!succeeds('npm', ['run', 'validate']) || !succeeds('npm', ['test'])) throw new Error('validation failed');
     if (target !== branch) capture('git', ['switch', '--create', target]);
     // --all stages tracked changes only if the commit succeeds, so a failed commit leaves the index as it was.
-    if (!succeeds('git', ['commit', '--all', '--file', '-'], `Gleaner ${version}: ${summary}\n\n${body}\n`)) throw new Error('git commit failed');
+    if (!succeeds('git', ['commit', '--all', '--file', '-'], `${title} ${version}: ${summary}\n\n${body}\n`)) throw new Error('git commit failed');
   } catch (error) {
     writeFileSync(manifestPath, manifestSource);
     writeFileSync(readmePath, readmeSource);
     const reason = error instanceof Error ? error.message : String(error);
     throw new Error(`${reason}; plugin.json and the ${unreleased} changelog entry are restored, so fix it and rerun`);
   }
-  console.log(`Committed Gleaner ${version} on ${target}. Merging it to main tags v${version} and publishes its GitHub Release.`);
+  console.log(`Committed ${title} ${version} on ${target}. Merging it to main tags ${tag}${version} and publishes its GitHub Release.`);
 }
 
 try {

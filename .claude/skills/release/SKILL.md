@@ -5,7 +5,7 @@ argument-hint: "patch | minor | major"
 disable-model-invocation: true
 ---
 
-Cut a Gleaner release by hand. Bump type: `$ARGUMENTS` (if empty, ask: patch, minor, or major).
+Cut a Gleaner release by hand. For a Jot release, follow the same steps with these differences: the last release commit in step 1 starts with "Jot"; the entry in step 2 goes in `plugins/jot/README.md`; skip step 3; in step 5 add `--plugin jot`, which bumps `plugins/jot/.claude-plugin/plugin.json`, commits as `Jot X.Y.Z: <summary>`, and uses a `release/jot-X.Y.Z` branch; and the tag in step 6 is `jot-vX.Y.Z`. Bump type: `$ARGUMENTS` (if empty, ask: patch, minor, or major).
 
 Merging a plugin change to `main` already releases it through `.github/workflows/auto-release.yml`, picking the bump from the PR's `release:patch`, `release:minor`, or `release:major` label (patch by default). If the user only needs a normal release, say so: write the `**Unreleased**` entry in the PR (step 2), label the PR, and merge. Continue below only when they want the release commit cut by hand.
 
