@@ -47,7 +47,7 @@ A refresh adds what is missing and fills empty links. It never deletes, reorders
 2. **Search past chats** for the skill's chat tag line, reading every result page. A hit counts only when it holds a real tag line with an ID; the same words in ordinary text do not count. Lines with the same ID in one chat are one entry: use the latest line.
 3. **Compare by ID.** Take the hits one at a time, counting entries just added.
    - Its chat says the entry was saved: that ID was free when it was saved, so match by ID alone, even if the person has edited the words since.
-   - Any other hit may share its ID with a different entry, because it was written while the list couldn't be reached, and an earlier refresh may have added it under a numbered ID, such as one ending in `-2`. Check it against the entry with its ID and every entry with that ID plus a number. It is the same entry when the chat link or the own words match, or when its text can't be read. If it matches none of them, treat it as not in the list, with the next free number on its ID.
+   - Any other hit may share its ID with a different entry, because it was written while the list couldn't be reached, and an earlier refresh may have added it under a numbered ID, such as one ending in `-2`. Check it against the entry with its ID and every entry with that ID plus a number. Skip a numbered entry whose own ID also has a tag line in this chat: that is another note. It is the same entry when the chat link or the own words match, or when its text can't be read. If it matches none of them, treat it as not in the list, with the next free number on its ID.
 
    Then act on the result:
    - In the list with a chat link: change nothing.
