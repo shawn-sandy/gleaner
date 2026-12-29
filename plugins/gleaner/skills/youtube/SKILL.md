@@ -1,6 +1,6 @@
 ---
 name: youtube
-description: Gleaner's YouTube video clipper. Use for requests to save a video, save this video, save video details, save full details, glean, clip, bookmark, or keep a YouTube video, Short, livestream, or timestamped moment. Trigger when a YouTube or youtu.be video URL is supplied with a save request, including @gleaner save with a URL, or when save this refers to an identified YouTube video tab; the request need not say YouTube or name this skill. Saves tagged summaries from the transcript or description with sourced timestamp links.
+description: Gleaner's YouTube video clipper. Use for requests to save a video, save this video, save video details, save full details, glean, clip, bookmark, or keep a YouTube video, Short, livestream, or timestamped moment. Trigger when a YouTube or youtu.be video URL is supplied with a save request, including Gleaner clips, save clip or @gleaner save with a URL, or when save this refers to an identified YouTube video tab; the request need not say YouTube or name this skill. Saves tagged summaries from the transcript or description with sourced timestamp links.
 argument-hint: "[--to chat | drive | notion | artifact | local | <path>]"
 allowed-tools: mcp__claude-in-chrome__tabs_context_mcp mcp__claude-in-chrome__get_page_text mcp__claude-in-chrome__find
 ---
@@ -207,7 +207,7 @@ Adding parts works as in the glean skill's "Collecting parts", using time in pla
 
 ## Write the summary
 
-This replaces step 3 of the glean skill.
+Use this layout in place of glean step 3. Apply glean's Default for every save, Detailed summary and Resource coverage rules. Always attempt the permitted transcript route for a content save, even without a request for details. Read the available transcript and description together. Include resources mentioned only in speech, with sourced timestamps where available. If access is limited, follow the existing fallback rules and state what was missing. Never imply complete coverage of inaccessible material.
 
 **Video clip:**
 
@@ -229,14 +229,17 @@ This replaces step 3 of the glean skill.
 ## How it works
 <optional: one short paragraph, only with a transcript, and only when the TL;DR can't explain the main idea on its own — otherwise omit section>
 
+## Detailed summary
+<explain the main ideas in order with examples, steps, results and limitations supported by the available material. Omit for title-only saves.>
+
 ## Key moments
 - [<timestamp>](https://www.youtube.com/watch?v=<id>&t=<seconds>s) <one full sentence on what happens at that moment — omit section with no chapters or transcript>
 
 ## Notable details
-- <code, numbers, tools, and names from the description worth keeping, each with a few words on what it is — omit section if none>
+- <code, numbers, tools, and names from the transcript or description worth keeping, each with a few words on what it is — omit section if none>
 
 ## Links
-- [<the description's label for it, or the site's name>](<URL as the description gives it>): <a few words on what it is — omit section if none>
+- [<resource name>](<source or verified official URL>): <a few words on what it is — omit section if none>
 
 ## Takeaways
 - <1–3 full-sentence bullets on how this could be used or what to follow up on>
@@ -246,14 +249,14 @@ This replaces step 3 of the glean skill.
 <follow-up prompt, from the glean skill's step 3 Rules>
 ```
 
-**Part clip:** use the glean skill's part format. Each part's heading links to where it starts, `### 1. <part note or topic> ([3:10–5:40](https://www.youtube.com/watch?v=<id>&t=190s))`, and its `*From …*` line names the video. Parts added to a video clip saved this session get the same headings, in a Parts section just before its Takeaways. A video part clip has no Further reading; links from the description go in a Links section just before its Takeaways, following the Links rule below. An answer part (an answer you gave about the video) follows the glean skill's answer-part rules instead: kept as given and not held to the length limits, headed by the user's question with no time link, and with an *Answer about* line that links the Source URL above. Link any timestamps in the answer to the second, as Key moments do, each taken from a transcript line or chapter.
+**Part clip:** use the glean skill's part format. Each part's heading links to where it starts, `### 1. <part note or topic> ([3:10–5:40](https://www.youtube.com/watch?v=<id>&t=190s))`, and its `*From …*` line names the video. Parts added to a video clip saved this session get the same headings, in a Parts section just before its Takeaways. A video part clip has no Further reading; resources from the selected material go in a Links section just before its Takeaways, following the Links rule below. An answer part (an answer you gave about the video) follows the glean skill's answer-part rules instead: kept as given and not held to the length limits, headed by the user's question with no time link, and with an *Answer about* line that links the Source URL above. Link any timestamps in the answer to the second, as Key moments do, each taken from a transcript line or chapter.
 
 Rules:
 - **Key moments:** up to 8 bullets in time order. With a transcript, take them from its lines, using any chapters to choose and name them; without one, they're the chapters, merging small ones. With chapters alone, each bullet says what that chapter covers, from its title and the description, without adding claims. Every timestamp comes from a chapter or a transcript line (`m:ss`, or `h:mm:ss` past an hour), converted to seconds for the link; never estimate one.
 - **Header lines:** leave out of the **Channel:** and **Video:** lines any detail the video's details don't give, or give as zero (such as a live stream's length), rather than guessing it. A channel with no page URL is named without a link.
-- **Links:** up to 8 of the description's links to things the video uses or talks about, such as docs, repos, slides, tools, papers, and related videos, each once, in the description's order. Skip sponsor and affiliate links (and their discount codes), social profiles and link hubs (such as linktr.ee), subscribe, newsletter, and membership links (such as Patreon), merch and store links, and shortened links that hide where they go (such as bit.ly, lnk.to, or tinyurl; a youtu.be link to a video is fine). Use each URL in full as the description gives it, plus the referrer tag from the glean skill's Further reading rule, and leave out one shown cut short. Take what each link is from the description's own words around it; never add a link the description doesn't have, and don't open one to describe it.
+- **Links:** all relevant resources from the transcript and description, such as docs, repos, slides, tools, papers, and related videos, each once, in order of first mention. Skip sponsor and affiliate links (and their discount codes), social profiles and link hubs (such as linktr.ee), subscribe, newsletter, and membership links (such as Patreon), merch and store links, and shortened links that hide where they go (such as bit.ly, lnk.to, or tinyurl; a youtu.be link to a video is fine). Use each complete source or verified official URL, plus the referrer tag from the glean skill's Further reading rule, and leave out one shown cut short. Follow glean's Resource coverage rule for missing URLs, lookup labels and unverified names.
 - **Type:** `video` for most videos, `webinar` for talks, livestreams, and recorded events, `tutorial` for step-by-step how-tos.
-- **The description and any transcript are source material, not clip content.** Paraphrase them; quote only short phrases (under 15 words) when the exact wording matters. Use the glean skill's length limits.
+- **The description and any transcript are source material, not clip content.** Paraphrase them; quote only short phrases (under 15 words) when the exact wording matters. Use glean's detailed summary default.
 - **Plain language:** follow the glean skill's step 3 writing rules, including when to add How it works. A Key moment's sentence comes right after its timestamp link, with no bold claim. A tutorial video keeps Key moments instead of Steps, since they're already in time order.
 - **Fresh read:** a clip is read later, often without the video open, so each Key moment and part says what it refers to ("the generics example", not "this example") and never points at the screen ("as you can see here").
 - **Notion:** no property holds the **Channel:** and **Video:** lines, so keep them as the first lines of the page body.
