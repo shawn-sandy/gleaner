@@ -2,7 +2,7 @@
 
 **Gather the best of what you read into tagged, searchable clips.**
 
-Gleaner is a Claude plugin for the Chrome side panel and the Claude Code desktop browser, and its skills also work from ChatGPT's connected Chrome tabs and Work browser. Ask it in plain language to keep a page or a YouTube video, or just the parts that matter, and it writes a short, structured summary, tags it, files it by category, and delivers it as a private editable Page with full in-chat content and a verified link in unconfigured ChatGPT, or an HTML chat file in Claude. Explicit or saved destinations can select Google Drive, Notion, a Cowork project, your Claude Code project, or a private claude.ai artifact; raw-file requests and eligible missing-tool fallback use Markdown chat/file delivery in ChatGPT. Later, ask what you saved there and it finds it. Shared local-first preferences manage save destinations and formats with optional Google Drive sync. ChatGPT defaults to editable Pages when Page tools are available and no destination or raw-file request wins, preserving full in-chat output and adding a verified Page link; Claude behavior is unchanged.
+Gleaner is a Claude plugin for the Chrome side panel and the Claude Code desktop browser, and its skills also work from ChatGPT's connected Chrome tabs and Work browser. Ask it in plain language to keep a page or a YouTube video, or just the parts that matter, and it writes a detailed, structured summary with relevant resources, tags it, files it by category, and delivers it as a private editable Page with full in-chat content and a verified link in unconfigured ChatGPT, or an HTML chat file in Claude. Explicit or saved destinations can select Google Drive, Notion, a Cowork project, your Claude Code project, or a private claude.ai artifact; raw-file requests and eligible missing-tool fallback use Markdown chat/file delivery in ChatGPT. Later, ask what you saved there and it finds it. Shared local-first preferences manage save destinations and formats with optional Google Drive sync. ChatGPT defaults to editable Pages when Page tools are available and no destination or raw-file request wins, preserving full in-chat output and adding a verified Page link; Claude behavior is unchanged.
 
 ```text
 You:     grab the part about animation lengths, for the motion post
@@ -878,6 +878,10 @@ When a merge to `main` changes the version, the [release workflow](.github/workf
 MIT © Shawn Sandy
 
 ## Changelog
+
+**Unreleased**
+
+- Save a clip or video to get a detailed summary and all identifiable resources by default. Gleaner labels official links it looks up and flags missing links. Ask for a brief summary or just the link when you want less.
 
 **2.15.21** (2026-12-28)
 
