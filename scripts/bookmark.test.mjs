@@ -301,3 +301,51 @@ test('ChatGPT YouTube completion explicitly emits the tag and first-save naming 
   assert.match(blocked, /run the required video completion gate/);
   assert.match(youtube, /After each verified edit, run the required ChatGPT video completion gate/);
 });
+
+test('save aliases inherit detailed defaults while explicit instructions and lookups retain priority', () => {
+  const skill = read('plugins/gleaner/skills/glean/SKILL.md');
+  const rule = skill.split('**Default for every save.**')[1].split('\n')[0];
+  for (const alias of ['glean', 'glean it', 'clip', 'bookmark', 'keep', 'file this', 'save this', 'save that', 'save clip', 'save video']) {
+    assert.ok(rule.includes('"' + alias + '"'), alias);
+  }
+  assert.match(rule, /full details and resources/);
+  assert.match(rule, /lookup and list requests read-only/);
+  assert.match(rule, /brief, link-only, no-links and selected-part/);
+  assert.match(rule, /short preview alone never shortens/);
+});
+
+test('page extractor keeps more than 40 resources and filters duplicate, unsafe, navigation and self links', () => {
+  const skill = read('plugins/gleaner/skills/glean/SKILL.md');
+  const code = skill.split('```js\n').map(block => block.split('```')[0]).find(block => block.includes('links: outbound'));
+  assert.ok(code);
+  const anchor = (url, nav = false) => ({ textContent: 'Docs', closest: () => nav, getAttribute: () => url });
+  const urls = Array.from({ length: 47 }, (_, i) => 'https://docs.example/' + i);
+  const anchors = [...urls.map(url => anchor(url)), anchor(urls[2]), anchor('javascript:void(0)'), anchor('/nav', true), anchor('#top')];
+  const document = {
+    querySelector: () => null, querySelectorAll: () => [],
+    body: { querySelectorAll: selector => selector === 'a[href]' ? anchors : [] },
+  };
+  const facts = runInNewContext(code, { document, URL, URLSearchParams, location: { href: 'https://example.org/page' } }, { timeout: 1000 });
+  assert.deepEqual(Array.from(facts.links, link => link.url), urls);
+});
+
+test('new and updated clips retain all relevant resources and disclose unverified links', () => {
+  const skill = read('plugins/gleaner/skills/glean/SKILL.md');
+  assert.doesNotMatch(skill, /2–5 links|Further reading[^\n]*(?:at most|up to) 5/);
+  assert.match(skill, /Further reading keeps.*all new relevant resources/);
+  assert.match(skill, /official lookup/);
+  assert.match(skill, /link unverified/);
+  assert.match(skill, /Never send private details to search/);
+});
+
+test('video rules include spoken resources, description fallback and explicit link-only handling', () => {
+  const video = read('plugins/gleaner/skills/youtube/SKILL.md');
+  const blocked = read('plugins/gleaner/skills/youtube/references/chatgpt-blocked-content.md');
+  assert.match(video, /Always attempt the permitted transcript route/);
+  assert.match(video, /resources mentioned only in speech/);
+  assert.match(video, /Links:\*\* all relevant resources from the transcript and description/);
+  assert.doesNotMatch(video, /Links:\*\* up to [0-9]/);
+  assert.match(video, /missing-transcript limitation/);
+  assert.match(video, /never estimate them/);
+  assert.match(blocked, /explicit link-only request, skip content retrieval/);
+});
