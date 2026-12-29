@@ -879,7 +879,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.22** (2026-12-29)
 
 - Save a clip or video to get a detailed summary and all identifiable resources by default. Gleaner labels official links it looks up and flags missing links. Ask for a brief summary or just the link when you want less.
 
