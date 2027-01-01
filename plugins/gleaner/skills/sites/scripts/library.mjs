@@ -45,10 +45,9 @@ function normalize(record, scope) {
   return clip;
 }
 const identity = (clip) => JSON.stringify([clip.scope, clip.id]);
+const singleKey = (clip) => JSON.stringify(['clip', identity(clip)]);
 const groupKey = (clip) =>
-  clip.copyKey
-    ? JSON.stringify(['copy', clip.copyKey])
-    : JSON.stringify(['clip', identity(clip)]);
+  clip.copyKey ? JSON.stringify(['copy', clip.copyKey]) : singleKey(clip);
 
 const validScope = (s) =>
   typeof s === 'string' && (s === 'pages' || /^(drive|notion):\S+$/.test(s));
@@ -157,6 +156,10 @@ export function reconcile(previous, batch) {
 }
 
 export function snapshot(state) {
+  const publicId = (key) =>
+    createHash('sha256')
+      .update(JSON.stringify([state.project, key]))
+      .digest('hex');
   const groups = new Map();
   for (const row of state.records) {
     const key = groupKey(row);
@@ -171,9 +174,11 @@ export function snapshot(state) {
         b.saved.localeCompare(a.saved),
     );
     const { title, kind, category, saved } = rows[0];
-    const id = createHash('sha256')
-      .update(JSON.stringify([state.project, key]))
-      .digest('hex');
+    const id = publicId(key);
+    // A later receipt can join copies already starred under separate IDs.
+    const favoriteAliases = rows[0].copyKey
+      ? rows.map((row) => publicId(singleKey(row)))
+      : undefined;
     const links = rows.map(({ scope, url }) => ({
       label: { pages: 'Page', drive: 'Drive', notion: 'Notion' }[
         scope.split(':')[0]
@@ -182,7 +187,17 @@ export function snapshot(state) {
     }));
     const source = rows.find((row) => row.source)?.source;
     const chats = [...new Set(rows.map((r) => r.chat).filter(Boolean))];
-    clips.push({ id, title, kind, category, saved, links, source, chats });
+    clips.push({
+      id,
+      favoriteAliases,
+      title,
+      kind,
+      category,
+      saved,
+      links,
+      source,
+      chats,
+    });
   }
   return { clips, partial: state.stale.length > 0 };
 }

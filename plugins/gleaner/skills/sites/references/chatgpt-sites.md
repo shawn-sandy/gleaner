@@ -50,6 +50,10 @@ Run node with the absolute path to the trusted scripts/build.mjs from this skill
 
 External scopes use drive:folder-id or notion:database-id. Optional fields are chat, source, category and copyKey. Kind is a singular label such as Video, Article, Guide or Page. Supply UTC timestamps. A failed build must not publish. Review the generated file list, counts and access again. Publish only dist to the same explicitly private Site through the host's documented private workflow. Check the successful deployment, matching version, access and actual library count before reporting. On errors preserve the last successful deployment, report stale coverage and reconcile before retry. Do not promise revocation has reached the live Site if publication failed.
 
+### Interrupted builds
+
+Never publish an interrupted checkout or its temporary files. If a process stops between writing the library and private state, verify the project, owner, access and last successful deployment again. Use a fresh private checkout of that exact deployed revision to restore both dist and gleaner-state.json together. For an interrupted first build, confirm the same project is still unpublished and empty, then resume from its verified empty starting revision. Never discard unrelated edits or guess which files are current. If the matching revision is unavailable or another edit occurred, stop and report the mismatch. Recheck approved sources and confirmed removals before rebuilding.
+
 ## Daily refresh
 
 Only on explicit request, resolve local time and IANA time zone. Inspect the published Site's linked automations first. If metadata is missing, stop scheduling. Reuse a matching enabled daily task. Never add another for a changed or disabled task. Offer to update the verified task through supported automation controls. Do not alter unrelated tasks.

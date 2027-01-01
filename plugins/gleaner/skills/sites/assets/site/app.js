@@ -246,6 +246,16 @@ async function loadLibrary() {
     if (!response.ok) throw Error('Library unavailable');
     const data = await response.json();
     clips = data.clips.sort((a, b) => b.saved.localeCompare(a.saved));
+    let migrated = false;
+    for (const item of clips) {
+      for (const alias of item.favoriteAliases ?? []) {
+        if (favorites.delete(alias)) {
+          favorites.add(item.id);
+          migrated = true;
+        }
+      }
+    }
+    if (migrated) remember('favorites', [...favorites]);
     const categories = new Map(),
       threads = new Map();
     for (const item of clips) {

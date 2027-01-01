@@ -314,3 +314,21 @@ test('offline scans cannot add or delete records', () => {
     initial.records,
   );
 });
+
+test('grouping verified copies preserves both prior favorite IDs without exposing source IDs', () => {
+  const original = batch(
+    scan('pages', [clip('one')]),
+    scan(drive, [clip('two', drive)]),
+  );
+  const before = reconcile(null, original);
+  const ids = snapshot(before).clips.map((item) => item.id);
+  for (const source of original.scans)
+    source.clips[0].copyKey = 'verified-receipt';
+  const grouped = snapshot(reconcile(before, original));
+  assert.equal(grouped.clips.length, 1);
+  assert.deepEqual(grouped.clips[0].favoriteAliases, ids);
+  assert.doesNotMatch(
+    JSON.stringify(grouped),
+    /verified-receipt|approved-folder/,
+  );
+});
