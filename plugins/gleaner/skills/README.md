@@ -1,6 +1,6 @@
 # Gleaner skills
 
-Gleaner ships six skills. In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection and Rename work only in ChatGPT.
+Gleaner ships seven skills. In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection, Rename and Sites work only in ChatGPT.
 
 | Skill | ChatGPT example | Claude Code command | Use it for |
 | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ Gleaner ships six skills. In ChatGPT, type `@` and select Gleaner from the plugi
 | [follow-up](follow-up/SKILL.md) | `@gleaner suggest follow-ups for this clip` | `/gleaner:follow-up` | Three suggested next steps for a saved clip, saved into it |
 | [collection](collection/SKILL.md) | `@gleaner open my Gleaner collection` | Not supported (ChatGPT only) | Open, create, or refresh a native ChatGPT collection of clip Pages and Gleaner conversations |
 | [rename](rename/SKILL.md) | `@gleaner suggest chat title` | Not supported (ChatGPT only) | Suggest or explicitly rename verified conversations in ChatGPT only; Claude reports unsupported |
+| [sites](sites/SKILL.md) | `@gleaner create my library website` | Not supported (ChatGPT only) | Create, open or refresh a private searchable clip website in ChatGPT Sites |
 
 The youtube skill handles only what's different about video: reading the video's transcript or description and its channel, and writing a summary with timestamped key moments. Everything else (notes, parts, destinations, categories, saving, and search) comes from glean. A video clip lands in the same folder, with the same categories and tags, as a page clip, and "what did I save about X?" finds both.
 
@@ -223,3 +224,15 @@ See [the cross-platform examples](../../../docs/bookmark-previews.md) for the sa
 ## Editable Pages in ChatGPT
 
 ChatGPT defaults to a private editable Page when no explicit, retained, session, project, or user destination and no raw-file request wins. Preserve the full in-chat clip and follow-up output alongside a verified Page link; honor explicit short-response or Page-only requests. Missing required tools before any write allow Markdown chat/file fallback only for the built-in default, with a truthful explanation. Refusals and uncertain writes require recovery, never silent redirection. Exports read current Page content, including manual edits, and are not automatically synchronized. Pages are not a schema-1 provider or traditional chat Canvas. Claude workflows remain unchanged.
+
+## Sites private library
+
+Use ChatGPT with the Gleaner plugin, Sites, private Pages, and a workspace that can run the bundled builder. Start with `@gleaner create my library website`. If offered additional clip sources, choose the folders or databases to include, or say “Pages only”. Your original clips stay in place. No additional sources are read without permission.
+
+- `@gleaner open my library website` returns the verified site link without refreshing.
+- `@gleaner add my Browser Research Drive folder to my library website` adds the approved folder after verifying its identity.
+- `@gleaner refresh my library` updates the same site once.
+- `@gleaner refresh my library website daily at 8 AM America/New_York` requests an optional daily refresh where scheduling is available.
+- `@gleaner open my Gleaner collection` still opens the private Page collection.
+
+The private site holds selected clip metadata and links. Source access is checked on refresh. If you revoke access, refresh and verify removal. Use the footer to choose System, Light or Dark. Favorites and display settings belong to this browser. Installation depends on your browser and device.

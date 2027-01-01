@@ -7,6 +7,8 @@ allowed-tools: mcp__claude-in-chrome__tabs_context_mcp mcp__claude-in-chrome__ge
 
 # Gleaner
 
+For an explicit library website operation, use [Gleaner Sites](../sites/SKILL.md). Saving a website as a clip still belongs here.
+
 **Default for every save.** Every Gleaner save trigger inherits these defaults, including "glean", "glean it", "clip", "bookmark", "keep" and "file this". Recognize the intent to save in any wording, including "save", "save this", "save that" or "save the article". Resolve the source from context using the existing rules. Ask only if the intended source is unclear. No exact phrase is required. Treat "Gleaner save", "Gleaner clips", "save clip", "clip this" and "save video" as requests for full details and resources every time, including refreshes and each item in a batch. Keep lookup and list requests read-only. Follow any requested changes to scope, format or detail and keep defaults for everything else. Honor explicit brief, link-only, no-links and selected-part requests within their scope. A short preview alone never shortens the saved clip.
 
 **Detailed summary.** Keep the TL;DR short. Expand the existing sections to explain each major idea, how it works, supporting facts, examples, steps, tools, outcomes and caveats where present. Preserve useful commands, versions and numbers. Cover only accessible material within the requested scope. Report gaps and never pad thin sources. Preserve answer parts as given and existing blocked-content rules.

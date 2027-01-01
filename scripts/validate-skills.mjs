@@ -9,7 +9,7 @@ const plugin = 'plugins/gleaner';
 const jot = 'plugins/jot';
 // ChatGPT display metadata is Gleaner's only: Jot is built for Claude first.
 const plugins = [
-  { directory: plugin, name: 'gleaner', skills: ['glean', 'youtube', 'preferences', 'follow-up', 'collection', 'rename'], chatgpt: true },
+  { directory: plugin, name: 'gleaner', skills: ['glean', 'youtube', 'preferences', 'follow-up', 'collection', 'rename', 'sites'], chatgpt: true },
   { directory: jot, name: 'jot', skills: ['jot'], chatgpt: false },
 ];
 let failures = 0;

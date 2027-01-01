@@ -1,5 +1,6 @@
 ---
-status: approved
+status: in-progress
+branch: feat/gleaner-sites
 created: 2027-01-01
 updated: 2027-01-01
 repo: shawn-sandy/gleaner
@@ -29,12 +30,14 @@ Assumed: Follow the device theme initially and remember overrides locally.
 
 - [ ] Test routing and setup with missing preferences, Drive and Notion. Only approved sources receive clip requests. Existing save and collection commands still work.
 - [ ] Repeat Create in two test accounts. Each retains its own private site, index and schedule.
-- [ ] Import fixtures. Merge verified copies with both links, keep same-title clips distinct and exclude unselected folders and Pages.
-- [ ] Simulate a Drive outage and flag stale results without deleting records. Remove deleted or revoked content and links on confirmed loss.
-- [ ] At 320 CSS pixels, switch themes by keyboard. Verify contrast, logo visibility, visible focus and saved theme after reload. Search, filter and open a clip. Check install guidance when unavailable.
+- [x] Import fixtures. Merge verified copies with both links, keep same-title clips distinct and exclude unselected folders and Pages.
+- [x] Simulate a Drive outage and flag stale results without deleting records. Remove deleted or revoked content and links on confirmed loss.
+- [x] At 320 CSS pixels, switch themes by keyboard. Verify contrast, logo visibility, visible focus and saved theme after reload. Search, filter and open a clip. Check install guidance when unavailable.
 - [ ] Verify “Refresh my library” runs once without scheduling. Request daily refresh twice and confirm one schedule imports a new clip at the chosen local time.
 
 **Verification:** Check the logo returns home and the footer opens the repository. Start with two Pages. Verify Videos filters the library, the title opens the saved clip and the source opens the video. Accept Drive and decline Notion. Add one Drive clip, refresh twice and confirm three results at the same address with no Notion reads. Add Notion later and verify only its selected database is included. Check that signed-out visitors and a second signed-in account cannot read the site or its search index directly.
+
+Ran: 2027-01-01. Local synthetic tests covered repeat refresh, source selection, distinct and copied clips, outages and confirmed removals. Chromium checks at 320, 390, 768 and 1280 CSS pixels covered reflow. At 320 pixels, checked keyboard theme changes, reload, filtering, opening a saved clip, logo navigation, source and footer destinations, installation guidance and automated accessibility scans in both themes. Live ChatGPT routing, cross-account isolation, connector permissions and unattended scheduling remain open.
 
 **Delivery:** Provide the skill, driver, setup examples and separate automated and live test results. Flag any untested platform features.
 

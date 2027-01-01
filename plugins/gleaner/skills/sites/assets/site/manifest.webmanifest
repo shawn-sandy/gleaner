@@ -1,0 +1,20 @@
+{
+  "name": "Gleaner Library",
+  "short_name": "Gleaner",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fafbf9",
+  "theme_color": "#166142",
+  "icons": [
+    { "src": "/gleaner-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/gleaner-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/gleaner-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

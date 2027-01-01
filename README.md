@@ -78,7 +78,7 @@ Gleaner: Here's "Motion timing guidelines" as an HTML file, filed under Design E
 
 ## Skills
 
-Gleaner includes six skills:
+Gleaner includes seven skills:
 
 | Skill | ChatGPT example | Claude Code command | Use it for |
 | --- | --- | --- | --- |
@@ -88,8 +88,9 @@ Gleaner includes six skills:
 | [follow-up](plugins/gleaner/skills/follow-up/SKILL.md) | `@gleaner suggest follow-ups for this clip` | `/gleaner:follow-up` | Suggest three follow-ups for a saved clip and save them to it, or ask what you want to do next |
 | [collection](plugins/gleaner/skills/collection/SKILL.md) | `@gleaner open my Gleaner collection` | Not supported (ChatGPT only) | Open, create, or refresh a private collection of Gleaner clip Pages in ChatGPT |
 | [rename](plugins/gleaner/skills/rename/SKILL.md) | `@gleaner suggest chat title` | Not supported (ChatGPT only) | Suggest or explicitly rename verified conversations in ChatGPT only; Claude reports unsupported |
+| [sites](plugins/gleaner/skills/sites/SKILL.md) | `@gleaner create my library website` | Not supported (ChatGPT only) | Create, open or refresh a private searchable clip website in ChatGPT Sites |
 
-In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection and Rename work only in ChatGPT. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
+In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection, Rename and Sites work only in ChatGPT. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
 
 ## Jot
 
@@ -97,7 +98,7 @@ This marketplace also holds **Jot**, a separate plugin for your own thoughts. Sa
 
 ## ChatGPT marketplace
 
-Gleaner uses the same GitHub marketplace manifest for Claude and ChatGPT. In ChatGPT workspaces that support GitHub marketplace imports, import `https://github.com/shawn-sandy/gleaner` from the workspace's Plugins settings. The root manifest registers all six skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`, and `rename`) through the Gleaner plugin. Browser and Google Drive access must be connected separately; importing the plugin does not grant them.
+Gleaner uses the same GitHub marketplace manifest for Claude and ChatGPT. In ChatGPT workspaces that support GitHub marketplace imports, import `https://github.com/shawn-sandy/gleaner` from the workspace's Plugins settings. The root manifest registers all seven skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`, `rename`, and `sites`) through the Gleaner plugin. Browser and Google Drive access must be connected separately; importing the plugin does not grant them.
 
 See [ChatGPT marketplace setup and compatibility](docs/chatgpt-marketplace.md) for installation, supported browser surfaces, limitations, and a manual test checklist. ChatGPT marketplace import requires verification in an eligible workspace.
 
@@ -562,6 +563,12 @@ If current-chat identity is unavailable, give Gleaner the exact conversation URL
 
 See the [Rename usage examples](plugins/gleaner/skills/README.md#rename-chatgpt-conversation-titles) for exact prompts and fallback behavior. This feature is ChatGPT-only; the Claude Code command `/gleaner:rename` reports that ChatGPT renaming is unsupported there.
 
+### Private library website
+
+Ask `@gleaner create my library website` in ChatGPT with Sites and Pages available. Start with saved Pages, then optionally approve specific Drive folders or Notion clip databases. The private library has search, collections, linked chats, illustrated cards, grid and list views, themes and installation guidance. A video title opens its saved clip. Its source link opens the video.
+
+Use `@gleaner open my library website` to get the link, or `@gleaner refresh my library` for a single update. See the [setup examples](plugins/gleaner/skills/README.md#sites-private-library) for daily updates. This workflow does not change your Page collection or save preferences.
+
 ### ChatGPT Page collection
 
 Ask `@gleaner open my Gleaner collection` to get the verified link to your private **Gleaner Clip Library**. Opening is read-only. Ask `@gleaner create my Gleaner Page collection` to set up an index of your native clip Pages and Gleaner conversations, or `@gleaner refresh my Gleaner Page collection` to add missing links without changing the originals or review queue. These requests need native ChatGPT Page tools and do not schedule updates or modify the separate Markdown index.
@@ -765,7 +772,7 @@ gleaner/
 │       │   └── icon.png            # 1,024 px plugin icon for Anthropic's directory, from gleaner-symbol.svg
 │       ├── README.md               # plugin README, shown as the Anthropic directory listing's description
 │       └── skills/
-│           ├── README.md           # usage guide for all six skills
+│           ├── README.md           # usage guide for all seven skills
 │           ├── follow-up/
 │           │   ├── agents/
 │           │   │   └── openai.yaml # follow-up skill display metadata
@@ -782,6 +789,7 @@ gleaner/
 │           │   │   ├── contract.md # shared schema, resolution, storage, and sync
 │           │   │   └── examples/   # user.yaml and project.yaml
 │           │   └── SKILL.md        # setup, show, update, reset, sync
+│           ├── sites/                  # private ChatGPT Sites library, driver and template
 │           └── youtube/
 │               ├── agents/
 │               │   └── openai.yaml # YouTube skill display metadata
@@ -878,6 +886,10 @@ When a merge to `main` changes the version, the [release workflow](.github/workf
 MIT © Shawn Sandy
 
 ## Changelog
+
+**Unreleased**
+
+- Create a private Gleaner library website in ChatGPT Sites. Browse saved Pages, choose additional clip sources, and refresh manually or opt into daily updates.
 
 **2.15.22** (2026-12-29)
 
