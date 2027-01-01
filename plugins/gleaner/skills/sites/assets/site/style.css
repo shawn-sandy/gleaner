@@ -593,7 +593,10 @@ button:focus-visible {
 }
 .star:focus-visible {
   position: absolute;
-  outline: 3px solid #174fbb;
+  outline: 3px solid var(--focus);
+}
+:root[data-theme='dark'] .star:focus-visible {
+  box-shadow: 0 0 0 5px #13362b;
 }
 footer select {
   appearance: auto;

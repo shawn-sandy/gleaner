@@ -3,7 +3,8 @@ import {
   writeFileSync,
   cpSync,
   existsSync,
-  mkdirSync,
+  mkdtempSync,
+  rmSync,
   readdirSync,
   lstatSync,
   renameSync,
@@ -38,18 +39,49 @@ if (exists && !lstatSync(stateFile).isFile())
   throw Error('Unexpected state file');
 if (!exists && existsSync('dist') && readdirSync('dist').length)
   throw Error('Refusing to replace an existing site');
-const state = reconcile(exists ? read(stateFile) : null, batch);
+const previous = exists ? read(stateFile) : null;
+if (exists && !previous) throw Error('Missing previous state');
+const state = reconcile(previous, batch);
 const view = snapshot(state);
-mkdirSync('dist', { recursive: true });
-cpSync(template, 'dist', {
-  recursive: true,
-});
-writeFileSync('dist/library.json', JSON.stringify(view));
-writeFileSync(stateFile + '.tmp', JSON.stringify(state, null, 2) + '\n', {
-  mode: 0o600,
-  flag: 'wx',
-});
-renameSync(stateFile + '.tmp', stateFile);
+const index = 'dist/library.json';
+if (exists) {
+  // Refresh only an intact generated site. Never replace customized assets.
+  for (const name of readdirSync(template)) {
+    if (
+      !readFileSync('dist/' + name).equals(
+        readFileSync(new URL(name, template)),
+      )
+    )
+      throw Error('Modified site template');
+  }
+  if (readFileSync(index, 'utf8') !== JSON.stringify(snapshot(previous)))
+    throw Error('Library and private state disagree');
+}
+
+// Stage both outputs outside the served directory. A stale temp file cannot
+// block another build. A failed final rename restores the previous index.
+const stage = mkdtempSync('.gleaner-build-');
+try {
+  writeFileSync(stage + '/state', JSON.stringify(state, null, 2) + '\n', {
+    mode: 0o600,
+    flag: 'wx',
+  });
+  if (exists) cpSync(index, stage + '/previous');
+  else cpSync(template, stage + '/dist', { recursive: true });
+  const next = exists ? stage + '/library.json' : stage + '/dist/library.json';
+  writeFileSync(next, JSON.stringify(view), { flag: 'wx' });
+  if (exists) renameSync(next, index);
+  else renameSync(stage + '/dist', 'dist');
+  try {
+    renameSync(stage + '/state', stateFile);
+  } catch (error) {
+    if (exists) renameSync(stage + '/previous', index);
+    else renameSync('dist', stage + '/dist');
+    throw error;
+  }
+} finally {
+  rmSync(stage, { recursive: true, force: true });
+}
 console.log(
   JSON.stringify({ count: view.clips.length, partial: view.partial }),
 );

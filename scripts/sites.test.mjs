@@ -183,7 +183,12 @@ test('static build keeps source state private, refuses replacement and refreshes
       encoding: 'utf8',
       input: JSON.stringify({ operation, ...input }),
     });
+  writeFileSync(join(cwd, 'gleaner-state.json.tmp'), 'stale');
   assert.equal(build('create', batch(pages)).status, 0);
+  assert.equal(
+    readFileSync(join(cwd, 'gleaner-state.json.tmp'), 'utf8'),
+    'stale',
+  );
   assert.notEqual(build('create', batch(pages)).status, 0);
   assert.notEqual(
     build('refresh', { ...batch(pages), project: 'wrong' }).status,
@@ -204,6 +209,22 @@ test('static build keeps source state private, refuses replacement and refreshes
   );
   for (const { src } of manifest.icons)
     assert.ok(existsSync(join(cwd, 'dist', src)));
+
+  const asset = join(cwd, 'dist/app.js');
+  const original = readFileSync(asset);
+  const stateFile = join(cwd, 'gleaner-state.json');
+  const state = readFileSync(stateFile);
+  const refresh = () => build('refresh', batch(pages, scan('notion:db')));
+  writeFileSync(asset, 'customized');
+  assert.notEqual(refresh().status, 0);
+  assert.equal(readFileSync(asset, 'utf8'), 'customized');
+  assert.deepEqual(readFileSync(stateFile), state);
+  writeFileSync(asset, original);
+  writeFileSync(stateFile, 'null');
+  assert.notEqual(refresh().status, 0);
+  writeFileSync(stateFile, state);
+  rmSync(asset);
+  assert.notEqual(refresh().status, 0);
 });
 
 test('unattended runs cannot silently add or drop external sources', () => {
@@ -213,4 +234,83 @@ test('unattended runs cannot silently add or drop external sources', () => {
   const current = reconcile(initial, approved);
   assert.throws(() => reconcile(current, batch(pages)), /previously selected/);
   assert.deepEqual(reconcile(current, unattended), current);
+});
+
+test('consent and removals require lists of exact IDs, never substring matches', () => {
+  const input = batch(pages, scan(drive));
+  assert.throws(() =>
+    reconcile(initial, { ...input, approvedAdditions: drive + '-other' }),
+  );
+  const current = reconcile(initial, input);
+  assert.throws(() =>
+    reconcile(current, { ...batch(pages), approvedRemovals: drive + '-other' }),
+  );
+  assert.throws(() =>
+    reconcile(initial, batch({ ...scan('pages'), removed: 'abc' })),
+  );
+  assert.throws(() => reconcile(initial, batch(pages, scan([drive]))));
+});
+
+test('missing clips stay visible with a warning until verified or removed', () => {
+  const omitted = reconcile(initial, batch(scan('pages', [clip('a')])));
+  assert.equal(snapshot(omitted).clips.length, 2);
+  assert.equal(snapshot(omitted).partial, true);
+  assert.deepEqual(omitted.stale, ['pages']);
+  assert.deepEqual(reconcile(omitted, batch(pages)), initial);
+  const confirmed = reconcile(
+    omitted,
+    batch({ ...scan('pages', [clip('a')]), removed: ['b'] }),
+  );
+  assert.equal(snapshot(confirmed).partial, false);
+  assert.deepEqual(
+    confirmed.records.map((r) => r.id),
+    ['a'],
+  );
+});
+
+test('revocation removes Pages and a later refresh needs explicit consent to re-add them', () => {
+  const revoked = reconcile(initial, batch(scan('pages', [], 'revoked')));
+  assert.equal(revoked.records.length, 0);
+  assert.deepEqual(reconcile(revoked, batch()), revoked);
+  assert.throws(() => reconcile(revoked, batch(pages)), /consent/);
+  assert.deepEqual(
+    reconcile(revoked, { ...batch(pages), approvedAdditions: ['pages'] }),
+    initial,
+  );
+});
+
+test('remaining approved sources can refresh independently after Pages revocation', () => {
+  const external = scan(drive, [clip('before', drive)]);
+  const current = reconcile(initial, batch(pages, external));
+  const revoked = reconcile(
+    current,
+    batch(scan('pages', [], 'revoked'), external),
+  );
+  assert.deepEqual(revoked.scopes, [drive]);
+  const next = reconcile(revoked, {
+    ...batch(scan(drive, [...external.clips, clip('after', drive)])),
+    approvedAdditions: [],
+  });
+  assert.deepEqual(
+    next.records.map((row) => row.id),
+    ['before', 'after'],
+  );
+  assert.equal(snapshot(next).partial, false);
+  assert.throws(() => reconcile(null, batch(external)), /Invalid source scope/);
+});
+
+test('offline scans cannot add or delete records', () => {
+  for (const patch of [{ removed: ['a'] }, { clips: [clip('c')] }])
+    assert.throws(
+      () =>
+        reconcile(
+          initial,
+          batch({ ...scan('pages', [], 'offline'), ...patch }),
+        ),
+      /Offline scan/,
+    );
+  assert.deepEqual(
+    reconcile(initial, batch(scan('pages', [], 'offline'))).records,
+    initial.records,
+  );
 });

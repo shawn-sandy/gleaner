@@ -50,6 +50,9 @@ const groupKey = (clip) =>
     ? JSON.stringify(['copy', clip.copyKey])
     : JSON.stringify(['clip', identity(clip)]);
 
+const validScope = (s) =>
+  typeof s === 'string' && (s === 'pages' || /^(drive|notion):\S+$/.test(s));
+
 export function reconcile(previous, batch) {
   const { owner, project, privateOnly, scopes, scans } = batch;
   text(owner);
@@ -59,20 +62,29 @@ export function reconcile(previous, batch) {
     check(
       previous.version === 1 &&
         previous.owner === owner &&
-        previous.project === project,
+        previous.project === project &&
+        Array.isArray(previous.scopes) &&
+        previous.scopes.every(validScope) &&
+        Array.isArray(previous.records),
       'Wrong library identity',
     );
   check(
     Array.isArray(scopes) &&
-      scopes.includes('pages') &&
-      scopes.every((s) => s === 'pages' || /^(drive|notion):\S+$/.test(s)),
+      (previous || scopes.includes('pages')) &&
+      scopes.every(validScope),
     'Invalid source scope',
   );
   const selected = new Set(scopes);
   // Changes to the source list must be deliberate even during unattended runs.
   const { approvedAdditions = [], approvedRemovals = [] } = batch;
+  check(
+    [approvedAdditions, approvedRemovals].every(
+      (list) => Array.isArray(list) && list.every(validScope),
+    ),
+    'Expected a list of exact source approvals',
+  );
   for (const scope of selected) {
-    if (scope !== 'pages' && !previous?.scopes.includes(scope))
+    if (previous ? !previous.scopes.includes(scope) : scope !== 'pages')
       check(approvedAdditions.includes(scope), 'New source requires consent');
   }
   for (const scope of previous?.scopes ?? []) {
@@ -83,35 +95,53 @@ export function reconcile(previous, batch) {
       );
   }
   check(
-    selected.size === scopes.length && scans.length === selected.size,
+    Array.isArray(scans) &&
+      selected.size === scopes.length &&
+      scans.length === selected.size,
     'Missing or duplicate scan',
   );
   const records = new Map();
   for (const old of previous?.records ?? []) {
-    if (selected.has(old.scope))
-      records.set(identity(old), normalize(old, old.scope));
+    check(previous.scopes.includes(old.scope), 'Unexpected stored source');
+    if (selected.has(old.scope)) {
+      const row = normalize(old, old.scope);
+      records.set(identity(row), row);
+    }
   }
-  const stale = [];
+  const unconfirmed = new Set(records.keys());
+  const stale = new Set();
   for (const { scope, status, clips = [], removed = [] } of scans) {
     check(selected.delete(scope), 'Unapproved or duplicate source');
     check(
       ['complete', 'partial', 'offline', 'revoked'].includes(status),
       'Unknown scan result',
     );
+    check(
+      Array.isArray(clips) && Array.isArray(removed),
+      'Expected scan lists',
+    );
     if (status === 'revoked') {
       for (const [key, row] of records)
         if (row.scope === scope) records.delete(key);
       continue;
     }
-    if (status !== 'complete') stale.push(scope);
+    if (status !== 'complete') stale.add(scope);
     if (status === 'offline')
-      check(!clips.length, 'Offline scan cannot supply clips');
+      check(
+        !clips.length && !removed.length,
+        'Offline scan cannot change clips',
+      );
     for (const input of clips) {
       const row = normalize(input, scope);
+      unconfirmed.delete(identity(row));
       records.set(identity(row), row);
     }
     // Absence in a listing is not proof of deletion. Only confirmed losses remove data.
     for (const id of removed) records.delete(identity({ scope, id: text(id) }));
+  }
+  // A complete listing can still omit an old clip without confirming its loss.
+  for (const key of unconfirmed) {
+    if (records.has(key)) stale.add(records.get(key).scope);
   }
   const active = scopes.filter(
     (s) => !scans.some((x) => x.scope === s && x.status === 'revoked'),
@@ -121,7 +151,7 @@ export function reconcile(previous, batch) {
     owner,
     project,
     scopes: active,
-    stale,
+    stale: [...stale],
     records: [...records.values()],
   };
 }
