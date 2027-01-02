@@ -119,3 +119,17 @@ test('ChatGPT command routing separates read-only checks, upgrades, refresh and 
   for (const rule of [/Check for site updates.*read-only/, /Upgrade my site.*explicit request/,
     /Roll back my site upgrade/, /Refresh.*Never upgrade/]) assert.match(skill, rule);
 });
+
+test('the driver permits rollback on the current template and stops on the original', t => {
+  const driver = readFileSync(join(root, 'references/updates.md'), 'utf8');
+  assert.match(driver, /For rollback, continue to Apply and recover when the target is installed/);
+  assert.match(driver, /If the original template is already installed, stop without publishing/);
+  const { update } = site(t);
+  const original = update('check');
+  const upgraded = update('upgrade', original.token);
+  assert.equal(upgraded.available, false);
+  assert.equal(upgraded.installed, upgraded.target);
+  const restored = update('rollback', update('check').token);
+  assert.equal(restored.installed, original.installed);
+  assert.equal(update('rollback', restored.token).changed, false);
+});

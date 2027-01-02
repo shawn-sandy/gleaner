@@ -19,7 +19,10 @@ Use the native Sites workflow and the installed plugin only. Do not create, remi
 }
 ```
 
-Use audience public only for the matching worker. Report the installed template, bundled target and available changes or a specific incompatibility. The token binds this local comparison to the inputs. It does not authorize a write. Keep it private. Stop here for Check, unsupported versions or a current upgrade target. Never fetch a remote replacement or report marketplace currency.
+Use audience public only for the matching worker. Report the installed template, bundled target and available changes or a specific incompatibility. The token binds this local comparison to the inputs. It does not authorize a write. Keep it private. Stop after a read-only check or when the version is unsupported. Never fetch a remote replacement or report marketplace currency.
+
+- For upgrade, stop if the target is already installed. Otherwise continue to Apply and recover.
+- For rollback, continue to Apply and recover when the target is installed. If the original template is already installed, stop without publishing.
 
 ## Apply and recover
 
