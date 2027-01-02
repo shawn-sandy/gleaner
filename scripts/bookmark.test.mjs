@@ -244,6 +244,7 @@ test('YouTube transcript script waits for an ad and never opens the panel during
 // ChatGPT-only instruction boundaries and protected Claude compatibility files.
 await import('./chatgpt-pages.test.mjs');
 await import('./sites.test.mjs');
+await import('./site-updates.test.mjs');
 
 const namingGlean = read('plugins/gleaner/skills/glean/SKILL.md');
 const naming = namingGlean.slice(namingGlean.indexOf('**ChatGPT chat naming:**'), namingGlean.indexOf('## Clip index'));

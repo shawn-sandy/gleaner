@@ -88,7 +88,7 @@ Gleaner includes seven skills:
 | [follow-up](plugins/gleaner/skills/follow-up/SKILL.md) | `@gleaner suggest follow-ups for this clip` | `/gleaner:follow-up` | Suggest three follow-ups for a saved clip and save them to it, or ask what you want to do next |
 | [collection](plugins/gleaner/skills/collection/SKILL.md) | `@gleaner open my Gleaner collection` | Not supported (ChatGPT only) | Open, create, or refresh a private collection of Gleaner clip Pages in ChatGPT |
 | [rename](plugins/gleaner/skills/rename/SKILL.md) | `@gleaner suggest chat title` | Not supported (ChatGPT only) | Suggest or explicitly rename verified conversations in ChatGPT only; Claude reports unsupported |
-| [sites](plugins/gleaner/skills/sites/SKILL.md) | `@gleaner create my library website` | Not supported (ChatGPT only) | Create, open or refresh a private searchable clip website in ChatGPT Sites |
+| [sites](plugins/gleaner/skills/sites/SKILL.md) | `@gleaner create my library website` | Not supported (ChatGPT only) | Create, open or refresh a private library in ChatGPT Sites and check or upgrade supported sites |
 
 In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection, Rename and Sites work only in ChatGPT. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
 
@@ -567,7 +567,7 @@ See the [Rename usage examples](plugins/gleaner/skills/README.md#rename-chatgpt-
 
 Ask `@gleaner create my library website` in ChatGPT with Sites and Pages available. Start with saved Pages, then optionally approve specific Drive folders or Notion clip databases. The private library has search, collections, linked chats, illustrated cards, grid and list views, themes and installation guidance. A video title opens its saved clip. Its source link opens the video.
 
-Use `@gleaner open my library website` to get the link, or `@gleaner refresh my library` for a single update. See the [setup examples](plugins/gleaner/skills/README.md#sites-private-library) for daily updates. This workflow does not change your Page collection or save preferences.
+Use `@gleaner open my library website` to get the link, or `@gleaner refresh my library` for one clip refresh. Use `@gleaner check for site updates` to compare the template with the installed plugin, then `@gleaner upgrade my site` to apply a compatible update in place. See the [setup examples](plugins/gleaner/skills/README.md#sites-private-library) for daily updates. This workflow does not change your Page collection or save preferences.
 
 ### ChatGPT Page collection
 
@@ -886,6 +886,10 @@ When a merge to `main` changes the version, the [release workflow](.github/workf
 MIT © Shawn Sandy
 
 ## Changelog
+
+**Unreleased**
+
+- Check a Gleaner site for template updates, upgrade it in place or roll back the last supported upgrade. Clip refreshes stay separate. Updates add a named results region for screen readers and preserve the existing address and sharing settings.
 
 **2.15.23** (2027-01-01)
 

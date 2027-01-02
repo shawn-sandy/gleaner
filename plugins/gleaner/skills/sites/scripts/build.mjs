@@ -9,6 +9,7 @@ import {
   lstatSync,
   renameSync,
 } from 'node:fs';
+import { profiles, revisions } from './templates.mjs';
 import { reconcile, snapshot } from './library.mjs';
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -47,6 +48,11 @@ const index = 'dist/library.json';
 if (exists) {
   // Refresh only an intact generated site. Never replace customized assets.
   for (const name of readdirSync(template)) {
+    // Refresh data on either supported revision without installing an update.
+    if (name === 'index.html') {
+      revisions(readFileSync('dist/index.html', 'utf8'), profiles.private);
+      continue;
+    }
     if (
       !readFileSync('dist/' + name).equals(
         readFileSync(new URL(name, template)),

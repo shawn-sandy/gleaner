@@ -1,6 +1,6 @@
 interface:
   display_name: Gleaner Sites
-  short_description: Build or refresh a private, searchable clip library
+  short_description: Create, refresh, check or upgrade a Gleaner site
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/icon-large.png"
   default_prompt: Create my private Gleaner library website.
