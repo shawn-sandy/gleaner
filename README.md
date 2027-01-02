@@ -887,7 +887,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.23** (2027-01-01)
 
 - Create a private Gleaner library website in ChatGPT Sites. Browse saved Pages, choose additional clip sources, and refresh manually or opt into daily updates.
 
