@@ -5,6 +5,8 @@ description: Open, create, or refresh a private ChatGPT Page that indexes saved 
 
 # Gleaner Page collection
 
+For a library website, use [Gleaner Sites](../sites/SKILL.md). Keep Page collection requests here.
+
 Use this skill only in ChatGPT with native Page tools. A collection is an editable index of links to original Gleaner clip Pages and a separate **Gleaner chats** section linking verified Gleaner conversations, including chats without a saved Page. Clip entries also get an **Open original chat** link when their originating conversation URL is verified. It is separate from the [Markdown clip index](../glean/references/chatgpt-clip-index.md), the optional clip list, and any scheduled refresh. Do not change those, any preferences, or any plugin settings. On another host or with missing required Page tools, say this workflow requires ChatGPT Pages. Do not silently switch to a file, open the browser, or create a substitute.
 
 ## Choose the operation

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A Claude Code plugin marketplace (`gleaner`) that ships two plugins: `gleaner`, with six skills, `glean`, `youtube`, `preferences`, `follow-up`, `collection`, and `rename`; and `jot`, with one skill, `jot`, that saves the person's own thoughts. They install, version, and release separately, and Jot must work without Gleaner. There is no build. The product is the prose in the `SKILL.md` files under `plugins/*/skills/` (mostly `glean/SKILL.md`) and their `references/` files, which the model reads raw at runtime. Tests cover the validator, the release scripts, and assertions about the skill prose.
+A Claude Code plugin marketplace (`gleaner`) that ships two plugins: `gleaner`, with seven skills, `glean`, `youtube`, `preferences`, `follow-up`, `collection`, `rename`, and `sites`; and `jot`, with one skill, `jot`, that saves the person's own thoughts. They install, version, and release separately, and Jot must work without Gleaner. There is no build. The product is the prose in the `SKILL.md` files under `plugins/*/skills/` (mostly `glean/SKILL.md`) and their `references/` files, which the model reads raw at runtime. Tests cover the validator, the release scripts, and assertions about the skill prose.
 
 ## Validate
 
@@ -18,7 +18,7 @@ npm test
 
 Markdownlint takes its globs and rule overrides from `.markdownlint-cli2.jsonc`, where the disabled rules record house style; fix findings rather than disabling more rules. A PostToolUse hook in `.claude/settings.json` reruns the marketplace and Gleaner strict `claude plugin validate` checks (not Jot's) after a Write or Edit under `.claude-plugin/` or `plugins/`; shell edits (`sed`, heredocs) bypass it, and it runs neither `validate-skills.mjs` nor markdownlint.
 
-Local validation checks the shared copies, parses all seven Skills' frontmatter and Gleaner's ChatGPT metadata, checks manifests, required files and local references, and lints Markdown. It runs the strict Claude validator on the marketplace and both plugins when `claude` is on `PATH` and reports a skip otherwise. The Validate workflow (`.github/workflows/validate.yml`) runs `npm run validate` and `npm test` with the Claude CLI installed on every pull request and every push to `main`, so the strict checks always run there. Live testing against Chrome, Drive, Notion, and Cowork is done by the maintainer; never report a change as live-tested.
+Local validation checks the shared copies, parses all eight Skills' frontmatter and Gleaner's ChatGPT metadata, checks manifests, required files and local references, and lints Markdown. It runs the strict Claude validator on the marketplace and both plugins when `claude` is on `PATH` and reports a skip otherwise. The Validate workflow (`.github/workflows/validate.yml`) runs `npm run validate` and `npm test` with the Claude CLI installed on every pull request and every push to `main`, so the strict checks always run there. Live testing against Chrome, Drive, Notion, and Cowork is done by the maintainer; never report a change as live-tested.
 
 ## Versioning and changelog
 
@@ -36,7 +36,7 @@ Local validation checks the shared copies, parses all seven Skills' frontmatter 
 - `shared/contract.md` and `shared/lists.md` are the sources of rules both plugins ship. Edit them there and run `node scripts/sync-shared.mjs`; validation fails when a copy differs.
 - The list of Gleaner's destinations and surfaces appears in five places: the `marketplace.json` plugin description, the `plugin.json` description, the glean SKILL.md frontmatter `description`, the README intro paragraph, and `plugins/gleaner/README.md` (the directory listing: destinations in its intro, surfaces in its "Reads pages" bullet). When destinations or surfaces change, update all five in the same commit. The glean description must stay at most 500 characters and keep the "glean", "glean it", and "Gleaner" triggers.
 - The README "Customizing" section refers to the glean SKILL.md by step number (steps 2, 3, 4 of `## Steps`). Renumbering or reordering steps means updating those references.
-- Each Gleaner skill's `agents/openai.yaml` holds its ChatGPT display metadata and points at that skill's own `assets/icon-small.png` and `icon-large.png` (identical copies; replace all six sets together). Validation fails if those paths stop resolving.
+- Each Gleaner skill's `agents/openai.yaml` holds its ChatGPT display metadata and points at that skill's own `assets/icon-small.png` and `icon-large.png` (identical copies; replace all seven sets together). Validation fails if those paths stop resolving.
 - Adding a skill means adding it to its plugin's `skills` array in `scripts/validate-skills.mjs`; otherwise it is silently not validated.
 - Because SKILL.md is read as raw text, avoid literal backticks inside code spans and be deliberate with backslashes: describe awkward characters in words; a backtick inside a code span once produced a garbled escape list.
 

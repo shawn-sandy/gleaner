@@ -1,6 +1,6 @@
 # ChatGPT marketplace installation
 
-Gleaner is distributed from the same GitHub repository as its Claude plugin. The marketplace manifest is at `.claude-plugin/marketplace.json` and points to `plugins/gleaner`. Its six skills are `glean`, `youtube`, `preferences`, `follow-up`, `collection`, and `rename`.
+Gleaner is distributed from the same GitHub repository as its Claude plugin. The marketplace manifest is at `.claude-plugin/marketplace.json` and points to `plugins/gleaner`. Its seven skills are `glean`, `youtube`, `preferences`, `follow-up`, `collection`, `rename`, and `sites`.
 
 ## Import into ChatGPT
 
@@ -51,7 +51,7 @@ Every successful save or update displays the full clip directly in the ChatGPT c
 ## Validation checklist
 
 - [ ] Import succeeds in an eligible ChatGPT workspace
-- [ ] All six skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`, `rename`) are discoverable
+- [ ] All seven skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`, `rename`, `sites`) are discoverable
 - [ ] The glean skill shows its Gleaner icon
 - [ ] Run the [ChatGPT chat naming scenarios](#chatgpt-chat-naming-scenarios), using the actual title capability exposed by the host; never simulate a successful rename in a live test.
 - [ ] URL clipping works without browser access
@@ -92,6 +92,10 @@ Every successful save or update displays the full clip directly in the ChatGPT c
 - [ ] In Claude, browser-first reading, the Claude in Chrome and Playwright transcript fallbacks (including after fetched details), ad waiting, long transcripts, and cleanup of only Gleaner-opened tabs remain unchanged; ChatGPT's blocked-content question never applies
 
 Marketplace import, browser, and Drive behavior require live manual testing. Repository validation alone does not establish runtime compatibility.
+
+## Private Sites library acceptance checks
+
+Use test accounts and synthetic clips. Follow the [Sites scenarios](plans/2027-01-01-gleaner-sites-brief.md) and record host, permissions, deployment version, results and missing capabilities. Confirm that a signed-out visitor and a second account cannot access the site or its library.json. Verify Open does not list clips. Repeat Create and confirm one project per account. Test a denied external source, a temporary outage and confirmed removal independently. Confirm a scheduled run completes with a new test clip. Never publish personal test data.
 
 ## Native Page collection acceptance checks
 
