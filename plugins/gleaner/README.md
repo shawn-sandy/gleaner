@@ -14,7 +14,7 @@ Ask Gleaner in plain language to keep a web page, a YouTube video, or just the p
 | [collection](skills/collection/SKILL.md) | Open, create, or refresh a native ChatGPT collection of clip Pages and Gleaner conversations |
 | [preferences](skills/preferences/SKILL.md) | Set up, show, update, reset, or sync default destinations and formats |
 | [rename](skills/rename/SKILL.md) | Suggest or explicitly rename verified ChatGPT conversations after preview and confirmation; ChatGPT only |
-| [sites](skills/sites/SKILL.md) | Create, open or refresh a private searchable clip website in ChatGPT Sites |
+| [sites](skills/sites/SKILL.md) | Create, open or refresh a private library in ChatGPT Sites and check or upgrade supported sites |
 
 In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection, Rename and Sites work only in ChatGPT. See the [skills usage guide](skills/README.md) for examples.
 

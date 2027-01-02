@@ -143,3 +143,7 @@ Run these with an eligible workspace and the imported PR version. Record the hos
 | Claude Code desktop first clip | Existing `Gleaner: <clip title>` behavior unchanged. |
 
 Repository checks verify the instruction contract, not the host's actual title API or runtime behavior.
+
+### Site update checks
+
+With synthetic data, run `@gleaner check for site updates` on the previous private template and the supported public worker. Confirm zero writes. Run `@gleaner upgrade my site` twice and verify only one deployment. Verify the URL, sharing, settings, favorites, source permissions and daily schedule. Test a stock refresh before and after upgrade. Roll back after a new clip arrives and confirm the clip stays. Simulate a changed deployment, custom template, unknown worker and interrupted publication. Follow the [recovery checks](../plugins/gleaner/skills/sites/references/updates.md). Verify signed-out, other-account and owner responses on the public worker separately.
