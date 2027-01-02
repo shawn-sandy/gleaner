@@ -887,7 +887,7 @@ MIT © Shawn Sandy
 
 ## Changelog
 
-**Unreleased**
+**2.15.24** (2027-01-02)
 
 - Check a Gleaner site for template updates, upgrade it in place or roll back the last supported upgrade. Clip refreshes stay separate. Updates add a named results region for screen readers and preserve the existing address and sharing settings.
 
